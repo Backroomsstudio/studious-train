@@ -3,8 +3,15 @@
   "placeId": "ChIJAUVFRv4xf0cRz0a2QhYqzgU",
   "urlGoogle": "https://maps.google.com/?cid=418318090488923855",
   "urlScrivi": "https://search.google.com/local/writereview?placeid=ChIJAUVFRv4xf0cRz0a2QhYqzgU",
-  "aggiornato": "2026-11-28",
+  "aggiornato": "2026-12-02",
   "recensioni": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2s1aFlVMWxkVWRmZDBGSk4wbGtWVWRyYTJFdFgzYxAB",
+      "nome": "AUSTiN",
+      "stelle": 5,
+      "testo": "VIP experience",
+      "data": "2026-12-01"
+    },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT25kRE0wZzJNakZ6YXkxR2VYRmthVW96V2xGRVJuYxAB",
       "nome": "rayen jlali",
