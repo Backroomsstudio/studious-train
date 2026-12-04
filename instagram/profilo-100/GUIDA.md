@@ -20,7 +20,7 @@ guardano gli ultimi giorni: se vi fermate, scendono.
 | `PIANO-2-SETTIMANE.md` | Calendario, copioni, didascalie, storie, risposte a PROVA |
 | `sorgenti/` | I file da cui sono fatte le immagini, per rifarle quando cambia qualcosa |
 
-Tutti i numeri usati nelle grafiche vengono dal vostro sito: 62 recensioni Google con media 4,98 (aggiornate al 2 dicembre; il sito e Google la arrotondano a 5,0),
+Tutti i numeri usati nelle grafiche vengono dal vostro sito: voto 5,0 su Google con 62 recensioni (aggiornate al 2 dicembre, come sul sito),
 la prima ora a 20 € invece di 50 €, 70 mq, fino a 6 persone in sala, aperto 24/7. Le recensioni sono riportate parola per parola.
 
 ---
@@ -38,7 +38,7 @@ Il marchio è già nel nome utente in alto. Questo campo serve a farvi trovare d
 **Bio:**
 ```
 Registra, produci e mixa il tuo pezzo a Vicenza.
-4,98★ su 62 recensioni Google.
+5,0★ su 62 recensioni Google.
 Prima ora in sala 20€ invece di 50€ 👇
 ```
 Quando cambiano le recensioni, aggiornate i numeri (una volta al mese basta).
@@ -93,7 +93,7 @@ Didascalia:
 ```
 Prima di scegliere uno studio di registrazione a Vicenza, leggi cosa scrive chi ci è già passato.
 
-Sono 5 delle 62 recensioni che gli artisti ci hanno lasciato su Google. Media 4,98.
+Sono 5 delle 62 recensioni che gli artisti ci hanno lasciato su Google, dove abbiamo 5,0.
 
 Le frasi sono le loro, parola per parola. Noi abbiamo solo scelto quali mettere.
 
@@ -109,7 +109,7 @@ Si mette prima di pubblicare: **Impostazioni avanzate** → **Accessibilità** �
 
 | Slide | Testo alternativo |
 |---|---|
-| 1 | 4,98 stelle su Google per Backrooms Studio, con la sala di registrazione sullo sfondo |
+| 1 | 5,0 stelle su Google per Backrooms Studio, con la sala di registrazione sullo sfondo |
 | 2 | Prima di spendere soldi in uno studio, senti chi c'è già passato: 5 recensioni Google |
 | 3 | Recensione Google 5 stelle di Giorgio Strazzi sulla traccia registrata in studio |
 | 4 | Recensione Google 5 stelle di Leo Leo: i producer hanno rispettato la sua visione artistica |
@@ -154,7 +154,7 @@ Tutto è in `PIANO-2-SETTIMANE.md`:
 |---|---|---|---|---|
 | Nome in grassetto | 2/12 | 10–12 | 10–12 | parole che la gente cerca |
 | Prima riga bio | 5/12 | 11–12 | 11–12 | cosa ottiene l'artista |
-| Resto della bio | 3/8 | 8 | 8 | prova (4,98★) e offerta (20 €) |
+| Resto della bio | 3/8 | 8 | 8 | prova (5,0★) e offerta (20 €) |
 | Post in evidenza | 3/10 | 3 | 10 | carosello e 2 Reel fissati |
 | Link | 3/8 | 8 | 8 | dritto alla sessione di prova |
 | Storie in evidenza | 5/8 | 8 | 8 | PREZZI e copertine distinte |

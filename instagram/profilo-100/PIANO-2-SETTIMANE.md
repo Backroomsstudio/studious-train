@@ -75,7 +75,7 @@ Durata ~26 s · tutti e tre in camera. Apertura: 80/100 (traduzione inglese).
 | 0:09 | Tutti e tre producer, fonici e mixing engineer. | Producer · Fonici · Mix | tre inquadrature veloci al lavoro |
 | 0:12 | Lo studio è ad Arcugnano: 70 metri quadri, e la tua crew entra con te. | 70 mq · Arcugnano | panoramica con il divano |
 | 0:16 | Ogni artista entra nel nostro gruppo privato: chat con tutti e tre, 7 giorni su 7. | Chat con noi tre, 7/7 | il telefono con la chat |
-| 0:20 | 62 recensioni su Google, media 4,98. | 4,98★ · 62 recensioni | schermata delle recensioni |
+| 0:20 | 62 recensioni su Google, voto 5,0. | 5,0★ · 62 recensioni | schermata delle recensioni |
 | 0:22 | Commenta PROVA e ti mandiamo il link. | Commenta PROVA | tutti e tre in camera |
 | 0:24 | Adesso conosci noi tre. | Noi tre | come l'inizio |
 
@@ -90,7 +90,7 @@ Siamo Plugghe, Freya e Astral, producer, fonici e mixing engineer. Ogni artista 
 
 Lo studio è ad Arcugnano, Vicenza: 70 mq, rec, beat, mix e master, aperto 24 ore su 24.
 
-62 recensioni su Google, media 4,98.
+62 recensioni su Google, voto 5,0.
 
 #studiodiregistrazione #vicenza #producer
 ```
