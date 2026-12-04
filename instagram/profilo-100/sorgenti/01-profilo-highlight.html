@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  .pp .logo{position:absolute;left:50%;top:50%;width:780px;height:606px;transform:translate(-50%,-52%);filter:drop-shadow(0 0 40px rgba(255,255,255,.18))}
+  .pp .halo{position:absolute;inset:0;background:radial-gradient(48% 48% at 50% 50%,rgba(230,230,230,.16),rgba(13,13,13,0) 72%)}
+  .hl{display:flex;align-items:center;justify-content:center}
+  .hl .ring{position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;
+    border:3px solid rgba(230,230,230,.22);box-shadow:inset 0 0 120px rgba(230,230,230,.06)}
+  .hl .halo{position:absolute;inset:0;background:radial-gradient(40% 23% at 50% 50%,rgba(230,230,230,.13),rgba(13,13,13,0) 75%)}
+  .hl svg{position:relative;width:440px;height:440px;filter:drop-shadow(0 0 30px rgba(255,255,255,.15))}
+  .euro{position:relative;font-size:560px;line-height:1;margin-top:-40px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#e6e6e6"/>
+    <stop offset=".62" stop-color="#8c8c8c"/><stop offset="1" stop-color="#f4f4f4"/></linearGradient>
+</defs></svg>
+
+<!-- Foto profilo: logo più grande e luminoso, leggibile anche a 40 px -->
+<div class="frame sq pp" data-out="foto-profilo"><div class="halo"></div><div class="logo"></div></div>
+
+<!-- Copertine highlight (Instagram mostra solo il cerchio centrale) -->
+<div class="frame story hl" data-out="highlight-1-prezzi"><div class="halo"></div><div class="ring"></div>
+  <div class="euro serif chrome">€</div></div>
+
+<div class="frame story hl" data-out="highlight-2-recensioni"><div class="halo"></div><div class="ring"></div>
+  <svg viewBox="0 0 100 100"><path d="M50 8 L61.8 35.6 L91.6 38.2 L69 57.8 L75.8 87 L50 71.6 L24.2 87 L31 57.8 L8.4 38.2 L38.2 35.6 Z"
+    fill="none" stroke="url(#cr)" stroke-width="4.5" stroke-linejoin="round"/></svg></div>
+
+<div class="frame story hl" data-out="highlight-3-lavori"><div class="halo"></div><div class="ring"></div>
+  <svg viewBox="0 0 100 100" fill="url(#cr)">
+    <rect x="10" y="40" width="7" height="20" rx="3.5"/><rect x="22" y="28" width="7" height="44" rx="3.5"/>
+    <rect x="34" y="16" width="7" height="68" rx="3.5"/><rect x="46.5" y="32" width="7" height="36" rx="3.5"/>
+    <rect x="59" y="10" width="7" height="80" rx="3.5"/><rect x="71" y="26" width="7" height="48" rx="3.5"/>
+    <rect x="83" y="38" width="7" height="24" rx="3.5"/></svg></div>
+
+<div class="frame story hl" data-out="highlight-4-lo-studio"><div class="halo"></div><div class="ring"></div>
+  <svg viewBox="0 0 100 100" fill="none" stroke="url(#cr)" stroke-width="4.5" stroke-linecap="round">
+    <rect x="36" y="8" width="28" height="48" rx="14"/><path d="M24 44 a26 26 0 0 0 52 0"/>
+    <path d="M50 70 V86"/><path d="M36 90 H64"/><path d="M42 22 H58 M42 31 H58 M42 40 H58" stroke-width="3"/></svg></div>
+
+<div class="frame story hl" data-out="highlight-5-prenota"><div class="halo"></div><div class="ring"></div>
+  <svg viewBox="0 0 100 100" fill="none" stroke="url(#cr)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="18" width="76" height="70" rx="10"/><path d="M12 38 H88"/><path d="M32 10 V26 M68 10 V26"/>
+    <path d="M36 62 L46 72 L66 52"/></svg></div>
+</body></html>

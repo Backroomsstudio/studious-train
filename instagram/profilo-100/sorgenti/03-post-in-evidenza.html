@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* Carosello 1080x1350: testo lontano 120px dai bordi */
+  .post .content{padding:150px 120px 170px}
+  .foot{position:absolute;left:120px;right:120px;bottom:70px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:28px;color:var(--steel);letter-spacing:.06em}
+  .foot .h{display:flex;align-items:center;gap:14px}
+  .foot i{display:block;width:52px;height:40px;background:var(--logo) center/contain no-repeat}
+  .hd{font-size:104px;line-height:1.0}
+  .q{font-size:46px;line-height:1.36;color:#ececec;font-weight:500;margin-top:56px}
+  .who{margin-top:56px;font-size:34px;font-weight:800;color:#f2f2f2}
+  .src{font-size:28px;color:var(--steel);font-weight:600;margin-top:8px}
+  .chk{display:flex;gap:28px;align-items:flex-start;margin:0 0 34px}
+  .chk svg{flex:0 0 52px;margin-top:6px}
+  .chk span{font-size:42px;line-height:1.3;color:#f0f0f0;font-weight:600}
+  .cover-reel .content{padding:0 110px;justify-content:center;align-items:center;text-align:center}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#eee"/></linearGradient>
+  <symbol id="tick" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="none" stroke="url(#cr)" stroke-width="3"/><path d="M15 27 L23 35 L38 19" fill="none" stroke="#f4f4f4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- ===================== CAROSELLO RECENSIONI (post da fissare n.1) ===================== -->
+<div class="frame post" data-out="carosello-01-cover">
+  <div class="bgph" style="background-image:var(--ph-sala)"></div><div class="shade"></div>
+  <div class="content" style="justify-content:center;align-items:center;text-align:center">
+    <div class="eyebrow">Recensioni Google</div>
+    <div class="serif chrome" style="font-size:300px;line-height:.92;margin-top:30px">4,98</div>
+    <div class="stars" style="font-size:66px;margin-top:18px">★★★★★</div>
+    <div class="serif" style="font-size:76px;line-height:1.05;margin-top:56px;color:#f2f2f2">Cosa dicono gli artisti<br>dopo una sessione</div>
+  </div>
+  <div class="foot"><div class="h"><i></i>@backrooms.studios</div><div>1/9 →</div></div>
+</div>
+
+<div class="frame post" data-out="carosello-02-prima-di-spendere">
+  <div class="glow"></div>
+  <div class="content" style="justify-content:center">
+    <div class="hd serif chrome">Prima di spendere soldi in uno studio, senti chi c'è già passato.</div>
+    <div class="q" style="color:var(--mist)">5 delle 62 recensioni che gli artisti ci hanno lasciato su Google. Parola per parola.</div>
+  </div>
+  <div class="foot"><div class="h"><i></i>@backrooms.studios</div><div>2/9 →</div></div>
+</div>
+<div id="quotes"></div>
+
+<div class="frame post" data-out="carosello-08-in-5-frasi">
+  <div class="glow"></div>
+  <div class="content" style="justify-content:center">
+    <div class="eyebrow">Riassunto</div>
+    <div class="hd serif chrome" style="margin:24px 0 60px">In 5 frasi</div>
+    <div class="chk"><svg width="52" height="52"><use href="#tick"/></svg><span>"sono uscito con una traccia di cui sono attualmente soddisfatto"</span></div>
+    <div class="chk"><svg width="52" height="52"><use href="#tick"/></svg><span>"mantenendo intatta la mia visione artistica"</span></div>
+    <div class="chk"><svg width="52" height="52"><use href="#tick"/></svg><span>"senza pressioni"</span></div>
+    <div class="chk"><svg width="52" height="52"><use href="#tick"/></svg><span>"sono venute come me le immaginavo"</span></div>
+    <div class="chk"><svg width="52" height="52"><use href="#tick"/></svg><span>"ti seguono in tutto"</span></div>
+  </div>
+  <div class="foot"><div class="h"><i></i>@backrooms.studios</div><div>8/9 →</div></div>
+</div>
+
+<div class="frame post" data-out="carosello-09-prova">
+  <div class="bgph" style="background-image:var(--ph-studio)"></div><div class="shade"></div>
+  <div class="content" style="justify-content:center;align-items:center;text-align:center">
+    <div class="eyebrow">Prima volta in studio</div>
+    <div class="hd serif chrome" style="font-size:150px;margin-top:30px">Prova anche tu</div>
+    <div class="q" style="margin-top:40px">La prima ora in sala con l'engineer<br><b style="color:#fff;font-weight:800">20€</b> invece di 50€.</div>
+    <div class="pill" style="margin-top:70px;font-size:40px">Commenta PROVA<br><span style="font-weight:500;font-size:32px;color:var(--mist)">e ti mandiamo il link</span></div>
+  </div>
+  <div class="foot"><div class="h"><i></i>@backrooms.studios</div><div>9/9</div></div>
+</div>
+
+<!-- ===================== COPERTINE REEL (post da fissare n.2 e n.3) ===================== -->
+<!-- 1080x1920; il testo sta tra y=560 e y=1360, così resta visibile anche nel ritaglio della griglia -->
+<div class="frame story cover-reel" data-out="copertina-reel-prima-ora">
+  <div class="bgph" style="background-image:var(--ph-studio);filter:grayscale(.1) brightness(.34)"></div><div class="shade"></div>
+  <div class="content">
+    <div class="eyebrow" style="font-size:34px">Mai registrato in studio?</div>
+    <div class="serif chrome" style="font-size:150px;line-height:.98;margin-top:36px">La tua<br>prima ora</div>
+    <div class="serif chrome" style="font-size:260px;line-height:.9;margin-top:20px">20€</div>
+  </div>
+</div>
+
+<div class="frame story cover-reel" data-out="copertina-reel-chi-siamo">
+  <div class="bgph" style="background-image:var(--ph-sala);filter:grayscale(.1) brightness(.30)"></div><div class="shade"></div>
+  <div class="content">
+    <div class="logo" style="width:300px;height:233px;margin-bottom:50px"></div>
+    <div class="eyebrow" style="font-size:34px">Chi c'è dietro lo studio</div>
+    <div class="serif chrome" style="font-size:170px;line-height:.98;margin-top:30px">Conosci<br>noi tre</div>
+  </div>
+</div>
+
+<script>
+// Estratti esatti delle recensioni Google (i puntini indicano solo la parte tagliata)
+const Q = [
+  ["carosello-03-traccia", "Sono uscito con una traccia", "…sono uscito con una traccia di cui sono attualmente soddisfatto, ci tornerò assolutamente", "Giorgio Strazzi", "--ph-studio"],
+  ["carosello-04-visione", "La mia visione, intatta", "I producer mi hanno guidato e consigliato mantenendo intatta la mia visione artistica, top esperienza", "Leo Leo", "--ph-sala"],
+  ["carosello-05-senza-pressioni", "Senza pressioni", "…un ambiente in cui lavorare bene, senza pressioni, con persone sempre pronte a dare consigli giusti quando ci si sente in difficoltà.", "Annamaria Di Lauro", "--ph-studio"],
+  ["carosello-06-come-immaginavo", "Come me le immaginavo", "…abbiamo lavorato ad un paio di produzioni e sono venute come me le immaginavo, studio consigliatissimo", "Francesco Sartori", "--ph-sala"],
+  ["carosello-07-ti-seguono", "Ti seguono in tutto", "…ti seguono in tutto nella produzione del tuo brano, la location è veramente suggestiva e ti dà tutti i comfort per rilassarti mentre registri.", "A.D.1 Official", "--ph-studio"],
+];
+const host = document.getElementById('quotes');
+Q.forEach(([out, head, text, who, bg], i) => {
+  const f = document.createElement('div');
+  f.className = 'frame post'; f.dataset.out = out;
+  f.innerHTML = `<div class="bgph" style="background-image:var(${bg});filter:grayscale(.2) brightness(.2)"></div><div class="shade"></div>
+    <div class="content" style="justify-content:center">
+      <div class="stars" style="font-size:46px">★★★★★</div>
+      <div class="hd serif chrome" style="margin-top:34px"></div>
+      <div class="q"></div>
+      <div class="who"></div><div class="src">Recensione Google</div>
+    </div>
+    <div class="foot"><div class="h"><i></i>@backrooms.studios</div><div>${i + 3}/9 →</div></div>`;
+  f.querySelector('.hd').textContent = head;
+  f.querySelector('.q').textContent = '"' + text + '"';
+  f.querySelector('.who').textContent = who;
+  host.appendChild(f);
+});
+</script>
+</body></html>

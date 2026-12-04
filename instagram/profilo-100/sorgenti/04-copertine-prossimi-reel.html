@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080x1920; testo tra y=560 e y=1360 per restare nel ritaglio della griglia */
+  .cv .content{padding:0 110px;justify-content:center;align-items:center;text-align:center}
+  .cv .t{font-size:156px;line-height:.98}
+  .cv .n{position:absolute;left:0;right:0;bottom:620px;text-align:center}
+</style></head><body>
+<div id="host"></div>
+<script>
+// [nome file, sopratitolo, titolo (\n = a capo), foto di sfondo, posizione foto]
+const C = [
+  ["copertina-03-cosa-portare", "Prima sessione", "Cosa portare\nin studio", "--ph-post", "30% 50%"],
+  ["copertina-04-prima-e-dopo", "Stessa voce, stessa take", "Prima e dopo\nil mix", "--ph-regia", "80% 50%"],
+  ["copertina-05-non-e-il-microfono", "Il tuo primo singolo", "Non è il\nmicrofono", "--ph-studio", "20% 50%"],
+  ["copertina-06-mix-e-master", "70€ a brano", "Mix e master:\nche differenza", "--ph-regia", "15% 50%"],
+  ["copertina-07-camera-vs-studio", "Stessa voce, stessa strofa", "Camera\ncontro studio", "--ph-sala", "70% 50%"],
+  ["copertina-08-un-ora-in-30-secondi", "Prima ora 20€", "1 ora in studio\nin 30 secondi", "--ph-studio", "75% 50%"],
+];
+const host = document.getElementById('host');
+for (const [out, eyebrow, title, bg, pos] of C) {
+  const f = document.createElement('div');
+  f.className = 'frame story cv'; f.dataset.out = out;
+  f.innerHTML = `<div class="bgph" style="background-image:var(${bg});background-position:${pos};filter:grayscale(.1) brightness(.3)"></div><div class="shade"></div>
+    <div class="content"><div class="eyebrow" style="font-size:34px"></div><div class="t serif chrome" style="margin-top:36px"></div></div>`;
+  f.querySelector('.eyebrow').textContent = eyebrow;
+  f.querySelector('.t').innerHTML = title.split('\n').map((l) => l.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('<br>');
+  host.appendChild(f);
+}
+</script>
+</body></html>

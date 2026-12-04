@@ -1,0 +1,32 @@
+@font-face{font-family:"Instrument Serif";src:url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-600-normal.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-800-normal.woff2") format("woff2");font-weight:800}
+
+:root{
+  --ink:#0d0d0d; --ti:#1a1a1a; --chrome:#e6e6e6; --steel:#9a9a9a; --mist:#b5b5b5;
+  --logo:url("../../../public/brand/logo-br.png");
+  --ph-sala:url("../../../public/images/sala-registrazione-panoramica.webp");
+  --ph-regia:url("../../../public/images/regia-mix-mastering-vicenza.webp");
+  --ph-post:url("../../../public/images/postazione-produzione-musicale.webp");
+  --ph-studio:url("../../../public/images/studio-registrazione-vicenza-sala.webp");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:Manrope,sans-serif;color:var(--chrome)}
+.frame{position:relative;overflow:hidden;background:var(--ink);margin:0 0 40px 0}
+.sq{width:1080px;height:1080px}
+.post{width:1080px;height:1350px}
+.story{width:1080px;height:1920px}
+.bgph{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.15) brightness(.42) contrast(1.05)}
+.shade{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,rgba(13,13,13,0) 0%,rgba(13,13,13,.55) 55%,rgba(13,13,13,.96) 100%)}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 42%,rgba(230,230,230,.10),rgba(13,13,13,0) 70%)}
+.chrome{background:linear-gradient(180deg,#fff 0%,#e6e6e6 38%,#8c8c8c 62%,#f4f4f4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+.eyebrow{font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--steel);font-size:26px}
+.logo{background:var(--logo) center/contain no-repeat}
+.rule{height:2px;background:linear-gradient(90deg,transparent,rgba(230,230,230,.55),transparent)}
+.pill{display:inline-block;border:2px solid rgba(230,230,230,.35);border-radius:999px;padding:18px 34px;font-weight:700;letter-spacing:.04em}
+.content{position:absolute;inset:0;display:flex;flex-direction:column}
+.stars{letter-spacing:.12em;color:#f4f4f4}
