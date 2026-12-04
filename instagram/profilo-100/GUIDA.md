@@ -18,6 +18,7 @@ guardano gli ultimi giorni: se vi fermate, scendono.
 | `3-post-in-evidenza/` | Carosello di 9 slide e 2 copertine dei Reel da fissare in cima |
 | `4-prossimi-reel/` | 6 copertine per i contenuti delle due settimane |
 | `PIANO-2-SETTIMANE.md` | Calendario, copioni, didascalie, storie, risposte a PROVA |
+| `anteprima-*.jpg` | Come apparirà il profilo il 21 dicembre a chi vi visita, e il confronto con oggi |
 | `sorgenti/` | I file da cui sono fatte le immagini, per rifarle quando cambia qualcosa |
 
 Tutti i numeri usati nelle grafiche vengono dal vostro sito: voto 5,0 su Google con 62 recensioni (aggiornate al 2 dicembre, come sul sito),
