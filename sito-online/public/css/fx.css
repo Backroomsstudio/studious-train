@@ -7,7 +7,7 @@
 .nav a{white-space:nowrap}
 .hero-in{animation:fxHeroIn 1s cubic-bezier(.2,.7,.2,1) both;opacity:calc(1 - var(--s)*1.4);translate:0 calc(var(--s)*-70px)}
 @keyframes fxHeroIn{from{transform:translateY(26px)}}
-.hero h1.gold-text{background-size:100% 260%;animation:fxShine 3.2s .4s cubic-bezier(.3,.6,.2,1) both}
+.hero h1 .gold-text{background-size:100% 260%;animation:fxShine 3.2s .4s cubic-bezier(.3,.6,.2,1) both}
 @keyframes fxShine{from{background-position:0 100%}to{background-position:0 0}}
 .hero .proof{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:26px;font:600 13px/1.2 var(--sans);color:var(--soft)}
 .hero .proof a{color:inherit}.hero .proof a b{color:#fff}
@@ -176,7 +176,7 @@
 .rel a:hover{background:rgba(110,128,255,.12);border-color:#fff}
 
 @media (prefers-reduced-motion:reduce){
-  .hero-in,.hero h1.gold-text,.panel:not([hidden]){animation:none}
+  .hero-in,.hero h1 .gold-text,.panel:not([hidden]){animation:none}
   .fx-cur,.fx-ring{display:none}
   .path.armed .path-steps li{opacity:1;transform:none}
 }

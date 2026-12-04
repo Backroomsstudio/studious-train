@@ -115,7 +115,7 @@ s.strike::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;height:.
 .hero .open i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(70,224,138,.2),0 0 14px var(--green);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(70,224,138,0),0 0 14px var(--green)}}
 .hero h1{font-weight:900;font-size:clamp(38px,5.6vw,86px);line-height:1;margin:18px 0 8px;padding-right:.08em}
-.hero h2.sub{font:600 clamp(18px,2.6vw,34px)/1.25 var(--serif);text-transform:none;letter-spacing:.02em;color:var(--soft);margin-bottom:22px}
+.hero h1 .h1-main{display:block}.hero h1 .sub{display:block;margin-top:8px}#hero-title{margin-bottom:22px}.hero h2.sub,.hero h1 .sub{font:600 clamp(18px,2.6vw,34px)/1.25 var(--serif);text-transform:none;letter-spacing:.02em;color:var(--soft);margin-bottom:22px}.hero h1 .sub{margin-bottom:0}
 .hero p.lead{margin-bottom:30px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .hero .logo-wrap{position:relative;display:block;perspective:1400px;min-height:clamp(380px,44vw,600px)}
