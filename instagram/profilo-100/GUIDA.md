@@ -20,8 +20,8 @@ guardano gli ultimi giorni: se vi fermate, scendono.
 | `PIANO-2-SETTIMANE.md` | Calendario, copioni, didascalie, storie, risposte a PROVA |
 | `sorgenti/` | I file da cui sono fatte le immagini, per rifarle quando cambia qualcosa |
 
-Tutti i numeri usati nelle grafiche vengono dal vostro sito: 62 recensioni Google con media 4,98 (aggiornate al 2 dicembre),
-la prima ora a 20 € invece di 50 €, 65 mq, fino a 6 persone in sala, aperto 24/7. Le recensioni sono riportate parola per parola.
+Tutti i numeri usati nelle grafiche vengono dal vostro sito: 62 recensioni Google con media 4,98 (aggiornate al 2 dicembre; il sito e Google la arrotondano a 5,0),
+la prima ora a 20 € invece di 50 €, 70 mq, fino a 6 persone in sala, aperto 24/7. Le recensioni sono riportate parola per parola.
 
 ---
 
@@ -45,9 +45,10 @@ Quando cambiano le recensioni, aggiornate i numeri (una volta al mese basta).
 
 **Link:** togliete il Linktree e mettete
 ```
-backroomsstudio.it/prenota
+backroomsstudio.it/prenota/?servizio=prova
 ```
-Il pulsante WhatsApp resta com'è.
+È lo stesso link del pulsante "Prima sessione a €20" del sito: apre la prenotazione con la sessione di prova già nel carrello,
+quindi chi arriva dalla bio sceglie solo giorno e ora. Il pulsante WhatsApp resta com'è.
 
 **Foto profilo:** `1-profilo-e-highlight/foto-profilo.png`. Il logo è più grande e luminoso di quello di ora, e si legge anche a 40 pixel.
 
@@ -60,7 +61,7 @@ Togliendo il Linktree (che usava `backrooms_studio`) sparisce l'unico nome diver
 
 | Highlight | Copertina | Storie da metterci |
 |---|---|---|
-| **PREZZI** | `highlight-1-prezzi.png` | `prezzi-1-prima-ora.jpg`, `prezzi-2-listino.jpg` (facoltativa, vedi sotto) |
+| **PREZZI** | `highlight-1-prezzi.png` | `prezzi-1-prima-ora.jpg`, `prezzi-2-listino.jpg` |
 | **RECENSIONI** | `highlight-2-recensioni.png` | `recensioni-0-media.jpg` … `recensioni-5-ti-seguono.jpg` (6 storie, in ordine) |
 | **LAVORI** | `highlight-3-lavori.png` | le storie che avete già (tracce uscite dallo studio) |
 | **LO STUDIO** | `highlight-4-lo-studio.png` | le storie che avete già (la sala) |
@@ -74,8 +75,8 @@ Togliendo il Linktree (che usava `backrooms_studio`) sparisce l'unico nome diver
 4. **Ordine:** di solito Instagram mette per primo l'highlight aggiornato per ultimo. Quindi aggiornateli in quest'ordine:
    PRENOTA, LO STUDIO, LAVORI, RECENSIONI e **PREZZI per ultimo**. Così PREZZI, la prima domanda di chi compra, resta il primo.
 
-**Il listino è facoltativo.** Sulla pagina di prenotazione i prezzi ci sono già. Le pagine dei servizi del sito, però, dicono
-"preventivo su WhatsApp". Se volete restare su quella linea, in PREZZI mettete solo `prezzi-1-prima-ora.jpg`: il punteggio non cambia.
+**Il listino** riporta gli stessi prezzi della pagina pubblica del sito "Quanto costa registrare una canzone a Vicenza"
+(backroomsstudio.it/prezzi-studio-di-registrazione-vicenza).
 
 ---
 
@@ -155,7 +156,7 @@ Tutto è in `PIANO-2-SETTIMANE.md`:
 | Prima riga bio | 5/12 | 11–12 | 11–12 | cosa ottiene l'artista |
 | Resto della bio | 3/8 | 8 | 8 | prova (4,98★) e offerta (20 €) |
 | Post in evidenza | 3/10 | 3 | 10 | carosello e 2 Reel fissati |
-| Link | 3/8 | 8 | 8 | dritto alla prenotazione |
+| Link | 3/8 | 8 | 8 | dritto alla sessione di prova |
 | Storie in evidenza | 5/8 | 8 | 8 | PREZZI e copertine distinte |
 | Griglia | 3/8 | 3 | 7–8 | 9 copertine leggibili |
 | Foto profilo | 4/6 | 5–6 | 5–6 | logo più grande |
@@ -177,7 +178,6 @@ Queste cose non posso farle io: non entro nel vostro account e non pubblico nien
 
 - [ ] Passi 1 e 2 dal telefono
 - [ ] Girare i Reel e pubblicare secondo il calendario
-- [ ] Nomi e ruoli di voi tre nel Reel "Conosci noi tre" (nelle recensioni compaiono Freya, Daniele e Plugghe)
 - [ ] La terza cosa che gli artisti dimenticano di portare (Reel "Cosa portare in studio")
 - [ ] Il permesso degli artisti per i Reel con la loro voce
 - [ ] I 10 profili per il giro commenti

@@ -40,7 +40,7 @@ Apertura: 93,8/100 (traduzione inglese). Nessun passaggio dura più di 4 secondi
 | Tempo | Si dice | Scritta a schermo (max 6 parole) | Si vede |
 |---|---|---|---|
 | 0:00 | Mai registrato in studio? Prima ora: 20 euro. | PRIMA ORA: 20€ | si apre la porta ed entri (movimento dal primo fotogramma) |
-| 0:03 | Entri in una sala da 65 metri quadri. | 65 mq | panoramica della sala |
+| 0:03 | Entri in una sala da 70 metri quadri. | 70 mq | panoramica della sala |
 | 0:06 | Porti la tua crew: fino a 6 persone sul divano. | La tua crew in sala | amici sul divano |
 | 0:09 | Ti metti al microfono. | Al microfono | primo piano del microfono |
 | 0:11 | Per un'ora l'engineer ti segue, take dopo take. | 1 ora con l'engineer | engineer al banco |
@@ -69,23 +69,26 @@ Durata ~26 s · tutti e tre in camera. Apertura: 80/100 (traduzione inglese).
 | Tempo | Si dice | Scritta a schermo | Si vede |
 |---|---|---|---|
 | 0:00 | Prima di affidare il tuo pezzo, conosci noi tre. | Conosci noi tre | entrate in campo tutti e tre, camminando |
-| 0:03 | Io sono {{Nome 1}}, {{ruolo 1}}. | {{Nome 1}} · {{ruolo}} | al banco |
-| 0:05 | Io sono {{Nome 2}}, {{ruolo 2}}. | {{Nome 2}} · {{ruolo}} | al microfono o ai synth |
-| 0:08 | E io sono {{Nome 3}}, {{ruolo 3}}. | {{Nome 3}} · {{ruolo}} | sul divano |
-| 0:10 | Lo studio è ad Arcugnano: 65 metri quadri. | 65 mq · Arcugnano | panoramica |
-| 0:13 | Aperto 24 ore su 24, 7 giorni su 7. | Aperto 24/7 | luci della sala che si accendono |
-| 0:16 | Registri, fai il beat e chiudi il mix, con noi accanto. | Rec · Beat · Mix | tre inquadrature veloci |
+| 0:03 | Io sono Plugghe. | Plugghe | ognuno nella sua postazione |
+| 0:05 | Io sono Freya. | Freya | |
+| 0:07 | E io sono Astral. | Astral | |
+| 0:09 | Tutti e tre producer, fonici e mixing engineer. | Producer · Fonici · Mix | tre inquadrature veloci al lavoro |
+| 0:12 | Lo studio è ad Arcugnano: 70 metri quadri, e la tua crew entra con te. | 70 mq · Arcugnano | panoramica con il divano |
+| 0:16 | Ogni artista entra nel nostro gruppo privato: chat con tutti e tre, 7 giorni su 7. | Chat con noi tre, 7/7 | il telefono con la chat |
 | 0:20 | 62 recensioni su Google, media 4,98. | 4,98★ · 62 recensioni | schermata delle recensioni |
 | 0:22 | Commenta PROVA e ti mandiamo il link. | Commenta PROVA | tutti e tre in camera |
 | 0:24 | Adesso conosci noi tre. | Noi tre | come l'inizio |
 
-Al posto di `{{Nome}}` e `{{ruolo}}` mettete i vostri. Nelle recensioni Google compaiono **Freya**, **Daniele** e **Plugghe**: se siete voi, usate quei nomi, perché chi legge le recensioni li riconosce.
+Nomi, ruoli e gruppo privato sono quelli della sezione "Chi lavora sul tuo brano" del sito.
+Nell'inquadratura della chat sfocate nomi e messaggi degli altri artisti.
 
 **Didascalia:**
 ```
 Commenta PROVA e ti mandiamo il link: la prima ora in studio con noi costa 20€.
 
-Siamo {{Nome 1}}, {{Nome 2}} e {{Nome 3}}. Questo è il nostro studio di registrazione ad Arcugnano, Vicenza: rec, beat, mix e master, aperto 24 ore su 24.
+Siamo Plugghe, Freya e Astral, producer, fonici e mixing engineer. Ogni artista che registra da noi entra nel nostro gruppo privato, con la chat aperta con tutti e tre.
+
+Lo studio è ad Arcugnano, Vicenza: 70 mq, rec, beat, mix e master, aperto 24 ore su 24.
 
 62 recensioni su Google, media 4,98.
 
@@ -122,7 +125,7 @@ La voce "storie" del punteggio vuole una storia attiva quasi ogni giorno. Strutt
 |---|---|---|---|
 | Lun | Sondaggio | "Hai mai registrato in uno studio vero?" Sì / Non ancora | A chi risponde "Non ancora" scrivete in DM con il messaggio PROVA qui sotto |
 | Mar | Box domande | "Cosa ti blocca dal registrare il tuo pezzo?" | Ogni risposta è l'apertura di un Reel: usatela parola per parola |
-| Mer | Link | "Prima ora a 20€" → backroomsstudio.it/prenota | |
+| Mer | Link | "Prima ora a 20€" → backroomsstudio.it/prenota/?servizio=prova | |
 | Gio | Quiz | "Mix e master sono la stessa cosa?" Sì / No | Il giorno dopo, storia con la risposta |
 | Ven | Sondaggio | "Cosa registri questo weekend?" Strofa / Ritornello / Pezzo intero | Rispondete a tutti in DM |
 | Sab e Dom | | spezzoni delle sessioni (con permesso) e ricondivisioni degli artisti che vi taggano | |
@@ -140,14 +143,15 @@ Ti abbiamo scritto in DM 🎙️
 
 **In DM:**
 ```
-{{nome}}, eccolo: backroomsstudio.it/prenota
-Scegli "Prima Sessione di Prova": un'ora in sala con l'engineer a 20€, si paga in studio.
+{{nome}}, eccolo: backroomsstudio.it/prenota/?servizio=prova
+Si apre già la sessione di prova: un'ora in sala con l'engineer a 20€, si paga in studio. Scegli solo giorno e ora.
 Cosa vorresti registrare per primo?
 ```
+Online si prenota almeno 24 ore prima, con inizio tra le 14:00 e le 02:00. Se chiede un altro orario, lo fissate voi in chat.
 
 Se non risponde: un solo messaggio dopo 4 giorni, e solo se avete qualcosa di nuovo da dire (per esempio uno slot libero nel weekend). Dopo 10 giorni, l'ultimo:
 ```
-Ultimo messaggio, promesso: se un giorno vuoi provare lo studio, il link resta questo: backroomsstudio.it/prenota. In bocca al lupo col pezzo!
+Ultimo messaggio, promesso: se un giorno vuoi provare lo studio, il link resta questo: backroomsstudio.it/prenota/?servizio=prova In bocca al lupo col pezzo!
 ```
 
 Finché i commenti sono pochi, rispondete a mano. Quando diventano tanti, si può automatizzare l'invio del link con uno strumento collegato all'API ufficiale di Instagram (per esempio ManyChat).
