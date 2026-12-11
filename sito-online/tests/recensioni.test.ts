@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 // @ts-ignore: modulo JavaScript senza tipi
-import { applyToHtml, mergeReviews, relativeToDate, renderSection, summary, DATA_FILE, HTML_FILE, MAX_REMOVED } from "../scripts/recensioni.mjs";
+import { applyCounters, applyToHtml, mergeReviews, relativeToDate, renderParts, renderSection, summary, DATA_FILE, HTML_FILE, MAX_REMOVED } from "../scripts/recensioni.mjs";
 
 const base = { fonte: "Google Maps", urlGoogle: "https://maps.google.com/?cid=1", urlScrivi: "https://example.com/scrivi", aggiornato: "2026-11-01", recensioni: [] as any[] };
 const r = (id: string, n: string, s = 5, t = "", d = "un giorno fa") => ({ id, n, s, t, d });
@@ -43,20 +43,22 @@ test("rendering: testo protetto, emoji finali senza «…», stelle e contatori 
   const html = renderSection(d);
   assert.ok(!html.includes("<script>x"));
   assert.ok(html.includes("&lt;b&gt;Anna&lt;/b&gt;"));
-  assert.ok(html.includes("riga 2 🔥</q>"));
+  assert.ok(html.includes("riga 2 🔥</blockquote>"));
   assert.ok(html.includes("★★★★☆"));
-  assert.ok(html.includes("4,5 su Google · 2 recensioni"));
-  assert.ok(html.includes("Un'altra valutazione, solo stelle"));
+  assert.ok(html.includes("<b>4,5</b>") && html.includes("<span>2 recensioni</span>"));
+  assert.ok(html.includes("<summary>Un'altra valutazione a 5 stelle, senza commento</summary>"));
+  assert.equal(renderParts(d).label, "4,5 su Google · 2 recensioni");
   assert.deepEqual(summary(d), { count: 2, avg: "4,5" });
+  assert.equal(applyCounters('<a class="stars">5,0 · 53 recensioni</a><b>5,0 su Google</b><span>53 recensioni di artisti.', d), '<a class="stars">4,5 · 2 recensioni</a><b>4,5 su Google</b><span>2 recensioni di artisti.');
 });
 
 test("la pagina online è allineata a data/recensioni.json", () => {
   const data = JSON.parse(readFileSync(DATA_FILE, "utf8"));
   const html = readFileSync(HTML_FILE, "utf8");
   assert.equal(applyToHtml(html, data), html);
-  const { count } = summary(data);
-  assert.equal((html.match(new RegExp(`su Google · ${count} recensioni`, "g")) || []).length, 2);
-  assert.equal((html.match(/<figure class="slab rev( long)?">/g) || []).length, data.recensioni.filter((x: any) => x.testo).length);
+  const { count, avg } = summary(data);
+  assert.ok(html.includes(`${avg} · ${count} recensioni`), "contatore della home");
+  assert.equal((html.match(/<figure class="rev( long)?">/g) || []).length, data.recensioni.filter((x: any) => x.testo).length);
 });
 
 test("/api/recensioni: impagina il JSON letto da GitHub e lo mette in cache sulla CDN", async () => {
@@ -72,7 +74,7 @@ test("/api/recensioni: impagina il JSON letto da GitHub e lo mette in cache sull
     const body = await res.json();
     assert.equal(body.count, data.recensioni.length);
     assert.equal(body.label, `${summary(data).avg} su Google · ${data.recensioni.length} recensioni`);
-    assert.ok(body.cards.includes('<figure class="slab rev'));
+    assert.ok(body.cards.includes('<figure class="rev'));
     globalThis.fetch = (async () => new Response("no", { status: 404 })) as typeof fetch;
     assert.equal((await handler()).status, 503);
   } finally {

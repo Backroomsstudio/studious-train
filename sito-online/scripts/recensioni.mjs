@@ -2,8 +2,8 @@
 // Recensioni Google sul sito.
 //
 // Unica fonte: data/recensioni.json (le recensioni come sono su Google Maps, dalla più recente).
-// Questo script genera la sezione #recensioni di public/index.html e aggiorna il contatore
-// "5,0 su Google · N recensioni" ovunque compaia nella pagina.
+// Questo script genera la sezione #recensioni di public/index.html (tra i segnaposto RECENSIONI:INIZIO/FINE)
+// e aggiorna il contatore "5,0 · N recensioni" della hero. /pacchetto/ aggiorna il suo da /api/recensioni.
 //
 //   node scripts/recensioni.mjs                      rigenera index.html dal JSON
 //   node scripts/recensioni.mjs --sync lette.json    unisce le recensioni lette da Google, poi rigenera

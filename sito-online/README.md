@@ -7,6 +7,7 @@ Il sito online di backroomsstudio.it è il **sito statico** nella cartella `sito
 | Percorso | Cosa contiene |
 | --- | --- |
 | `sito-online/public/` | Le pagine del sito (home, /preventivo/, /listino/, pagine servizio) e il checkout `/prenota/` |
+| `public/index.html`, `public/app.js`, `public/pacchetto/` | Home con tour 3D e «Crea il tuo pacchetto» (dal 2026-12-11): file **generati** da `sito-3d/build.mjs` (`VARIANT=minimal`, sorgenti fuori da questo repo), non da modificare a mano; la sezione #recensioni la riscrive `scripts/recensioni.mjs` |
 | `sito-online/src/booking/` | Listino, sconti, Pass, slot, calendario, Stripe, email. È l'**unica fonte dei prezzi**, usata anche dalla versione Next.js |
 | `sito-online/src/prenota/main.ts` | La pagina del checkout lato browser (diventa `public/js/prenota.js` con `npm run build`) |
 | `sito-online/netlify/functions/` | Le funzioni del server: `/api/disponibilita`, `/api/prenota`, `/api/prenota/annulla`, `/api/stripe/webhook` |
@@ -116,7 +117,7 @@ npm test                     # prezzi, sconti, Pass, slot, cambio d'ora, eventi
 ## Recensioni Google (sezione #recensioni della home)
 
 - **Fonte unica:** `data/recensioni.json`, le recensioni come sono su Google Maps, dalla più recente (nome, stelle, testo, data approssimativa).
-- `src/recensioni/core.mjs` contiene la logica (unione, impaginazione); `node scripts/recensioni.mjs` rigenera la sezione #recensioni di `public/index.html` e il contatore «5,0 su Google · N recensioni» (anche nella hero). Gira da solo in `npm run build`, quindi a ogni deploy di Netlify.
+- `src/recensioni/core.mjs` contiene la logica (unione, impaginazione); `node scripts/recensioni.mjs` rigenera la sezione #recensioni di `public/index.html` (tra i segnaposto `RECENSIONI:INIZIO/FINE`) e il contatore «5,0 · N recensioni» della hero (`/pacchetto/` aggiorna il suo da `/api/recensioni`). Gira da solo in `npm run build`, quindi a ogni deploy di Netlify.
 - `node scripts/recensioni.mjs --sync lette.json` unisce l'elenco letto da Google Maps: aggiunge le nuove, aggiorna i testi cambiati, toglie quelle cancellate da Google. Se ne mancano più di 3 in una volta si ferma (lettura incompleta) e non tocca nulla.
 - **Senza deploy:** la home chiede `/api/recensioni` (`netlify/functions/recensioni.mts`), che legge `data/recensioni.json` direttamente da GitHub (branch di produzione) e restituisce la sezione già impaginata; la CDN di Netlify la tiene 30 minuti. Quindi per aggiornare le recensioni basta un commit con `[skip netlify]` nel titolo: nessun deploy, nessun credito Netlify consumato (piano Free: 300 crediti al mese, 15 a deploy di produzione). L'HTML statico si riallinea da solo al deploy successivo.
 - Ogni giorno un'attività pianificata di Claude legge le recensioni da Google Maps, lancia `--sync`, esegue i test e, solo se c'è qualcosa di nuovo, fa un commit `[skip netlify]` di `data/recensioni.json` e `public/index.html`.

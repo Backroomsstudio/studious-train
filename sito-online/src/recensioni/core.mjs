@@ -99,20 +99,24 @@ export function renderParts(data) {
   const { count, avg } = summary(data);
   const withText = data.recensioni.filter((r) => r.testo);
   const starsOnly = data.recensioni.filter((r) => !r.testo);
+  // carte e voci nel formato della home minimal (dal 2026-12-11): le carte 3D le anima public/app.js
   const card = (r) =>
-    `      <figure class="slab rev${isLong(r.testo) ? " long" : ""}"><div class="face"><div class="stars" aria-label="${starsLabel(r.stelle)}">${starsText(r.stelle)}</div>` +
-    `<q>${esc(r.testo).replace(/\n+/g, "<br>")}</q>` +
-    (isLong(r.testo) ? `<button type="button" class="rev-toggle" aria-expanded="false">Leggi tutta</button>` : "") +
-    `<figcaption class="who"><i>${esc(initial(r.nome))}</i><div>${esc(r.nome)}<small>su Google</small></div></figcaption></div></figure>`;
-  const chip = (r) =>
-    `        <li><span class="stars" aria-label="${starsLabel(r.stelle)}">${starsText(r.stelle)}</span><span>${esc(r.nome)}</span></li>`;
+    `<figure class="rev${isLong(r.testo) ? " long" : ""}"><span class="st" aria-label="${starsLabel(r.stelle)}">${starsText(r.stelle)}</span>` +
+    `<blockquote>${esc(r.testo).replace(/\n+/g, "<br>")}</blockquote>` +
+    (isLong(r.testo) ? `<button class="more-t" type="button">Leggi tutta</button>` : "") +
+    `<figcaption><i aria-hidden="true">${esc(initial(r.nome))}</i><b>${esc(r.nome)}</b><span>Google</span></figcaption></figure>`;
+  const chip = (r) => `<li><span aria-label="${starsLabel(r.stelle)}">${starsText(r.stelle)}</span>${esc(r.nome)}</li>`;
+  const all5 = starsOnly.every((r) => r.stelle === 5);
   return {
     aggiornato: data.aggiornato,
     count,
     avg,
     label: `${avg} su Google · ${count} recensioni`,
     cards: withText.map(card).join("\n"),
-    wallTitle: starsOnly.length === 1 ? "Un'altra valutazione, solo stelle" : `Altre ${starsOnly.length} valutazioni, solo stelle`,
+    wallTitle:
+      starsOnly.length === 1
+        ? `Un'altra valutazione${all5 ? " a 5 stelle" : ""}, senza commento`
+        : `Altre ${starsOnly.length} valutazioni${all5 ? " a 5 stelle" : ""}, senza commento`,
     chips: starsOnly.map(chip).join("\n"),
   };
 }
@@ -120,40 +124,33 @@ export function renderParts(data) {
 export function renderSection(data) {
   const p = renderParts(data);
   return `${START}
-<section class="sec" id="recensioni" aria-labelledby="recensioni-title" data-aggiornato="${esc(p.aggiornato)}" data-count="${p.count}">
+<section id="recensioni" class="rule" data-aggiornato="${esc(p.aggiornato)}" data-count="${p.count}">
   <div class="wrap">
-    <div class="sec-head rv"><div><div class="eyebrow">${p.label}</div><h2 class="t gold-text t3d" id="recensioni-title">Parlano gli artisti.</h2></div>
-      <div class="rev-head"><button type="button" id="rprev" aria-label="Recensioni precedenti">←</button><button type="button" id="rnext" aria-label="Recensioni successive">→</button></div></div>
+    <div class="sh"><div><span class="lab"><i></i>Recensioni Google</span><h2 class="chrome">Parlano gli artisti.</h2></div><div class="score"><b>${p.avg}</b><div><i aria-hidden="true">★★★★★</i><span>${p.count} recensioni</span></div></div></div>
     <div class="revs" id="revs" tabindex="0" aria-label="Recensioni dei clienti">
 ${p.cards}
     </div>
-    <div class="rev-more rv">
-      <h3 class="rev-more-t"${p.chips ? "" : " hidden"}>${p.wallTitle}</h3>
-      <ul class="rev-wall" aria-label="Valutazioni senza commento"${p.chips ? "" : " hidden"}>
+    <div class="revfoot"><div><a class="link" href="${esc(data.urlGoogle)}" target="_blank" rel="noopener">Leggile su Google ↗</a><a class="link" href="${esc(data.urlScrivi)}" target="_blank" rel="noopener">Lascia una recensione ↗</a></div><div class="revnav"><button type="button" id="rprev" aria-label="Recensioni precedenti">←</button><button type="button" id="rnext" aria-label="Recensioni successive">→</button></div></div>
+    <details class="wallbox"${p.chips ? "" : " hidden"}><summary>${p.wallTitle}</summary><ul class="wall" aria-label="Valutazioni senza commento">
 ${p.chips}
-      </ul>
-      <div class="rev-links"><a class="btn-ghost" href="${esc(data.urlGoogle)}" target="_blank" rel="noopener" data-track="recensioni_google">Leggile tutte su Google ↗</a><a class="btn-ghost" href="${esc(data.urlScrivi)}" target="_blank" rel="noopener" data-track="scrivi_recensione">Hai registrato da noi? Lascia una recensione ↗</a></div>
-    </div>
+    </ul></details>
   </div>
 </section>
 ${END}`;
 }
 
-export function applyToHtml(html, data) {
+/** Contatori fuori dalla sezione: «5,0 · 64 recensioni» nella home, «5,0 su Google</b><span>64 recensioni» in /pacchetto/. */
+export function applyCounters(html, data) {
   const { count, avg } = summary(data);
-  let out;
+  return html
+    .replace(/\d,\d · \d+ recensioni/g, `${avg} · ${count} recensioni`)
+    .replace(/\d,\d su Google<\/b><span>\d+ recensioni/g, `${avg} su Google</b><span>${count} recensioni`);
+}
+
+export function applyToHtml(html, data) {
   const a = html.indexOf(START);
   const b = html.indexOf(END);
-  if (a !== -1 && b > a) {
-    out = html.slice(0, a) + renderSection(data) + html.slice(b + END.length);
-  } else {
-    // Prima volta: sostituisce la sezione scritta a mano.
-    const re = /<section class="sec" id="recensioni"[\s\S]*?<\/section>/;
-    if (!re.test(html)) throw new Error("Sezione #recensioni non trovata in index.html");
-    out = html.replace(re, renderSection(data));
-  }
-  // Contatore nella hero (e ovunque compaia).
-  out = out.replace(/<b>[\d,]+<\/b> su Google · \d+ recensioni/g, `<b>${avg}</b> su Google · ${count} recensioni`);
-  return out;
+  if (a === -1 || b < a) throw new Error("Segnaposto RECENSIONI:INIZIO/FINE non trovati in index.html");
+  return applyCounters(html.slice(0, a) + renderSection(data) + html.slice(b + END.length), data);
 }
 
