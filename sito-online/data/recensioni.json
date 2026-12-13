@@ -3,8 +3,43 @@
   "placeId": "ChIJAUVFRv4xf0cRz0a2QhYqzgU",
   "urlGoogle": "https://maps.google.com/?cid=418318090488923855",
   "urlScrivi": "https://search.google.com/local/writereview?placeid=ChIJAUVFRv4xf0cRz0a2QhYqzgU",
-  "aggiornato": "2026-12-10",
+  "aggiornato": "2026-12-13",
   "recensioni": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tGb01VbzBOMGxFVlhWME5GcG5hazh0VjJWTWRuYxAB",
+      "nome": "Giovanni Bomitali",
+      "stelle": 5,
+      "testo": "Perfetto e confortevole,il personale gentilissimo,lo consiglio a tutti.",
+      "data": "2026-12-12"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2t4ME1FaFdRVTFoVmxneldGWTBhM1ZXZWpkdmJtYxAB",
+      "nome": "g7z7t",
+      "stelle": 5,
+      "testo": "Aperti ad ogni tipo di conversazione e realizzano la tua idea come la vuoi se non meglio",
+      "data": "2026-12-12"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2s4MFJYQjRiRnB5U1VKaGMyNU5NMWsxTUROalduYxAB",
+      "nome": "Jodia Rahmat",
+      "stelle": 5,
+      "testo": "Cordiali ed onesti",
+      "data": "2026-12-12"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2twQ01uaFlkM2swVFdOcVFtcDZkQzAzU0VsWU1WRRAB",
+      "nome": "Sohail",
+      "stelle": 5,
+      "testo": "I goat for real, studio trattato al millimetro e qualità top",
+      "data": "2026-12-12"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xaNlkzUkRWR0pHVERWTVRucFNTbFpDYjNRdGRIYxAB",
+      "nome": "sohail danoune",
+      "stelle": 5,
+      "testo": "I goat for real",
+      "data": "2026-12-12"
+    },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2psbVEzWlJhVVJSTURKYVdHdGxWMkZNZDBOMmQzYxAB",
       "nome": "olli",
