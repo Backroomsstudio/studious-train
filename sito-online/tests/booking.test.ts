@@ -2,7 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { bookableServices, getService, bookingMinutes, unitsPerBlock, planBlocks, packages, getPackage } from "../src/booking/catalog.ts";
 import { quote, discountFor, formatEuro, cartQuote } from "../src/booking/pricing.ts";
-import { slotsForDay, romeToUtc, romeDay, isBookable, fitsAt, addDays, isValidDay, DEFAULT_RULES } from "../src/booking/slots.ts";
+import { slotsForDay, romeToUtc, romeDay, romeTimeLabel, isBookable, fitsAt, addDays, isValidDay, DEFAULT_RULES } from "../src/booking/slots.ts";
+
+const romeTimeLabelOf = (iso: string) => romeTimeLabel(new Date(iso));
 
 const ALL_DAY = { ...DEFAULT_RULES, minNoticeMinutes: 3 * 60, openHour: 0, closeHour: 0 };
 
@@ -186,24 +188,40 @@ test("fascia oraria prenotabile, anche oltre la mezzanotte", () => {
   assert.equal(slotsForDay("2026-12-10", 60, [], now, { ...base, openHour: 0, closeHour: 0 }).length, 24);
 });
 
-test("orari online dello studio: dalle 14:00 alle 02:00 della notte dopo", () => {
+test("orari online dello studio: dalle 14:00 a mezzanotte", () => {
   const now = new Date("2026-01-01T00:00:00Z");
   const slots = slotsForDay("2026-12-10", 60, [], now);
   assert.deepEqual(
     slots.map((s) => s.label),
-    ["14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00", "23:30", "00:00", "00:30", "01:00"],
+    ["14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00"],
   );
-  // dopo mezzanotte è la notte tra giovedì 10 e venerdì 11
-  assert.equal(slots.at(-1)!.start, "2026-12-11T00:00:00.000Z");
-  // Un blocco di 2 ore finisce entro le 02:00: ultimo inizio a mezzanotte
-  assert.equal(slotsForDay("2026-12-10", 120, [], now).at(-1)!.label, "00:00");
+  // Un'ora: ultimo inizio alle 23:00, finisce a mezzanotte
+  assert.equal(slots.at(-1)!.end, "2026-12-10T23:00:00.000Z");
+  // Un'ora e mezza: ultimo inizio alle 22:30, finisce a mezzanotte
+  assert.equal(slotsForDay("2026-12-10", 90, [], now).at(-1)!.label, "22:30");
+  // Due ore: ultimo inizio alle 22:00
+  assert.equal(slotsForDay("2026-12-10", 120, [], now).at(-1)!.label, "22:00");
+  // Nessun inizio tra mezzanotte e le 14:00
+  for (const d of ["2026-12-10", "2026-07-15", "2026-03-29", "2026-10-25"]) {
+    for (const minutes of [30, 60, 90, 150, 360]) {
+      for (const s of slotsForDay(d, minutes, [], now)) {
+        const hour = Number(s.label.slice(0, 2));
+        assert.ok(hour >= 14, `${d} ${s.label} (${minutes} min) prima delle 14:00`);
+        assert.ok(romeDay(new Date(s.end)) === d || romeTimeLabelOf(s.end) === "00:00", `${d} ${s.label} (${minutes} min) finisce dopo mezzanotte`);
+      }
+    }
+  }
 });
 
-test("il server accetta gli inizi dopo mezzanotte e rifiuta quelli fuori fascia", () => {
+test("il server rifiuta gli orari dopo mezzanotte e prima delle 14:00", () => {
   const now = new Date("2026-12-01T00:00:00Z");
-  assert.equal(isBookable("2026-12-11T00:00:00.000Z", 60, [], now), true); // 01:00 di venerdì, fascia di giovedì
-  assert.equal(isBookable("2026-12-11T00:00:00.000Z", 120, [], now), false); // finirebbe alle 03:00
-  assert.equal(isBookable("2026-12-11T01:00:00.000Z", 60, [], now), false); // 02:00: studio chiuso
+  assert.equal(isBookable("2026-12-10T22:00:00.000Z", 60, [], now), true); // 23:00–00:00
+  assert.equal(isBookable("2026-12-10T21:30:00.000Z", 90, [], now), true); // 22:30–00:00
+  assert.equal(isBookable("2026-12-10T22:00:00.000Z", 90, [], now), false); // 23:00: finirebbe alle 00:30
+  assert.equal(isBookable("2026-12-10T22:30:00.000Z", 60, [], now), false); // 23:30: finirebbe alle 00:30
+  assert.equal(isBookable("2026-12-10T23:00:00.000Z", 60, [], now), false); // 00:00 di venerdì
+  assert.equal(isBookable("2026-12-11T00:00:00.000Z", 60, [], now), false); // 01:00 di venerdì
+  assert.equal(isBookable("2026-12-11T01:00:00.000Z", 60, [], now), false); // 02:00
   assert.equal(isBookable("2026-12-10T12:00:00.000Z", 60, [], now), false); // 13:00: prima dell'apertura
   assert.equal(isBookable("2026-12-10T13:00:00.000Z", 60, [], now), true); // 14:00
 });
@@ -217,14 +235,17 @@ test("non si prenota a meno di 24 ore dall'inizio", () => {
   assert.equal(isBookable("2026-12-11T12:00:00.000Z", 60, [], now), false); // 13:00 di domani: fuori fascia
 });
 
-test("appuntamenti di fila: si può iniziare alla mezz'ora, dentro la fascia 14–02", () => {
+test("appuntamenti di fila: si può iniziare alla mezz'ora, dentro la fascia 14–24", () => {
   const now = new Date("2026-12-01T00:00:00Z");
   // beat 14:00–15:30 poi registrazione 15:30–18:00 (ora di Roma = UTC+1)
   assert.equal(fitsAt("2026-12-10T14:30:00.000Z", 150, [{ start: "2026-12-10T13:00:00.000Z", end: "2026-12-10T14:30:00.000Z" }], now), true);
   assert.equal(fitsAt("2026-12-10T14:15:00.000Z", 60, [], now), false); // non è una mezz'ora
   assert.equal(fitsAt("2026-12-10T12:30:00.000Z", 60, [], now), false); // 13:30, prima dell'apertura
-  assert.equal(fitsAt("2026-12-11T00:30:00.000Z", 30, [], now), true); // 01:30–02:00
-  assert.equal(fitsAt("2026-12-11T00:30:00.000Z", 60, [], now), false); // finirebbe alle 02:30
+  assert.equal(fitsAt("2026-12-10T22:30:00.000Z", 30, [], now), true); // 23:30–00:00
+  assert.equal(fitsAt("2026-12-10T21:30:00.000Z", 90, [], now), true); // 22:30–00:00
+  assert.equal(fitsAt("2026-12-10T22:30:00.000Z", 60, [], now), false); // finirebbe alle 00:30
+  assert.equal(fitsAt("2026-12-10T23:00:00.000Z", 30, [], now), false); // 00:00–00:30
+  assert.equal(fitsAt("2026-12-11T00:30:00.000Z", 30, [], now), false); // 01:30–02:00
   assert.equal(fitsAt("2026-12-10T13:00:00.000Z", 60, [{ start: "2026-12-10T13:30:00.000Z", end: "2026-12-10T14:00:00.000Z" }], now), false);
 });
 
@@ -261,6 +282,6 @@ test("si può prenotare a ogni mezz'ora, non solo alle ore piene", () => {
   const now = new Date("2026-11-20T10:00:00Z");
   const labels = slotsForDay("2026-12-02", 90, [], now).map((s) => s.label);
   assert.deepEqual(labels.slice(0, 4), ["14:00", "14:30", "15:00", "15:30"]);
-  // l'ultimo inizio per 1 h 30 è 00:30 (finisce alle 02:00)
-  assert.equal(labels.at(-1), "00:30");
+  // l'ultimo inizio per 1 h 30 è 22:30 (finisce a mezzanotte)
+  assert.equal(labels.at(-1), "22:30");
 });

@@ -157,7 +157,7 @@ const canPayCash = () => services().every((x) => x.cashAllowed) && !activePreset
 const canPayOnline = () => services().every((x) => x.onlineAllowed !== false);
 const activePresetPass = (): Pass | null => (state.presetPass && state.mode === "misura" && passCovers(state.presetPass, lines()) ? state.presetPass : null);
 const policyNeeded = () => state.payment === "online" && blocks().length > 0;
-/** Tutto di fila lo stesso giorno: possibile solo se l'intera sequenza sta nella fascia 14:00–02:00. */
+/** Tutto di fila lo stesso giorno: possibile solo se l'intera sequenza sta nella fascia 14:00–00:00. */
 const windowMinutes = () => {
   const w = bookableWindow(today);
   return (w.close.getTime() - w.open.getTime()) / 60000;
@@ -808,7 +808,7 @@ function stepWhen() {
     h(
       "p",
       { class: "bk-hint" },
-      "Si prenota online almeno 24 ore prima, dalle 14:00 alle 02:00 (le ore dopo mezzanotte sono in fondo al giorno). Per altri orari ",
+      "Si prenota online almeno 24 ore prima, dalle 14:00 a mezzanotte: l'ultima sessione finisce alle 00:00. Lo studio è aperto fino alle 02:00: per le sessioni dopo mezzanotte o per altri orari ",
       h("a", { href: `https://wa.me/${studio.whatsapp}`, target: "_blank", rel: "noopener" }, "scrivici su WhatsApp"),
       ".",
     ),

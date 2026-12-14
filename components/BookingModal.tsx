@@ -70,7 +70,8 @@ export function BookingTrigger({
   );
 }
 
-const TIME_SLOTS = ["Mattina", "Pomeriggio", "Sera", "Notte", "Flessibile"];
+// Online si prenota solo dalle 14:00 a mezzanotte; dopo mezzanotte (lo studio chiude alle 02:00) si concorda in chat.
+const TIME_SLOTS = ["Pomeriggio (14:00–18:00)", "Sera (18:00–24:00)", "Flessibile"];
 const CREW_SIZES = [0, 1, 2, 3, 4, 5, 6];
 
 type Status = "idle" | "sent";

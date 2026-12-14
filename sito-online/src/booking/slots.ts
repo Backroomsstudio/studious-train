@@ -16,7 +16,8 @@ export interface BookingRules {
    * Fascia oraria prenotabile online (ore di Roma, 0–23): apertura e chiusura.
    * Ogni sessione deve iniziare dopo l'apertura e finire entro la chiusura.
    * Se la chiusura è minore o uguale all'apertura la fascia passa la mezzanotte e appartiene
-   * al giorno in cui apre: con 14 → 2 il "venerdì" va da venerdì 14:00 a sabato 02:00.
+   * al giorno in cui apre: con 14 → 0 il "venerdì" va da venerdì 14:00 a sabato 00:00,
+   * con 14 → 2 andrebbe da venerdì 14:00 a sabato 02:00.
    * Apertura = chiusura = 24 ore (studio aperto 24/7).
    */
   openHour: number;
@@ -28,10 +29,11 @@ export const DEFAULT_RULES: BookingRules = {
   minNoticeMinutes: 24 * 60,
   horizonDays: 60,
   stepMinutes: 30,
-  // Disponibilità online dalle 14:00 alle 02:00 della notte dopo: l'ultima sessione finisce alle 02:00.
-  // Le altre ore si concordano su WhatsApp.
+  // Disponibilità online dalle 14:00 a mezzanotte: ogni sessione finisce entro le 00:00
+  // (ultimo inizio 23:00 per un'ora, 22:30 per un'ora e mezza). Nessuna prenotazione online tra le 00:00 e le 14:00.
+  // Lo studio resta aperto fino alle 02:00: le sessioni dopo mezzanotte si concordano in chat (WhatsApp).
   openHour: 14,
-  closeHour: 2,
+  closeHour: 0,
 };
 
 export interface Interval {
@@ -123,7 +125,7 @@ export function bookableWindow(day: string, rules: BookingRules = DEFAULT_RULES)
 
 /**
  * Tutti gli inizi possibili nella fascia di un giorno di Roma, con il loro stato, in ordine di orario.
- * La fascia può passare la mezzanotte (es. 14:00 → 02:00): gli inizi dopo mezzanotte stanno nel giorno in cui la fascia apre.
+ * La fascia può arrivare a mezzanotte o passarla (es. 14:00 → 00:00, 14:00 → 02:00): gli inizi dopo mezzanotte stanno nel giorno in cui la fascia apre.
  * Si propongono solo i blocchi che finiscono entro la chiusura.
  * Uno slot è "libero" solo se l'intero blocco [inizio, inizio + durata) non tocca nessun impegno.
  */

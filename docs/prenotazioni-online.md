@@ -55,7 +55,7 @@ Si modifica tutto in `sito-online/src/booking/catalog.ts`:
 - **Pass**: contenuti e prezzi in `passes`, ulteriore sconto dal checkout in `PASS_CHECKOUT_EXTRA_DISCOUNT` (oggi 10%).
 - **Caparra**: il checkout non chiede caparre: si paga tutto online oppure tutto in contanti in studio.
 - **Cancellazioni**: per pagare online una sessione in studio il cliente spunta le condizioni. Può spostare o annullare avvisando almeno 24 ore prima; se avvisa meno di 24 ore prima, o non si presenta, il pagamento online non è rimborsabile. Il testo è in `CANCELLATION_POLICY` (`catalog.ts`). La pagina completa è `/prenota/condizioni/`. L'accettazione viene scritta nell'evento del calendario e ricordata nell'email e nella pagina di Stripe.
-- **Preavviso minimo** (24 ore), **giorni prenotabili** (60) e **fascia oraria prenotabile online** (`openHour`/`closeHour`, oggi dalle 14:00 alle 02:00 della notte dopo: l'ultima sessione finisce alle 02:00): li trovi in `DEFAULT_RULES`, nel file `sito-online/src/booking/slots.ts`.
+- **Preavviso minimo** (24 ore), **giorni prenotabili** (60) e **fascia oraria prenotabile online** (`openHour`/`closeHour`, oggi dalle 14:00 a mezzanotte: l'ultima sessione finisce alle 00:00; lo studio resta aperto fino alle 02:00 e le sessioni dopo mezzanotte si fissano in chat): li trovi in `DEFAULT_RULES`, nel file `sito-online/src/booking/slots.ts`.
 - **Cosa rende occupato uno slot**: ogni evento del calendario dello studio, tranne quelli segnati come **"Disponibile"** in Google Calendar (utile per promemoria come "FATTURE" o compleanni).
 
 ## Attivazione (una volta sola)
