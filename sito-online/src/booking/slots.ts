@@ -1,5 +1,5 @@
 /**
- * Calcolo degli slot liberi. Lo studio è aperto 24/7: ogni ora piena (ora di Roma) è un possibile inizio.
+ * Calcolo degli slot liberi nella fascia prenotabile online (DEFAULT_RULES): ogni mezz'ora (ora di Roma) è un possibile inizio.
  * Modulo puro, condiviso tra browser (per disegnare il calendario) e server (per ricontrollare prima di vendere).
  */
 
@@ -18,7 +18,7 @@ export interface BookingRules {
    * Se la chiusura è minore o uguale all'apertura la fascia passa la mezzanotte e appartiene
    * al giorno in cui apre: con 14 → 0 il "venerdì" va da venerdì 14:00 a sabato 00:00,
    * con 14 → 2 andrebbe da venerdì 14:00 a sabato 02:00.
-   * Apertura = chiusura = 24 ore (studio aperto 24/7).
+   * Apertura = chiusura = tutte le 24 ore.
    */
   openHour: number;
   closeHour: number;
