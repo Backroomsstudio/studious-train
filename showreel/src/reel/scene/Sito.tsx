@@ -69,7 +69,7 @@ const Giro = ({ ml, t }: { ml: number; t: number }) => {
 
 /** Le quattro luci del tour, una per volta. */
 const Luci = ({ ml }: { ml: number }) => (
-  <group position={[-1.4, CENTRO + 1.05, 0.8]}>
+  <group position={[-1.2, CENTRO + 1.05, 0.8]}>
     {LED.map((l, i) => {
       const k = pop(ml, l.a, 0.35);
       if (k <= 0.001) return null;
