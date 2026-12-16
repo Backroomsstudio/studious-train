@@ -22,7 +22,8 @@
     "render:draft": "remotion render src/remotion/index.ts Showreel16x9 out/showreel-16x9-bozza.mp4 --scale=0.5 --props='{\"bozza\":true}'",
     "render": "tsx scripts/check.ts --strict && remotion render src/remotion/index.ts Showreel16x9 out/showreel-16x9.mp4 && tsx scripts/srt.ts",
     "pack": "tsx scripts/pack.mjs",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "sfx": "tsx scripts/sfx.ts"
   },
   "dependencies": {
     "@fontsource/caveat": "5.3.1",
