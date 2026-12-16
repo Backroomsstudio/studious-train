@@ -27,7 +27,7 @@ const gearGeometry = (R: number, teeth: number, depth: number, hole: number): TH
 };
 
 /** Coppia di ingranaggi su un albero: «si apre» separandosi lungo z. */
-const Ingranaggio = ({ spin, explode }: { spin: number; explode: number }) => {
+const Ingranaggio = ({ spin, explode, accento }: { spin: number; explode: number; accento: string }) => {
   const big = useMemo(() => gearGeometry(1.1, 18, 0.32, 0.22), []);
   const small = useMemo(() => gearGeometry(0.62, 10, 0.32, 0.14), []);
   useEffect(() => () => [big, small].forEach((g) => g.dispose()), [big, small]);
@@ -37,7 +37,7 @@ const Ingranaggio = ({ spin, explode }: { spin: number; explode: number }) => {
         <meshStandardMaterial color={COLORI.metallo} metalness={0.55} roughness={0.3} />
       </mesh>
       <mesh geometry={small} rotation={[0, 0, -spin * (18 / 10) + 0.17]} position={[1.6, 0.35, explode * 0.7]}>
-        <meshStandardMaterial color={COLORI.firma} metalness={0.2} roughness={0.4} />
+        <meshStandardMaterial color={accento} metalness={0.2} roughness={0.4} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.2, 0.2, 0.6 + explode * 1.6, 24]} />
@@ -80,7 +80,7 @@ const PROFILO_TAZZA: [number, number][] = [
   [0, 0.1],
 ];
 
-const Tazza = ({ spin, explode }: { spin: number; explode: number }) => {
+const Tazza = ({ spin, explode, accento }: { spin: number; explode: number; accento: string }) => {
   const body = useMemo(() => new THREE.LatheGeometry(PROFILO_TAZZA.map(([x, y]) => new THREE.Vector2(x, y)), 64), []);
   useEffect(() => () => body.dispose(), [body]);
   return (
@@ -95,7 +95,7 @@ const Tazza = ({ spin, explode }: { spin: number; explode: number }) => {
       </mesh>
       <mesh position={[0, 0.86 + explode * 0.6, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.675, 0.025, 12, 64]} />
-        <meshStandardMaterial color={COLORI.firma} roughness={0.4} />
+        <meshStandardMaterial color={accento} roughness={0.4} />
       </mesh>
       <mesh position={[0, -0.04, 0]}>
         <cylinderGeometry args={[1.05, 0.9, 0.08, 64]} />
@@ -105,12 +105,18 @@ const Tazza = ({ spin, explode }: { spin: number; explode: number }) => {
   );
 };
 
-export type ProductProps = GroupProps & { kind: ProdottoId; spin?: number; explode?: number };
+export type ProductProps = GroupProps & {
+  kind: ProdottoId;
+  spin?: number;
+  explode?: number;
+  /** Colore del dettaglio (ingranaggio piccolo, filo della tazza): arancio firma se non si dice altro. */
+  accento?: string;
+};
 
-export const Product = ({ kind, spin = 0, explode = 0, ...group }: ProductProps) => (
+export const Product = ({ kind, spin = 0, explode = 0, accento = COLORI.firma, ...group }: ProductProps) => (
   <group {...group}>
-    {kind === 'ingranaggio' && <Ingranaggio spin={spin} explode={explode} />}
+    {kind === 'ingranaggio' && <Ingranaggio spin={spin} explode={explode} accento={accento} />}
     {kind === 'anello' && <Anello spin={spin} explode={explode} />}
-    {kind === 'tazza' && <Tazza spin={spin} explode={explode} />}
+    {kind === 'tazza' && <Tazza spin={spin} explode={explode} accento={accento} />}
   </group>
 );

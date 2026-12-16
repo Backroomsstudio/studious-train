@@ -31,3 +31,14 @@ export const PESI_DA_CARICARE: ReadonlyArray<{ family: string; weight: number }>
   { family: 'IBM Plex Mono', weight: 500 },
   { family: 'Caveat', weight: 700 },
 ];
+
+/** Toni del reel verticale: scritte bianche o oro, contorni e luci nei toni dell'oro, fondo blu notte. */
+export const TONI_REEL = {
+  oro: COLORI.oro,
+  oroChiaro: '#F3D58A',
+  ambra: '#C98A2E',
+  avorio: '#FFF3D6',
+  notte: '#1C2B5E',
+  /** Fondo delle pillole e delle lastre: nero caldo. */
+  nero: '#121116',
+} as const;

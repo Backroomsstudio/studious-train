@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
 import { AbsoluteFill } from 'remotion';
 import { easeOutCubic } from '../core/ease';
-import { statoRiga } from './parole';
+import { aspettoParola, statoRiga } from './parole';
+import { TINTE_SCRITTE } from './tinte';
 
 /**
  * Zona dei sottotitoli nel 1080×1920: sopra l'interfaccia di Instagram (che parte a 1560),
@@ -10,10 +11,7 @@ import { statoRiga } from './parole';
 export const ZONA_SOTTOTITOLI = { x: 72, larghezza: 880, basso: 1560, alto: 1300 } as const;
 const ALTEZZA = 1920;
 const CORPO = 70;
-/** Parola non ancora detta: come le righe spente dei testi di Apple Music. */
-const SPENTA = 0.3;
-
-/** Sottotitoli in stile Apple Music: la riga entra dal basso, le parole si accendono una alla volta, poi sale e sfuma. */
+/** Sottotitoli in stile Apple: la riga entra dal basso, le parole compaiono bianche una alla volta, poi sale e sfuma. */
 export const Sottotitoli = ({ t }: { t: number }) => {
   const r = statoRiga(t);
   const e = easeOutCubic(r.entrata);
@@ -51,22 +49,28 @@ export const Sottotitoli = ({ t }: { t: number }) => {
             fontSize: CORPO,
             lineHeight: 1.08,
             letterSpacing: '-0.025em',
-            color: '#FFFFFF',
+            color: TINTE_SCRITTE.bianco,
           }}
         >
-          {r.parole.map((w, i) => (
-            <Fragment key={`${r.indice}-${i}`}>
-              {i > 0 && ' '}
-              <span
-                style={{
-                  opacity: SPENTA + (1 - SPENTA) * w.accesa,
-                  textShadow: `0 0 ${22 * w.accesa}px rgba(255,255,255,${0.35 * w.accesa})`,
-                }}
-              >
-                {w.parola}
-              </span>
-            </Fragment>
-          ))}
+          {r.parole.map((w, i) => {
+            const a = aspettoParola(w.accesa);
+            return (
+              <Fragment key={`${r.indice}-${i}`}>
+                {i > 0 && ' '}
+                <span
+                  style={{
+                    display: 'inline-block',
+                    opacity: a.opacita,
+                    transform: `translateY(${a.sale}px)`,
+                    filter: `blur(${a.sfocatura}px)`,
+                    textShadow: `0 0 18px rgba(255,255,255,${0.22 * a.opacita})`,
+                  }}
+                >
+                  {w.parola}
+                </span>
+              </Fragment>
+            );
+          })}
         </p>
       </div>
     </AbsoluteFill>

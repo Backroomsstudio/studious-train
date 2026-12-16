@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { RoundedBox } from '@react-three/drei';
 import type { ThreeElements } from '@react-three/fiber';
 import * as THREE from 'three';
-import { COLORI } from '../theme';
+import { COLORI, TONI_REEL } from '../theme';
 
 type GroupProps = Omit<ThreeElements['group'], 'children'>;
 
@@ -39,10 +39,10 @@ export const Stella3D = ({ accesa, ...group }: GroupProps & { accesa: number }) 
 };
 
 /** Lastra di vetro scuro con bordo luminoso: base per schede, notifiche e numeri. */
-export const Lastra = ({ w, h, bordo = COLORI.firma, luce = 0.6, children, ...group }: GroupProps & { w: number; h: number; bordo?: string; luce?: number; children?: React.ReactNode }) => (
+export const Lastra = ({ w, h, bordo = TONI_REEL.oro, luce = 0.6, children, ...group }: GroupProps & { w: number; h: number; bordo?: string; luce?: number; children?: React.ReactNode }) => (
   <group {...group}>
     <RoundedBox args={[w, h, 0.06]} radius={Math.min(0.18, h / 4)} smoothness={4}>
-      <meshStandardMaterial color="#0d0d12" metalness={0.3} roughness={0.35} transparent opacity={0.88} />
+      <meshStandardMaterial color={TONI_REEL.nero} metalness={0.3} roughness={0.35} transparent opacity={0.88} />
     </RoundedBox>
     <mesh position={[0, 0, -0.035]}>
       <planeGeometry args={[w + 0.05, h + 0.05]} />
@@ -61,12 +61,12 @@ export const Casella = ({ colore, giro = 0, luce = 0, ...group }: GroupProps & {
   </group>
 );
 
-/** Luci della scena: chiave bianca, controluce arancione e blu. */
+/** Luci della scena: chiave bianca e due controluci neutre, così bianco e oro restano puliti. */
 export const Luci = () => (
   <>
-    <ambientLight intensity={0.35} />
+    <ambientLight intensity={0.45} />
     <directionalLight position={[3, 5, 8]} intensity={1.6} />
-    <pointLight position={[-4, 3, 2]} intensity={40} color={COLORI.firma} />
-    <pointLight position={[4, -3, 2]} intensity={40} color={COLORI.accento} />
+    <pointLight position={[-4, 3, 2]} intensity={26} color={TONI_REEL.avorio} />
+    <pointLight position={[4, -3, 2]} intensity={18} color="#FFFFFF" />
   </>
 );

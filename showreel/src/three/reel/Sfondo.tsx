@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import * as THREE from 'three';
-import { COLORI } from '../theme';
+import { TONI_REEL } from '../theme';
 
 const VERTEX = /* glsl */ `
 varying vec2 vUv;
@@ -40,8 +40,8 @@ void main() {
   col += uA * smoothstep(0.48, 1.0, n) * 0.5 * uLuce;
   col += uB * smoothstep(0.52, 1.0, m) * 0.42 * uLuce;
   vec2 g = abs(fract(p * 3.0 + vec2(0.0, t * 2.0)) - 0.5);
-  col += smoothstep(0.485, 0.5, max(g.x, g.y)) * (0.025 + 0.06 * uColpo);
-  col *= 1.0 + 0.7 * uColpo;
+  col += smoothstep(0.485, 0.5, max(g.x, g.y)) * 0.018;
+  col *= 1.0 + 0.15 * uColpo;
   col *= smoothstep(1.45, 0.15, length((vUv - 0.5) * vec2(1.0, 1.25)));
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -49,7 +49,7 @@ void main() {
 export type SfondoProps = { t: number; colpo: number; aspect: number; luce?: number; a?: string; b?: string };
 
 /** Fondo a tutto schermo, indipendente dalla camera. */
-export const Sfondo = ({ t, colpo, aspect, luce = 1, a = COLORI.firma, b = COLORI.accento }: SfondoProps) => {
+export const Sfondo = ({ t, colpo, aspect, luce = 1, a = TONI_REEL.oro, b = TONI_REEL.notte }: SfondoProps) => {
   const uniforms = useMemo(
     () => ({
       uT: { value: 0 },

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import * as THREE from 'three';
-import { COLORI } from '../theme';
+import { TONI_REEL } from '../theme';
 
 const QUANTE = 70;
 const PROFONDITA = 46;
@@ -11,7 +11,7 @@ export const Scie = ({ t, forza }: { t: number; forza: number }) => {
     () =>
       Array.from({ length: QUANTE }, (_, i) => {
         const a = (i / QUANTE) * Math.PI * 2 + Math.sin(i * 12.9) * 0.3;
-        return { a, r: 1.6 + ((i * 7) % 11) * 0.22, z0: ((i * 37) % PROFONDITA), lung: 2 + (i % 5) * 0.9, colore: i % 3 === 0 ? COLORI.accento : i % 3 === 1 ? COLORI.firma : '#ffffff' };
+        return { a, r: 1.6 + ((i * 7) % 11) * 0.22, z0: ((i * 37) % PROFONDITA), lung: 2 + (i % 5) * 0.9, colore: i % 3 === 0 ? TONI_REEL.oroChiaro : i % 3 === 1 ? TONI_REEL.oro : '#ffffff' };
       }),
     [],
   );

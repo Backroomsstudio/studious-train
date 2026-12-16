@@ -1,11 +1,10 @@
 import { easeInOutCubic, easeOutCubic, lerp, range } from '../../core/ease';
-import { Chip } from '../../three/kit';
 import { appear, pop } from '../../three/anim';
 import { RIPRESE } from '../../three/reel/preloadReel';
-import { Testo3D } from '../../three/reel/Testo3D';
-import { COLORI } from '../../three/theme';
-import { Txt } from '../../three/Txt';
+import { TONI_REEL } from '../../three/theme';
+import { LUCI_DEL_SITO } from '../tinte';
 import { CENTRO, Clip, SCHERMO, Telefono, type ScenaProps } from './comune';
+import { Pillola, Scritta, Scritta3D } from './scritte';
 
 /** Secondi della ripresa del tour in cui il sito cambia tappa e luci (vedi scripts/riprese.mjs). */
 const TOUR = { tappa: 70 / 30, viola: 150 / 30, blu: 195 / 30 };
@@ -13,10 +12,10 @@ const TOUR = { tappa: 70 / 30, viola: 150 / 30, blu: 195 / 30 };
 const PULSANTE_Y = 0.864;
 
 const LED = [
-  { nome: 'Rosso', colore: '#FF2A2A', a: 0.2 },
-  { nome: 'Viola', colore: '#8B3DFF', a: 0.6 },
-  { nome: 'Blu', colore: '#2F6BFF', a: 1.0 },
-  { nome: 'Bianco caldo', colore: '#FFD9A0', a: 1.4 },
+  { nome: 'Rosso', colore: LUCI_DEL_SITO.rosso, a: 0.2 },
+  { nome: 'Viola', colore: LUCI_DEL_SITO.viola, a: 0.6 },
+  { nome: 'Blu', colore: LUCI_DEL_SITO.blu, a: 1.0 },
+  { nome: 'Bianco caldo', colore: LUCI_DEL_SITO.biancoCaldo, a: 1.4 },
 ];
 
 /** Quale ripresa e quale secondo mostra il telefono a `lt` secondi dall'inizio della sezione. */
@@ -46,7 +45,7 @@ const telefono = (lt: number) => {
 const coloreLed = (tempoTour: number): string => (tempoTour >= TOUR.blu ? LED[2].colore : tempoTour >= TOUR.viola ? LED[1].colore : LED[0].colore);
 
 /** Anello che gira intorno al telefono e conta i gradi. */
-const Giro = ({ ml, t, colore }: { ml: number; t: number; colore: string }) => {
+const Giro = ({ ml, t }: { ml: number; t: number }) => {
   const k = appear(ml, 0, 0.35);
   const gradi = Math.round(range(ml, 0.4, 1.4) * 360);
   return (
@@ -54,7 +53,7 @@ const Giro = ({ ml, t, colore }: { ml: number; t: number; colore: string }) => {
       <group position={[0, 0.55, 0]} rotation={[1.2, 0, t * 0.9]} scale={Math.max(0.001, k)}>
         <mesh>
           <torusGeometry args={[1.95, 0.018, 12, 160]} />
-          <meshBasicMaterial color={colore} toneMapped={false} />
+          <meshBasicMaterial color={TONI_REEL.oro} toneMapped={false} />
         </mesh>
         <mesh position={[1.95, 0, 0]}>
           <sphereGeometry args={[0.07, 16, 16]} />
@@ -62,7 +61,7 @@ const Giro = ({ ml, t, colore }: { ml: number; t: number; colore: string }) => {
         </mesh>
       </group>
       <group position={[0.9, -0.6, 1.2]} rotation={[0, -0.3, 0.06]} scale={Math.max(0.001, pop(ml, 0.3, 0.4))}>
-        <Testo3D testo={`${gradi}°`} size={0.42} colore={COLORI.firma} luce={1.3} larghezza={1.5} />
+        <Scritta3D testo={`${gradi}°`} size={0.42} tinta="oro" luce={0.6} larghezza={1.5} />
       </group>
     </group>
   );
@@ -70,7 +69,7 @@ const Giro = ({ ml, t, colore }: { ml: number; t: number; colore: string }) => {
 
 /** Le quattro luci del tour, una per volta. */
 const Luci = ({ ml }: { ml: number }) => (
-  <group position={[-1.62, CENTRO + 1.05, 0.8]}>
+  <group position={[-1.4, CENTRO + 1.05, 0.8]}>
     {LED.map((l, i) => {
       const k = pop(ml, l.a, 0.35);
       if (k <= 0.001) return null;
@@ -80,7 +79,7 @@ const Luci = ({ ml }: { ml: number }) => (
             <sphereGeometry args={[0.17, 24, 24]} />
             <meshBasicMaterial color={l.colore} toneMapped={false} />
           </mesh>
-          <Txt text={l.nome} size={0.1} font="mono" color="#FFFFFF" align="center" anchorY="middle" uppercase tracking={0.1} position={[0, -0.22, 0]} />
+          <Scritta text={l.nome} size={0.1} font="mono" align="center" anchorY="middle" uppercase tracking={0.1} position={[0, -0.22, 0]} />
         </group>
       );
     })}
@@ -95,7 +94,7 @@ export const Sito = ({ t, lt, m, ml, useClip }: ScenaProps) => {
   return (
     <group>
       <group position={[p.x, p.y, 0]} rotation={[0, p.ry, 0]} scale={p.s}>
-        <Telefono alone={m === 3 ? coloreLed(s.tempo) : COLORI.firma} luce={0.5}>
+        <Telefono alone={m === 3 ? coloreLed(s.tempo) : TONI_REEL.ambra} luce={0.5}>
           <Clip file={RIPRESE[s.clip]} poster={s.clip === 'home' ? RIPRESE.homePoster : RIPRESE.tourPoster} tempo={s.tempo} useClip={useClip} />
           {tocco > 0 && tocco < 1 && (
             <mesh position={[0, (0.5 - PULSANTE_Y) * SCHERMO.h, 0.02]}>
@@ -107,17 +106,16 @@ export const Sito = ({ t, lt, m, ml, useClip }: ScenaProps) => {
       </group>
       {m === 0 && (
         <>
-          <Chip text="Tour 3D" size={0.2} bg={COLORI.firma} dot="#FFFFFF" k={pop(ml, 0.35, 0.4)} position={[-1.62, CENTRO + 1.25, 1]} />
-          <Chip text="Prima sessione €20" size={0.17} bg="#1B1B22" k={pop(ml, 0.7, 0.4)} position={[-1.62, CENTRO - 1.0, 1]} />
+          <Pillola text="Tour 3D" size={0.2} tinta="oro" dot={TONI_REEL.oro} k={pop(ml, 0.35, 0.4)} position={[-1.62, CENTRO + 1.25, 1]} />
+          <Pillola text="Prima sessione €20" size={0.17} k={pop(ml, 0.7, 0.4)} position={[-1.62, CENTRO - 1.0, 1]} />
         </>
       )}
-      {m === 2 && <Giro ml={ml} t={t} colore={COLORI.firma} />}
+      {m === 2 && <Giro ml={ml} t={t} />}
       {m === 2 && (
-        <Txt
+        <Scritta
           text={s.tempo >= TOUR.tappa ? '02 / 09' : '01 / 09'}
           size={0.24}
           font="display"
-          color="#FFFFFF"
           align="center"
           anchorY="middle"
           opacity={appear(ml, 0.2, 0.3)}

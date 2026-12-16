@@ -78,3 +78,18 @@ Cambiato rispetto al design: il Pass è una scheda 3D con «−10%» e non una s
 telefono la scheda non è visibile, e la finestra al pagamento chiederebbe dati inventati).
 
 Da confermare prima di pubblicare: i diritti della musica (ipotesi `diritti-musica`).
+
+## Revisione dopo la prima visione (16 dicembre 2026)
+
+Richiesta di Luca: «le scritte devono essere sempre o bianche o oro» e via l'«effetto di disturbo».
+
+- Scritte: solo bianco `#FFFFFF` e oro `#E3B341`. Le scene scrivono con `Scritta`, `Scritta3D` e
+  `Pillola` (`src/reel/scene/scritte.tsx`), che non accettano altri colori.
+- Palette: oro, oro chiaro, ambra e blu notte (`TONI_REEL` in `src/three/theme.ts`). Via arancio,
+  blu accento e viola da bordi, aloni, luci, particelle e fondo. Restano i colori che sono
+  contenuto: gli stati del calendario del sito e le luci del tour 3D.
+- Disturbo tolto: grana, separazione dei colori ai tagli, tremolio della sfida in diretta, suono
+  glitch. Il lampo bianco ora c'è solo quando cambia sezione (al massimo 10%), il fondo non pulsa più.
+- Sottotitoli: la parola non detta non si vede (prima restava grigia); compare bianca salendo dal
+  basso. Le parole arrivano entro 1,2 s, così la riga intera resta ferma almeno mezzo secondo.
+- I test in `src/reel/stile.test.ts` tengono ferme queste regole.

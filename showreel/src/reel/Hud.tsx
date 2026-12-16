@@ -1,8 +1,9 @@
 import { AbsoluteFill } from 'remotion';
 import { easeOutCubic, range } from '../core/ease';
-import { COLORI } from '../three/theme';
+import { TONI_REEL } from '../three/theme';
 import { MOMENTI, SEZIONI } from './reel';
-import { colpo, momentoA, sezioneA } from './tempo';
+import { lampoBianco, momentoA, sezioneA } from './tempo';
+import { TINTE_SCRITTE } from './tinte';
 
 const MARGINE = 48;
 const SPENTO = 'rgba(255,255,255,0.2)';
@@ -23,7 +24,7 @@ export const Hud = ({ t }: { t: number }) => {
               flex: 1,
               height: 6,
               borderRadius: 3,
-              background: i < indice ? 'rgba(255,255,255,0.85)' : i > indice ? SPENTO : `linear-gradient(90deg, ${COLORI.firma} ${p * 100}%, ${SPENTO} ${p * 100}%)`,
+              background: i < indice ? 'rgba(255,255,255,0.85)' : i > indice ? SPENTO : `linear-gradient(90deg, ${TINTE_SCRITTE.oro} ${p * 100}%, ${SPENTO} ${p * 100}%)`,
             }}
           />
         ))}
@@ -43,8 +44,8 @@ export const Hud = ({ t }: { t: number }) => {
           textTransform: 'uppercase',
         }}
       >
-        <span style={{ color: 'rgba(255,255,255,0.82)' }}>Luca Cappellari</span>
-        <span style={{ color: COLORI.firma, opacity: entra, transform: `translateY(${(1 - entra) * 14}px)` }}>
+        <span style={{ color: TINTE_SCRITTE.bianco }}>Luca Cappellari</span>
+        <span style={{ color: TINTE_SCRITTE.oro, opacity: entra, transform: `translateY(${(1 - entra) * 14}px)` }}>
           {String(n + 1).padStart(2, '0')} · {SEZIONI[n].etichetta}
         </span>
       </div>
@@ -52,11 +53,9 @@ export const Hud = ({ t }: { t: number }) => {
   );
 };
 
-/** Lampo bianco a ogni taglio e due luci colorate che scorrono (light leak). */
+/** Due luci dorate che scorrono piano (light leak) e un lampo leggero solo quando cambia sezione. */
 export const Lampi = ({ t }: { t: number }) => {
-  const k = colpo(t);
-  const inizioSezione = sezioneA(t).lt < 0.2;
-  const lampo = k * k * (inizioSezione ? 0.3 : 0.16);
+  const lampo = lampoBianco(t);
   const x1 = 20 + Math.sin(t * 0.7) * 30;
   const y1 = 25 + Math.cos(t * 0.5) * 20;
   const x2 = 80 + Math.sin(t * 0.6 + 2) * 25;
@@ -66,8 +65,8 @@ export const Lampi = ({ t }: { t: number }) => {
       <AbsoluteFill
         style={{
           mixBlendMode: 'screen',
-          opacity: 0.16 + k * 0.4,
-          background: `radial-gradient(circle at ${x1}% ${y1}%, ${COLORI.firma} 0%, rgba(255,74,28,0) 42%), radial-gradient(circle at ${x2}% ${y2}%, ${COLORI.accento} 0%, rgba(31,75,255,0) 40%)`,
+          opacity: 0.14,
+          background: `radial-gradient(circle at ${x1}% ${y1}%, ${TONI_REEL.ambra} 0%, rgba(201,138,46,0) 42%), radial-gradient(circle at ${x2}% ${y2}%, ${TONI_REEL.oroChiaro} 0%, rgba(243,213,138,0) 40%)`,
         }}
       />
       <AbsoluteFill style={{ background: '#FFFFFF', opacity: lampo }} />

@@ -1,10 +1,9 @@
 import { easeInOutCubic, easeOutCubic, lerp, range } from '../../core/ease';
 import { config } from '../../data/presentationConfig';
-import { Chip } from '../../three/kit';
 import { appear, pop } from '../../three/anim';
-import { COLORI } from '../../three/theme';
-import { Txt } from '../../three/Txt';
+import { TONI_REEL } from '../../three/theme';
 import { CENTRO, galleggia, StoriaClip, Telefono, type ScenaProps } from './comune';
+import { Pillola, Scritta } from './scritte';
 
 const storia = (id: string) => {
   const s = config.media.storie.find((x) => x.id === id);
@@ -46,11 +45,11 @@ const Percorso = ({ ml }: { ml: number }) => {
       <group position={[1.5, y, 1]} scale={k}>
         <mesh position={[0, 0.12, 0]}>
           <sphereGeometry args={[0.15, 24, 24]} />
-          <meshStandardMaterial color={COLORI.firma} emissive={COLORI.firma} emissiveIntensity={1.2} toneMapped={false} />
+          <meshStandardMaterial color={TONI_REEL.oro} emissive={TONI_REEL.oro} emissiveIntensity={0.7} toneMapped={false} />
         </mesh>
         <mesh position={[0, -0.1, 0]} rotation={[Math.PI, 0, 0]}>
           <coneGeometry args={[0.1, 0.25, 20]} />
-          <meshStandardMaterial color={COLORI.firma} emissive={COLORI.firma} emissiveIntensity={1.2} toneMapped={false} />
+          <meshStandardMaterial color={TONI_REEL.oro} emissive={TONI_REEL.oro} emissiveIntensity={0.7} toneMapped={false} />
         </mesh>
       </group>
     );
@@ -81,10 +80,10 @@ const Griglia = ({ ml, useClip }: { ml: number; useClip: ScenaProps['useClip'] }
       const da = [(col - 1) * 5, (1 - riga * 2) * 6, -8];
       return (
         <group key={s.id} position={[lerp(da[0], (col - 1) * 1.25, k), lerp(da[1], CENTRO + 0.95 - riga * 1.9, k), lerp(da[2], 0, k)]} rotation={[0, (1 - k) * (col - 1) * 0.8, 0]} scale={0.36 * (1 + colpo)}>
-          <Telefono luce={0.35} alone={i % 2 ? COLORI.accento : COLORI.firma}>
+          <Telefono luce={0.35} alone={i % 2 ? TONI_REEL.oroChiaro : TONI_REEL.ambra}>
             <StoriaClip storia={s} lt={ml} useClip={useClip} />
           </Telefono>
-          <Txt text={s.titolo} size={0.26} font="mono" color="#FFFFFF" align="center" anchorY="top" uppercase tracking={0.06} position={[0, -2.35, 0]} opacity={appear(ml, 0.6, 0.3)} />
+          <Scritta text={s.titolo} size={0.26} font="mono" align="center" anchorY="top" uppercase tracking={0.06} position={[0, -2.35, 0]} opacity={appear(ml, 0.6, 0.3)} />
         </group>
       );
     })}
@@ -96,9 +95,9 @@ export const Storie = ({ t, lt, m, ml, useClip }: ScenaProps) => {
   if (m === 3) return <Griglia ml={ml} useClip={useClip} />;
   const [sx, cx, dx] = pose(lt);
   const telefoni = [
-    { posa: sx, s: SINISTRA, alone: COLORI.accento, visibile: m !== 1 },
-    { posa: dx, s: DESTRA, alone: COLORI.accento, visibile: m === 0 },
-    { posa: cx, s: CENTRALE, alone: COLORI.firma, visibile: m !== 2 },
+    { posa: sx, s: SINISTRA, alone: TONI_REEL.oroChiaro, visibile: m !== 1 },
+    { posa: dx, s: DESTRA, alone: TONI_REEL.oroChiaro, visibile: m === 0 },
+    { posa: cx, s: CENTRALE, alone: TONI_REEL.ambra, visibile: m !== 2 },
   ];
   return (
     <group>
@@ -111,8 +110,8 @@ export const Storie = ({ t, lt, m, ml, useClip }: ScenaProps) => {
             </Telefono>
           </group>
         ))}
-      {m === 1 && <Chip text="Lo studio" size={0.2} bg={COLORI.firma} k={pop(ml, 0.15, 0.4)} position={[-1.5, CENTRO - 1.25, 1.5]} />}
-      {m === 2 && <Chip text="Dove siamo" size={0.2} bg={COLORI.firma} k={pop(ml, 0.15, 0.4)} position={[-1.5, CENTRO - 1.25, 1.5]} />}
+      {m === 1 && <Pillola text="Lo studio" size={0.2} tinta="oro" k={pop(ml, 0.15, 0.4)} position={[-1.5, CENTRO - 1.25, 1.5]} />}
+      {m === 2 && <Pillola text="Dove siamo" size={0.2} tinta="oro" k={pop(ml, 0.15, 0.4)} position={[-1.5, CENTRO - 1.25, 1.5]} />}
       {m === 2 && <Percorso ml={ml} />}
     </group>
   );

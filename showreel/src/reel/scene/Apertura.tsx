@@ -5,10 +5,9 @@ import { appear, pop } from '../../three/anim';
 import { campionaForme, Nuvola } from '../../three/reel/Particelle';
 import { formeTesto } from '../../three/reel/font3d';
 import { Lastra } from '../../three/reel/Oggetti';
-import { Testo3D } from '../../three/reel/Testo3D';
-import { COLORI } from '../../three/theme';
-import { Txt } from '../../three/Txt';
+import { TINTE_SCRITTE, type Tinta } from '../tinte';
 import { CENTRO, Etichetta, galleggia, LARGO, type ScenaProps } from './comune';
+import { Scritta, Scritta3D } from './scritte';
 
 /** Punti dentro un testo, centrato in x, largo al massimo `largo`, con la riga a quota `y`. */
 const puntiTesto = (testo: string, quanti: number, largo: number, altezza: number, y: number, seme: number): Float32Array => {
@@ -39,7 +38,7 @@ const PUNTI_NOME = 5200;
 const Nome = ({ lt, t }: { lt: number; t: number }) => {
   const bersagli = useMemo(() => {
     const luca = puntiTesto('LUCA', 2000, 2.6, 1.0, CENTRO + 0.75, 3);
-    const cognome = puntiTesto('CAPPELLARI', PUNTI_NOME - 2000, LARGO, 0.7, CENTRO - 0.45, 5);
+    const cognome = puntiTesto('CAPPELLARI', PUNTI_NOME - 2000, LARGO - 0.35, 0.7, CENTRO - 0.45, 5);
     const tutti = new Float32Array(PUNTI_NOME * 3);
     tutti.set(luca, 0);
     tutti.set(cognome, luca.length);
@@ -49,16 +48,16 @@ const Nome = ({ lt, t }: { lt: number; t: number }) => {
   const esplodi = lt > 2 ? (lt - 2) * 2.2 : 0;
   return (
     <>
-      <Nuvola bersagli={bersagli.subarray(0, 2000 * 3)} raduna={raduna} esplodi={esplodi} t={t} colore="#FFFFFF" dimensione={0.045} />
-      <Nuvola bersagli={bersagli.subarray(2000 * 3)} raduna={range(lt, 0.2, 1.15)} esplodi={esplodi} t={t} colore={COLORI.firma} dimensione={0.04} />
+      <Nuvola bersagli={bersagli.subarray(0, 2000 * 3)} raduna={raduna} esplodi={esplodi} t={t} colore={TINTE_SCRITTE.bianco} dimensione={0.045} />
+      <Nuvola bersagli={bersagli.subarray(2000 * 3)} raduna={range(lt, 0.2, 1.15)} esplodi={esplodi} t={t} colore={TINTE_SCRITTE.oro} dimensione={0.04} />
     </>
   );
 };
 
-const PAROLE = [
-  { testo: 'GRAFICA', a: 0.12, y: CENTRO + 1.15, size: 0.62, colore: '#FFFFFF' },
-  { testo: '3D', a: 0.55, y: CENTRO, size: 1.25, colore: COLORI.firma },
-  { testo: 'MONTAGGIO', a: 1.05, y: CENTRO - 1.15, size: 0.62, colore: '#FFFFFF' },
+const PAROLE: ReadonlyArray<{ testo: string; a: number; y: number; size: number; tinta: Tinta }> = [
+  { testo: 'GRAFICA', a: 0.12, y: CENTRO + 1.15, size: 0.62, tinta: 'bianco' },
+  { testo: '3D', a: 0.55, y: CENTRO, size: 1.25, tinta: 'oro' },
+  { testo: 'MONTAGGIO', a: 1.05, y: CENTRO - 1.15, size: 0.62, tinta: 'bianco' },
 ];
 
 /** Tre parole estruse che entrano ruotando, a tempo con il sottotitolo. */
@@ -68,13 +67,13 @@ const Parole = ({ ml }: { ml: number }) => (
       const k = pop(ml, p.a, 0.45);
       if (k <= 0.001) return null;
       return (
-        <Testo3D
+        <Scritta3D
           key={p.testo}
           testo={p.testo}
           size={p.size}
           larghezza={LARGO}
-          colore={p.colore}
-          luce={p.colore === COLORI.firma ? 1.3 : 0.5}
+          tinta={p.tinta}
+          luce={p.tinta === 'oro' ? 0.6 : 0.5}
           position={[0, p.y, (1 - k) * 3]}
           rotation={[0, (1 - k) * -1.4 + Math.sin(ml * 2 + p.a) * 0.08, 0]}
           scale={Math.max(0.001, k)}
@@ -92,14 +91,14 @@ const Caso = ({ ml, t }: { ml: number; t: number }) => {
     <>
       <Etichetta testo="Caso studio" k={appear(ml, 0.1, 0.3)} />
       <group position={[0, CENTRO + 0.75 + galleggia(t, 1), -18 * (1 - k)]} rotation={[0.15 * (1 - k), -0.5 * (1 - k) + 0.12, 0]}>
-        <Lastra w={3.5} h={2.15} bordo={COLORI.firma} luce={0.7}>
+        <Lastra w={3.5} h={2.15} luce={0.7}>
           <Screen src="assets/img/studio-lounge.webp" w={3.4} h={2.05} />
         </Lastra>
       </group>
       {nome > 0.001 && (
-        <Testo3D testo="BACKROOMS" size={0.62} larghezza={LARGO} position={[0, CENTRO - 0.85, 0.3]} rotation={[0, (1 - nome) * 1.2, 0]} scale={Math.max(0.001, nome)} luce={0.55} />
+        <Scritta3D testo="BACKROOMS" size={0.62} larghezza={LARGO} position={[0, CENTRO - 0.85, 0.3]} rotation={[0, (1 - nome) * 1.2, 0]} scale={Math.max(0.001, nome)} luce={0.55} />
       )}
-      <Txt text="Studio di registrazione · Vicenza" size={0.17} font="mono" color={COLORI.firma} align="center" anchorY="middle" tracking={0.06} opacity={appear(ml, 0.75, 0.3)} position={[0, CENTRO - 1.5, 0.3]} />
+      <Scritta text="Studio di registrazione · Vicenza" size={0.17} font="mono" tinta="oro" align="center" anchorY="middle" tracking={0.06} opacity={appear(ml, 0.75, 0.3)} position={[0, CENTRO - 1.5, 0.3]} />
     </>
   );
 };

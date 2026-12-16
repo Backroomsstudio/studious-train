@@ -4,8 +4,9 @@ import { clipTime } from '../../core/clips';
 import { PHONE, Phone, Screen } from '../../three/Devices';
 import { getTexture } from '../../three/preload';
 import type { ClipHook } from '../../three/StageContext';
-import { COLORI } from '../../three/theme';
-import { Txt } from '../../three/Txt';
+import { TONI_REEL } from '../../three/theme';
+import type { Tinta } from '../tinte';
+import { Scritta } from './scritte';
 
 type GroupProps = Omit<ThreeElements['group'], 'children'>;
 
@@ -56,8 +57,8 @@ export const StoriaClip = ({ storia, lt, useClip }: { storia: { file: string; po
   <Clip file={storia.file} poster={storia.poster} tempo={clipTime(lt, storia.da, storia.durata)} useClip={useClip} />
 );
 
-/** Telefono con un alone colorato dietro: sul fondo scuro si stacca e prende il bagliore. */
-export const Telefono = ({ alone = COLORI.firma, luce = 0.55, children, ...group }: GroupProps & { alone?: string; luce?: number; children?: ReactNode }) => (
+/** Telefono con un alone dorato dietro: sul fondo scuro si stacca e prende il bagliore. */
+export const Telefono = ({ alone = TONI_REEL.ambra, luce = 0.45, children, ...group }: GroupProps & { alone?: string; luce?: number; children?: ReactNode }) => (
   <group {...group}>
     <mesh position={[0, 0, -0.12]}>
       <planeGeometry args={[PHONE.w + 0.12, PHONE.h + 0.12]} />
@@ -68,9 +69,9 @@ export const Telefono = ({ alone = COLORI.firma, luce = 0.55, children, ...group
 );
 
 /** Etichetta in alto nella zona del contenuto: dice di cosa si parla. */
-export const Etichetta = ({ testo, k = 1, colore = COLORI.firma, y = ALTO }: { testo: string; k?: number; colore?: string; y?: number }) =>
+export const Etichetta = ({ testo, k = 1, tinta = 'oro', y = ALTO }: { testo: string; k?: number; tinta?: Tinta; y?: number }) =>
   k <= 0.001 ? null : (
-    <Txt text={testo} size={0.15} font="mono" color={colore} align="center" anchorY="middle" tracking={0.18} uppercase opacity={k} position={[0, y + (1 - k) * 0.2, 0.5]} />
+    <Scritta text={testo} size={0.15} font="mono" tinta={tinta} align="center" anchorY="middle" tracking={0.18} uppercase opacity={k} position={[0, y + (1 - k) * 0.2, 0.5]} />
   );
 
 /** Leggero galleggiare, diverso per ogni oggetto. */

@@ -1,9 +1,9 @@
-import { clamp } from '../core/ease';
+import { clamp, easeOutCubic } from '../core/ease';
 import { DURATA_MOMENTO, MOMENTI } from './reel';
 import { momentoA } from './tempo';
 
 /** Le parole si accendono dentro questa finestra dall'inizio del momento. */
-const FINESTRA = 1.6;
+const FINESTRA = 1.2;
 /** Quanto ci mette una parola ad accendersi. */
 const ACCENSIONE = 0.18;
 const ENTRATA = 0.3;
@@ -48,4 +48,17 @@ export const statoRiga = (t: number): StatoRiga => {
     entrata: clamp(lt / ENTRATA, 0, 1),
     uscita: ultima ? 0 : clamp((lt - (DURATA_MOMENTO - USCITA)) / USCITA, 0, 1),
   };
+};
+
+/** Di quanti pixel sale e quanto è sfocata una parola mentre compare. */
+const SALITA_PAROLA = 18;
+const SFOCATURA_PAROLA = 8;
+
+/**
+ * Aspetto di una parola dei sottotitoli: come i titoli dal vivo di Apple Clips,
+ * la parola non detta non c'è; quando viene detta sale, si mette a fuoco ed è bianca piena.
+ */
+export const aspettoParola = (accesa: number): { opacita: number; sale: number; sfocatura: number } => {
+  const e = easeOutCubic(clamp(accesa, 0, 1));
+  return { opacita: e, sale: (1 - e) * SALITA_PAROLA, sfocatura: (1 - e) * SFOCATURA_PAROLA };
 };

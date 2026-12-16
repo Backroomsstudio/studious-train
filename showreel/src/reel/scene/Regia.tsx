@@ -6,7 +6,7 @@ import { Scie } from '../../three/reel/Scie';
 import { Sfondo } from '../../three/reel/Sfondo';
 import { Luci } from '../../three/reel/Oggetti';
 import type { ClipHook } from '../../three/StageContext';
-import { COLORI } from '../../three/theme';
+import { TONI_REEL } from '../../three/theme';
 import { DURATA_MOMENTO, type SezioneId } from '../reel';
 import { inquadratura } from '../regia';
 import { colpo, momentoA, sezioneA } from '../tempo';
@@ -33,18 +33,17 @@ const SCENE: Record<SezioneId, ComponentType<ScenaProps>> = {
   chiusura: Chiusura,
 };
 
-const VIOLA = '#8B3DFF';
-/** I due colori del fondo in ogni sezione. */
+/** I due colori del fondo in ogni sezione: sempre oro e blu notte, con l'oro che cambia tono. */
 const TINTE: Record<SezioneId, [string, string]> = {
-  apertura: [COLORI.firma, COLORI.accento],
-  sito: [COLORI.firma, VIOLA],
-  prenota: [COLORI.accento, COLORI.stati.verde],
-  storie: [COLORI.firma, VIOLA],
-  risultati: [COLORI.oro, COLORI.firma],
-  lead: [COLORI.firma, COLORI.accento],
-  dirette: [VIOLA, COLORI.firma],
-  perte: [COLORI.accento, COLORI.firma],
-  chiusura: [COLORI.firma, COLORI.accento],
+  apertura: [TONI_REEL.oro, TONI_REEL.notte],
+  sito: [TONI_REEL.ambra, TONI_REEL.notte],
+  prenota: [TONI_REEL.oroChiaro, TONI_REEL.notte],
+  storie: [TONI_REEL.ambra, TONI_REEL.notte],
+  risultati: [TONI_REEL.oro, TONI_REEL.ambra],
+  lead: [TONI_REEL.oro, TONI_REEL.notte],
+  dirette: [TONI_REEL.ambra, TONI_REEL.notte],
+  perte: [TONI_REEL.oroChiaro, TONI_REEL.notte],
+  chiusura: [TONI_REEL.oro, TONI_REEL.notte],
 };
 
 /** Momenti in cui il tunnel di luce corre forte (indici da 0 nella scaletta). */

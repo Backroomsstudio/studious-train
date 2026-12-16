@@ -8,7 +8,6 @@ import { Hud, Lampi } from '../reel/Hud';
 import { MUSICA_DA } from '../reel/reel';
 import { Regia } from '../reel/scene/Regia';
 import { Sottotitoli } from '../reel/Sottotitoli';
-import { colpo } from '../reel/tempo';
 import { Effetti } from '../three/reel/Effetti';
 import { preloadReel } from '../three/reel/preloadReel';
 import { useRemotionClip } from './useRemotionClip';
@@ -50,7 +49,7 @@ export const Reel = () => {
         <>
           <ThreeCanvas width={width} height={height} flat camera={{ fov: 40, position: [0, 0, 10], near: 0.1, far: 200 }} gl={{ antialias: false }}>
             <Regia t={t} aspect={width / height} useClip={useRemotionClip} />
-            <Effetti colpo={colpo(t)} />
+            <Effetti />
           </ThreeCanvas>
           <Lampi t={t} />
           <Hud t={t} />

@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { MOMENTI } from './reel';
+import { DURATA_MOMENTO, MOMENTI } from './reel';
 import { paroleTemporizzate, statoRiga } from './parole';
 
 describe('parole dei sottotitoli', () => {
-  it('distribuisce le parole nei primi 1,6 secondi, in ordine', () => {
+  it('distribuisce le parole nei primi 1,2 secondi, in ordine', () => {
     const p = paroleTemporizzate('a bb ccc', 4, 2);
     expect(p.map((x) => x.parola)).toEqual(['a', 'bb', 'ccc']);
     expect(p[0].inizio).toBe(4);
     for (let i = 1; i < p.length; i++) expect(p[i].inizio).toBeGreaterThan(p[i - 1].inizio);
-    expect(p[p.length - 1].inizio).toBeLessThan(5.6);
+    expect(p[p.length - 1].inizio).toBeLessThan(5.2);
   });
 
   it('le parole lunghe prendono più tempo di quelle corte', () => {
@@ -41,5 +41,16 @@ describe('parole dei sottotitoli', () => {
     expect(statoRiga(2).entrata).toBe(0);
     expect(statoRiga(2.15).entrata).toBeGreaterThan(0);
     expect(statoRiga(2.4).entrata).toBe(1);
+  });
+  it('ogni riga resta intera e ferma almeno mezzo secondo prima di uscire', () => {
+    for (const m of MOMENTI) {
+      const inizio = (m.n - 1) * DURATA_MOMENTO;
+      let fotogrammi = 0;
+      for (let f = 0; f < DURATA_MOMENTO * 30; f++) {
+        const r = statoRiga(inizio + f / 30);
+        if (r.uscita === 0 && r.parole.every((w) => w.accesa === 1)) fotogrammi++;
+      }
+      expect(fotogrammi, `momento ${m.n}: ${m.riga}`).toBeGreaterThanOrEqual(15);
+    }
   });
 });

@@ -2,10 +2,9 @@ import { easeInOutCubic, easeOutCubic, lerp, range } from '../../core/ease';
 import { config } from '../../data/presentationConfig';
 import { appear, pop } from '../../three/anim';
 import { Qr } from '../../three/Qr';
-import { Testo3D } from '../../three/reel/Testo3D';
-import { COLORI } from '../../three/theme';
-import { Txt } from '../../three/Txt';
+import { TONI_REEL } from '../../three/theme';
 import { CENTRO, LARGO, type ScenaProps } from './comune';
+import { Scritta, Scritta3D } from './scritte';
 
 /** 56–60 s: prenota 10 minuti, il QR per WhatsApp, il nome e il numero. */
 export const Chiusura = ({ t, lt, m, ml }: ScenaProps) => {
@@ -17,20 +16,20 @@ export const Chiusura = ({ t, lt, m, ml }: ScenaProps) => {
   return (
     <group>
       {titolo > 0.001 && (
-        <Testo3D testo="10 MINUTI" size={0.75} larghezza={LARGO} colore={COLORI.firma} luce={1.3} position={[0, CENTRO + 1.6, 0]} scale={titolo} />
+        <Scritta3D testo="10 MINUTI" size={0.75} larghezza={LARGO} tinta="oro" luce={0.6} position={[0, CENTRO + 1.6, 0]} scale={titolo} />
       )}
       <group position={[0, qrY, 0]} rotation={[0, (1 - gira) * Math.PI + Math.sin(t * 1.3) * 0.06, 0]}>
         <mesh position={[0, 0, -0.05]}>
           <planeGeometry args={[qrS + 0.16, qrS + 0.16]} />
-          <meshBasicMaterial color={COLORI.firma} toneMapped={false} />
+          <meshBasicMaterial color={TONI_REEL.oro} toneMapped={false} />
         </mesh>
         <Qr value={config.qr} size={qrS} />
       </group>
-      <Txt text={config.testi.contatti.qrInvito} size={0.17} font="mono" color="#FFFFFF" align="center" anchorY="middle" uppercase tracking={0.1} opacity={appear(lt, 0.6, 0.3) * (1 - sale)} position={[0, CENTRO - 1.4, 0.3]} />
+      <Scritta text={config.testi.contatti.qrInvito} size={0.17} font="mono" align="center" anchorY="middle" uppercase tracking={0.1} opacity={appear(lt, 0.6, 0.3) * (1 - sale)} position={[0, CENTRO - 1.4, 0.3]} />
       {m === 1 && (
         <>
-          <Txt text="Luca Cappellari" size={0.38} font="display" color="#FFFFFF" align="center" anchorY="middle" maxWidth={LARGO} opacity={appear(ml, 0.2, 0.35)} position={[0, CENTRO - 0.3 + (1 - appear(ml, 0.2, 0.35)) * -0.3, 0.3]} />
-          <Txt text={config.testi.contatti.whatsapp} size={0.2} font="mono" color={COLORI.firma} align="center" anchorY="middle" opacity={appear(ml, 0.55, 0.35)} position={[0, CENTRO - 0.95, 0.3]} />
+          <Scritta text="Luca Cappellari" size={0.38} font="display" align="center" anchorY="middle" maxWidth={LARGO} opacity={appear(ml, 0.2, 0.35)} position={[0, CENTRO - 0.3 + (1 - appear(ml, 0.2, 0.35)) * -0.3, 0.3]} />
+          <Scritta text={config.testi.contatti.whatsapp} size={0.2} font="mono" tinta="oro" align="center" anchorY="middle" opacity={appear(ml, 0.55, 0.35)} position={[0, CENTRO - 0.95, 0.3]} />
         </>
       )}
     </group>

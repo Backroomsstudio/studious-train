@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import * as THREE from 'three';
-import { COLORI } from '../theme';
+import { TONI_REEL } from '../theme';
 
 const prng = (seme: number) => {
   let a = seme >>> 0;
@@ -24,11 +24,11 @@ varying float vAlfa;
 void main() {
   vec3 p = position;
   p.z = mod(p.z + uT * uVelocita * (0.6 + aSeme), 40.0) - 32.0;
-  p.xy += normalize(p.xy + 0.001) * uColpo * (0.6 + aSeme) * 1.2;
+  p.xy += normalize(p.xy + 0.001) * uColpo * (0.6 + aSeme) * 0.5;
   p.x += sin(uT * 0.7 + aSeme * 40.0) * 0.12;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = uScala * (0.5 + aSeme) * (1.0 + uColpo) / -mv.z;
+  gl_PointSize = uScala * (0.5 + aSeme) * (1.0 + 0.3 * uColpo) / -mv.z;
   vColore = aColore;
   vAlfa = smoothstep(-32.0, -24.0, p.z) * smoothstep(9.5, 6.0, p.z);
 }`;
@@ -44,14 +44,14 @@ void main() {
 
 export type ParticelleProps = { t: number; colpo: number; quante?: number; seme?: number; velocita?: number; scala?: number };
 
-/** Polvere luminosa che viene verso la camera; a ogni taglio si allarga. */
+/** Polvere dorata che viene verso la camera; a ogni taglio si apre appena. */
 export const Particelle = ({ t, colpo, quante = 1400, seme = 3, velocita = 2.2, scala = 90 }: ParticelleProps) => {
   const geo = useMemo(() => {
     const r = prng(seme);
     const pos = new Float32Array(quante * 3);
     const semi = new Float32Array(quante);
     const colori = new Float32Array(quante * 3);
-    const palette = [new THREE.Color(COLORI.firma), new THREE.Color(COLORI.accento), new THREE.Color('#ffffff')];
+    const palette = [new THREE.Color(TONI_REEL.oro), new THREE.Color(TONI_REEL.oroChiaro), new THREE.Color('#ffffff')];
     for (let i = 0; i < quante; i++) {
       pos.set([(r() - 0.5) * 12, (r() - 0.5) * 18, r() * 40 - 32], i * 3);
       semi[i] = r();
