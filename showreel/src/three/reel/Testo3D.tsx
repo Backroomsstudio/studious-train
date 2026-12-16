@@ -14,10 +14,12 @@ export type Testo3DProps = GroupProps & {
   /** Quanto brilla (passa nel bagliore sopra 1). */
   luce?: number;
   metallo?: number;
+  /** Larghezza massima in unità del mondo: se il testo è più largo, si rimpicciolisce. */
+  larghezza?: number;
 };
 
 /** Testo estruso con smusso, centrato sull'origine. */
-export const Testo3D = ({ testo, size, profondita = 0.25, colore = '#ffffff', luce = 0.4, metallo = 0.6, ...group }: Testo3DProps) => {
+export const Testo3D = ({ testo, size, profondita = 0.25, colore = '#ffffff', luce = 0.4, metallo = 0.6, larghezza, ...group }: Testo3DProps) => {
   const geo = useMemo(() => {
     const g = new THREE.ExtrudeGeometry(formeTesto(testo), {
       depth: profondita / size,
@@ -34,9 +36,11 @@ export const Testo3D = ({ testo, size, profondita = 0.25, colore = '#ffffff', lu
     return g;
   }, [testo, profondita, size]);
   useEffect(() => () => geo.dispose(), [geo]);
+  const largo = geo.boundingBox ? geo.boundingBox.max.x - geo.boundingBox.min.x : 0;
+  const scala = larghezza && largo * size > larghezza ? larghezza / largo : size;
   return (
     <group {...group}>
-      <mesh geometry={geo} scale={size}>
+      <mesh geometry={geo} scale={scala}>
         <meshStandardMaterial color={colore} emissive={colore} emissiveIntensity={luce} metalness={metallo} roughness={0.28} toneMapped={false} />
       </mesh>
     </group>

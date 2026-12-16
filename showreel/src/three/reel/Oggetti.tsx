@@ -32,7 +32,7 @@ export const Stella3D = ({ accesa, ...group }: GroupProps & { accesa: number }) 
   return (
     <group {...group}>
       <mesh geometry={geo}>
-        <meshStandardMaterial color={colore} emissive={COLORI.oro} emissiveIntensity={accesa * 1.6} metalness={0.7} roughness={0.25} toneMapped={false} />
+        <meshStandardMaterial color={colore} emissive={COLORI.oro} emissiveIntensity={accesa * 0.9} metalness={0.7} roughness={0.25} toneMapped={false} />
       </mesh>
     </group>
   );
