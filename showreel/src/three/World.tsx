@@ -28,19 +28,23 @@ const LocalEnvironment = () => {
   return null;
 };
 
-/** Camera guidata dal tempo: la posa si calcola prima di ogni fotogramma. */
+/** Ampiezza e tempi del leggero movimento in pausa. */
+const RESPIRO = { x: 0.16, y: 0.05, entrata: 1.5 };
+
+/** Camera guidata dal tempo: la posa si calcola prima di ogni fotogramma. In pausa ondeggia appena. */
 export const CameraRig = () => {
-  const { t, tl, aspect } = useStage();
+  const { t, tl, aspect, respiro = 0 } = useStage();
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   useLayoutEffect(() => {
     const { pos, target } = cameraAt(tl, t, aspect);
+    const k = Math.min(1, respiro / RESPIRO.entrata);
     camera.fov = VFOV;
     camera.near = 0.1;
     camera.far = 120;
-    camera.position.set(...pos);
+    camera.position.set(pos[0] + Math.sin(respiro * 0.35) * RESPIRO.x * k, pos[1] + Math.sin(respiro * 0.5) * RESPIRO.y * k, pos[2]);
     camera.lookAt(...target);
     camera.updateProjectionMatrix();
-  }, [t, tl, aspect, camera]);
+  }, [t, tl, aspect, respiro, camera]);
   return null;
 };
 

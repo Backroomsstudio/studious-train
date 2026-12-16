@@ -20,6 +20,8 @@ export type StageState = {
   config: PresentationConfig;
   aspect: number;
   useClip: ClipHook;
+  /** Secondi di pausa a fine pagina nella presentazione: la camera respira appena. Assente nel video. */
+  respiro?: number;
 };
 
 const StageContext = createContext<StageState | null>(null);

@@ -31,7 +31,7 @@ export const Identita = () => {
         <Txt text={tx.sottotitolo} size={0.3} color={COLORI.grafite} position={[0, -3.75, 0]} opacity={appear(bt('ruolo'), 0.9) * (1 - esce)} />
       </group>}
       <group position={[2.9, 0, 0.6]} scale={[pin, pin, pin]}>
-        <group position={[0, 0.25 + float(t) * 1.5, 0]}>
+        <group position={[0, -0.1 + float(t) * 1.5, 0]}>
           <mesh position={[0, 1.25, 0]}>
             <sphereGeometry args={[0.34, 32, 32]} />
             <meshStandardMaterial color={COLORI.firma} roughness={0.35} />

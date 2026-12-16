@@ -10,7 +10,7 @@ type GroupProps = Omit<ThreeElements['group'], 'children'>;
 export type ScreenProps = GroupProps & {
   /** Immagine precaricata… */
   src?: string;
-  /** …oppure una texture già pronta (un fotogramma video). */
+  /** …oppure una texture già pronta (un fotogramma video), usata così com'è: un video non si può clonare. */
   texture?: Texture | null;
   w: number;
   h: number;
@@ -29,11 +29,13 @@ const proporzioni = (image: unknown): number => {
 
 /** Immagine reale ritagliata a riempire lo schermo (in alto per gli screenshot lunghi). */
 export const Screen = ({ src, texture, w, h, scroll = 0, opacity = 1, ...group }: ScreenProps) => {
-  const base = texture ?? (src ? getTexture(src) : undefined);
-  const tex = useMemo(() => base?.clone(), [base]);
-  useEffect(() => () => tex?.dispose(), [tex]);
-  if (!tex || !base) return null;
-  const imgAspect = proporzioni(base.image);
+  const immagine = src ? getTexture(src) : undefined;
+  // Le immagini precaricate sono condivise: ogni schermo ne usa una copia e la libera.
+  const copia = useMemo(() => (texture ? undefined : immagine?.clone()), [texture, immagine]);
+  useEffect(() => () => copia?.dispose(), [copia]);
+  const tex = texture ?? copia;
+  if (!tex) return null;
+  const imgAspect = proporzioni(tex.image);
   const target = w / h;
   if (imgAspect < target) {
     tex.repeat.set(1, imgAspect / target);

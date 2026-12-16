@@ -1,8 +1,9 @@
-import '@fontsource/unbounded/800.css';
-import '@fontsource/instrument-sans/500.css';
-import '@fontsource/instrument-sans/700.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/caveat/700.css';
+// Solo il sottoinsieme latino (accenti italiani, «», €, ·): la presentazione li incorpora tutti nel file.
+import '@fontsource/unbounded/latin-800.css';
+import '@fontsource/instrument-sans/latin-500.css';
+import '@fontsource/instrument-sans/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/caveat/latin-700.css';
 import { PESI_DA_CARICARE } from './theme';
 
 /** Carica i font della pagina: i testi 3D si disegnano su canvas e devono averli già pronti. */

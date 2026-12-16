@@ -3,7 +3,8 @@
  * - Copia foto dello studio, grafiche delle dirette e musica dal resto del repository in public/assets/
  *   (cartella rigenerabile, fuori da git).
  * - Converte le storie video da media/storie/<id>.mp4 (fuori da git) in public/assets/storie/,
- *   720×1280 (gli originali sono già 9:16) con avvio rapido, più un poster al secondo `da` di ciascuna (vedi media.storie nel config).
+ *   720×1280 (gli originali sono già 9:16) con avvio rapido, più un poster al secondo `da` di ciascuna (vedi media.storie nel config)
+ *   e, per le storie di `storieInVideo`, un tratto breve di 8 s a 360×640 per i telefoni della presentazione.
  * - Cattura gli screenshot del sito pubblicato in public/shots/ (versionati) se mancano, o sempre con --shots.
  * Uso: npm run assets   ·   npm run assets -- --shots
  */
@@ -59,6 +60,12 @@ for (const s of config.media.storie) {
       '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', video]);
   }
   if (piuVecchio(poster, src)) ffmpeg(['-ss', String(s.da), '-i', video, '-frames:v', '1', '-q:v', '3', poster]);
+  // Tratto breve e leggero per i telefoni della presentazione, che lo incorpora nel file html.
+  const breve = video.replace(/\.mp4$/, '-breve.mp4');
+  if (config.media.storieInVideo.includes(s.id) && piuVecchio(breve, src)) {
+    ffmpeg(['-ss', String(s.da), '-t', '8', '-i', video, '-vf', 'scale=360:640', '-an', '-c:v', 'libx264', '-preset', 'medium',
+      '-crf', '27', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', breve]);
+  }
   storie += 1;
 }
 out(`Storie pronte: ${storie} di ${config.media.storie.length} in public/assets/storie/`);

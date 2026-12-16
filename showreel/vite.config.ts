@@ -1,14 +1,19 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-// base './' rende la build apribile da file:// (ZIP offline).
+// La presentazione deve aprirsi da file:// (ZIP offline): percorsi relativi, un solo file JS,
+// font e immagini incorporati. `public/` non si copia: le risorse usate le importa src/presenter/media.ts,
+// le storie complete le aggiunge scripts/pack.mjs.
 export default defineConfig({
   base: './',
+  publicDir: false,
   plugins: [react()],
   build: {
     outDir: 'dist',
-    assetsInlineLimit: 0,
-    chunkSizeWarningLimit: 2000,
+    assetsInlineLimit: () => true,
+    cssCodeSplit: false,
+    chunkSizeWarningLimit: 20000,
+    rolldownOptions: { output: { codeSplitting: false } },
   },
   test: {
     include: ['src/**/*.test.ts'],
