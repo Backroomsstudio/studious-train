@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { Line, RoundedBox } from '@react-three/drei';
 import type { ThreeElements } from '@react-three/fiber';
+import { wrapLines } from '../core/textLayout';
 import { appear } from './anim';
 import { measureText, Txt } from './Txt';
 import { COLORI, FONT, type FontId } from './theme';
@@ -23,6 +24,8 @@ export type KineticProps = GroupProps & {
   lineHeight?: number;
   align?: 'left' | 'center';
   uppercase?: boolean;
+  /** Se data, ogni riga va a capo entro questa larghezza (il colore resta quello della riga d'origine). */
+  maxWidth?: number;
 };
 
 export const Kinetic = ({
@@ -37,26 +40,32 @@ export const Kinetic = ({
   lineHeight = 1.08,
   align = 'left',
   uppercase = false,
+  maxWidth,
   ...group
 }: KineticProps) => {
   const layout = useMemo(() => {
     const space = measureText('a a', font, size) - measureText('aa', font, size);
+    const righe = lines.flatMap((raw, colore) => {
+      const text = uppercase ? raw.toUpperCase() : raw;
+      const parts = maxWidth ? wrapLines(text, (x) => measureText(x, font, size), maxWidth) : [text];
+      return parts.map((testo) => ({ testo, colore }));
+    });
     let n = 0;
-    return lines.map((raw, li) => {
-      const words = (uppercase ? raw.toUpperCase() : raw).split(' ').filter(Boolean);
+    return righe.map(({ testo, colore }, li) => {
+      const words = testo.split(' ').filter(Boolean);
       const widths = words.map((w) => measureText(w, font, size));
       const total = widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
       let x = align === 'center' ? -total / 2 : 0;
       return words.map((word, wi) => {
-        const item = { word, x, y: -li * size * lineHeight, i: n++, line: li };
+        const item = { word, x, y: -li * size * lineHeight, i: n++, line: li, colore };
         x += widths[wi] + space;
         return item;
       });
     });
-  }, [lines, size, font, lineHeight, align, uppercase]);
+  }, [lines, size, font, lineHeight, align, uppercase, maxWidth]);
   return (
     <group {...group}>
-      {layout.flat().map(({ word, x, y, i, line }) => {
+      {layout.flat().map(({ word, x, y, i, line, colore }) => {
         const k = appear(t, t0 + i * stagger, dur);
         return (
           <Txt
@@ -64,7 +73,7 @@ export const Kinetic = ({
             text={word}
             size={size}
             font={font}
-            color={colors[line] ?? COLORI.nero}
+            color={colors[colore] ?? COLORI.nero}
             position={[x, y - (1 - k) * size * 0.55, 0]}
             rotation={[(1 - k) * 0.6, 0, 0]}
             opacity={k}

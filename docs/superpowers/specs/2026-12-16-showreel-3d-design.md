@@ -171,3 +171,18 @@ ambiente generato in locale (nessun file scaricato a runtime).
 
 Forme e movimenti esatti delle scene, dimensioni dei testi, inquadrature precise, scelta degli screenshot reali
 (sito pubblicato e grafiche delle dirette), struttura dei test. Tutto dentro i vincoli sopra.
+
+## 9. Aggiornamento del 16 dicembre: storie vere
+
+Luca ha dato sei storie Instagram 3D realizzate per lo studio: lo studio, dove siamo, prenota dal sito,
+servizi e pacchetti, recensioni, domande frequenti. Sono prove più forti di qualsiasi esempio costruito.
+
+- **Video, pagina 7:** i tre telefoni mostrano tre storie vere che scorrono (dove siamo, lo studio, servizi),
+  con l'etichetta «Storie reali · Backrooms Studio». Tratti scelti tra le scene 3D, lontano dai prezzi.
+  Senza audio: sotto resta la musica del video. Il testo d'esempio del settore resta a sinistra.
+- **Presentazione:** stessa pagina, e in più una galleria con tutte e sei le storie da far partire durante
+  l'incontro, con l'audio attivabile.
+- **File:** gli originali stanno in `showreel/media/storie/` e restano fuori da git perché il repository è
+  pubblico; `npm run assets` li converte (720×1280) e crea un poster per ciascuno. Se mancano, il telefono
+  mostra uno schermo pieno e il render non si ferma.
+- **Ipotesi in più da confermare:** l'audio delle storie si può far sentire fuori da Instagram.

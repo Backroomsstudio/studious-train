@@ -9,6 +9,8 @@
  *   niente due punti nei titoli, nessun nome di programmi o strumenti.
  */
 
+import type { Storia } from '../core/clips';
+
 export type SettoreId = 'meccanica' | 'oreficeria' | 'ospitalita';
 export type SettoreScelta = SettoreId | 'misto';
 export type ServizioId = 'sito' | 'storie' | 'presentazioni' | 'misura';
@@ -93,7 +95,8 @@ export const config = {
         flusso: ['Catalogo', 'Configura', 'Preventivo'],
       },
       misura: { titolo: 'Soluzioni su misura.', numero: '04' },
-      storiaInterna: { titolo: 'Nuovo.' },
+      /** Sopra i telefoni della pagina 7: le storie mostrate sono vere. */
+      storieEtichetta: 'Storie reali · {studio}',
     },
     valore: {
       pilastri: [
@@ -177,6 +180,21 @@ export const config = {
       'assets/dirette/gara-albero.jpg',
       'assets/dirette/podcast.jpg',
     ],
+    /**
+     * Storie Instagram vere dello studio. Gli originali vanno in `media/storie/<id>.mp4`
+     * (fuori da git: il repository è pubblico); `npm run assets` li converte e crea i poster.
+     * `da` è il secondo da cui parte il tratto mostrato nel video; `durata` la lunghezza del video.
+     */
+    storie: [
+      { id: 'lo-studio', titolo: 'Lo studio', file: 'assets/storie/lo-studio.mp4', poster: 'assets/storie/lo-studio.jpg', da: 5, durata: 34.4 },
+      { id: 'dove-siamo', titolo: 'Dove siamo', file: 'assets/storie/dove-siamo.mp4', poster: 'assets/storie/dove-siamo.jpg', da: 15, durata: 26.7 },
+      { id: 'prenota-dal-sito', titolo: 'Prenota dal sito', file: 'assets/storie/prenota-dal-sito.mp4', poster: 'assets/storie/prenota-dal-sito.jpg', da: 12, durata: 30.1 },
+      { id: 'servizi', titolo: 'Servizi e pacchetti', file: 'assets/storie/servizi.mp4', poster: 'assets/storie/servizi.jpg', da: 2.5, durata: 44.3 },
+      { id: 'recensioni', titolo: 'Recensioni', file: 'assets/storie/recensioni.mp4', poster: 'assets/storie/recensioni.jpg', da: 3, durata: 29 },
+      { id: 'faq', titolo: 'Domande frequenti', file: 'assets/storie/faq.mp4', poster: 'assets/storie/faq.jpg', da: 4, durata: 52.8 },
+    ] as Storia[],
+    /** Le tre storie nei telefoni della pagina 7: sinistra, centro, destra. */
+    storieInVideo: ['dove-siamo', 'lo-studio', 'servizi'],
   },
 
   /** Cose date per vere ma da confermare. Metti `confermata: true` quando hai verificato. */
@@ -189,6 +207,11 @@ export const config = {
     {
       id: 'ruolo-socio',
       testo: '«Il mio studio»: Luca è socio di Backrooms Studio.',
+      confermata: false,
+    },
+    {
+      id: 'audio-storie',
+      testo: 'L\'audio delle storie (musica compresa) si può far sentire anche fuori da Instagram, nella presentazione.',
       confermata: false,
     },
     {

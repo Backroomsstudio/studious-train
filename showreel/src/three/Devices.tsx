@@ -1,13 +1,17 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { RoundedBox } from '@react-three/drei';
 import type { ThreeElements } from '@react-three/fiber';
+import type { Texture } from 'three';
 import { getTexture } from './preload';
 import { COLORI } from './theme';
 
 type GroupProps = Omit<ThreeElements['group'], 'children'>;
 
 export type ScreenProps = GroupProps & {
-  src: string;
+  /** Immagine precaricata… */
+  src?: string;
+  /** …oppure una texture già pronta (un fotogramma video). */
+  texture?: Texture | null;
   w: number;
   h: number;
   /** Per immagini più alte dello schermo: 0 = in alto, 1 = in fondo. */
@@ -15,14 +19,21 @@ export type ScreenProps = GroupProps & {
   opacity?: number;
 };
 
+/** Larghezza/altezza di un'immagine o di un fotogramma video. */
+const proporzioni = (image: unknown): number => {
+  const img = image as { width?: number; height?: number; videoWidth?: number; videoHeight?: number };
+  const w = img.videoWidth || img.width || 1;
+  const h = img.videoHeight || img.height || 1;
+  return w / h;
+};
+
 /** Immagine reale ritagliata a riempire lo schermo (in alto per gli screenshot lunghi). */
-export const Screen = ({ src, w, h, scroll = 0, opacity = 1, ...group }: ScreenProps) => {
-  const base = getTexture(src);
+export const Screen = ({ src, texture, w, h, scroll = 0, opacity = 1, ...group }: ScreenProps) => {
+  const base = texture ?? (src ? getTexture(src) : undefined);
   const tex = useMemo(() => base?.clone(), [base]);
   useEffect(() => () => tex?.dispose(), [tex]);
   if (!tex || !base) return null;
-  const img = base.image as { width: number; height: number };
-  const imgAspect = img.width / img.height;
+  const imgAspect = proporzioni(base.image);
   const target = w / h;
   if (imgAspect < target) {
     tex.repeat.set(1, imgAspect / target);

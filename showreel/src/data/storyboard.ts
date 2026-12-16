@@ -29,7 +29,7 @@ export type PaginaId = (typeof PAGINE)[number];
 const shot = (da: Vec3, a: Vec3, guarda: Vec3, larghezza: number): ShotSpec => ({ da, a, guarda, larghezza });
 
 /** Inquadratura standard: leggera deriva da sinistra a destra davanti alla pagina. */
-const LARGA = shot([-1.4, 2.3, 12.5], [1.4, 1.9, 11.6], [0, 1.6, 0], 13);
+const LARGA = shot([-1.2, 2.7, 13.8], [1.2, 2.4, 12.9], [0, 2.3, 0], 14);
 
 const beat = (id: string, pagina: PaginaId, durata: number, voce: string, s: ShotSpec = LARGA): BeatSpec => ({
   id,
@@ -41,20 +41,20 @@ const beat = (id: string, pagina: PaginaId, durata: number, voce: string, s: Sho
 
 export const storyboard16x9: BeatSpec[] = [
   // 0:00–0:15 · Chi sono
-  beat('nome', 'chi-sono', 4, 'Sono {nome}, ho {eta} anni, vivo a {citta}.', shot([0, 2.2, 8.5], [0, 2.0, 7.6], [0, 2.0, 0], 8.5)),
+  beat('nome', 'chi-sono', 4, 'Sono {nome}, ho {eta} anni, vivo a {citta}.', shot([0, 2.6, 9.6], [0, 2.5, 8.8], [0, 2.4, 0], 9.5)),
   beat(
     'ruolo',
     'chi-sono',
     5,
     'Freelance e imprenditore. Costruisco strumenti digitali per le aziende di qui.',
-    shot([-2.5, 2.6, 10], [-1.2, 2.2, 9.6], [0, 1.8, 0], 10),
+    shot([-2.4, 2.8, 10.4], [-1.2, 2.5, 10.9], [-0.5, 2.2, 0], 11),
   ),
   beat(
     'premessa',
     'chi-sono',
     6,
     'Strumenti che si fanno guardare e aiutano a vendere, senza i tempi di un’agenzia.',
-    shot([1.5, 1.4, 11], [0.4, 2.6, 12.4], [0, 1.9, 0], 12),
+    shot([1.4, 1.9, 11.8], [0.3, 2.9, 12.9], [0, 2.4, 0], 13),
   ),
   // 0:15–0:40 · Prove
   beat('studio', 'studio', 5, 'Li ho costruiti prima per il mio studio di registrazione, ad {luogo}.'),
@@ -99,7 +99,7 @@ export const storyboard16x9: BeatSpec[] = [
     'contatti',
     6,
     'Dal primo gennaio 2027. Scrivetemi e la demo ve la porto io.',
-    shot([0, 2.0, 11.5], [0, 1.9, 10.2], [0, 1.8, 0], 12),
+    shot([-0.6, 2.6, 13.6], [0.4, 2.4, 12.6], [0, 2.3, 0], 14),
   ),
 ];
 

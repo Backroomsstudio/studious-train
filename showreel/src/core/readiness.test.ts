@@ -14,9 +14,9 @@ describe('readiness', () => {
     expect(r.bloccanti.map((i) => i.campo)).not.toContain('eta');
   });
 
-  test('lists the three assumptions to confirm from the design', () => {
+  test('lists the assumptions to confirm, including the audio of the real stories', () => {
     const r = readiness(withEta(config, 23), storyboard16x9);
-    expect(r.ipotesi.map((i) => i.campo)).toEqual(['costruito-da-luca', 'ruolo-socio', 'diritti-musica']);
+    expect(r.ipotesi.map((i) => i.campo)).toEqual(['costruito-da-luca', 'ruolo-socio', 'audio-storie', 'diritti-musica']);
   });
 
   test('a confirmed assumption disappears from the list', () => {

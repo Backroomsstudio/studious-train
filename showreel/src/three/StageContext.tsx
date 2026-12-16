@@ -1,6 +1,16 @@
 import { createContext, useContext } from 'react';
+import type { Texture } from 'three';
 import type { PresentationConfig, SettoreScelta } from '../data/presentationConfig';
 import type { Beat, Timeline } from '../core/types';
+
+/**
+ * Hook dato dall'host (video o presentazione): la texture del video `src` al secondo `time`,
+ * oppure null finché non è pronta (allora si vede il poster).
+ */
+export type ClipHook = (src: string, time: number) => Texture | null;
+
+/** Per gli host senza video: si vedono sempre i poster. */
+export const soloPoster: ClipHook = () => null;
 
 export type StageState = {
   /** Tempo globale in secondi. */
@@ -9,6 +19,7 @@ export type StageState = {
   settore: SettoreScelta;
   config: PresentationConfig;
   aspect: number;
+  useClip: ClipHook;
 };
 
 const StageContext = createContext<StageState | null>(null);

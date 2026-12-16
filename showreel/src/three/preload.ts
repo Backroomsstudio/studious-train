@@ -28,11 +28,18 @@ const loadImage = (path: string, resolve: Resolve): Promise<void> =>
     );
   });
 
+/** Poster delle storie: possono mancare (video non ancora messi in media/storie), allora lo schermo resta pieno. */
+export const POSTER: readonly string[] = config.media.storie.map((s) => s.poster);
+
 let pronto: Promise<void> | null = null;
 
 /** Font e immagini, una volta sola per pagina: dopo, le scene li leggono senza attese. */
 export const preloadAll = (resolve: Resolve): Promise<void> => {
-  pronto ??= Promise.all([loadFonts(), ...IMMAGINI.map((p) => loadImage(p, resolve))]).then(() => undefined);
+  pronto ??= Promise.all([
+    loadFonts(),
+    ...IMMAGINI.map((p) => loadImage(p, resolve)),
+    ...POSTER.map((p) => loadImage(p, resolve).catch(() => undefined)),
+  ]).then(() => undefined);
   return pronto;
 };
 

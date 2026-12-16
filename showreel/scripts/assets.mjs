@@ -2,11 +2,15 @@
  * Prepara le risorse reali dello showreel.
  * - Copia foto dello studio, grafiche delle dirette e musica dal resto del repository in public/assets/
  *   (cartella rigenerabile, fuori da git).
+ * - Converte le storie video da media/storie/<id>.mp4 (fuori da git) in public/assets/storie/,
+ *   720×1280 (gli originali sono già 9:16) con avvio rapido, più un poster al secondo `da` di ciascuna (vedi media.storie nel config).
  * - Cattura gli screenshot del sito pubblicato in public/shots/ (versionati) se mancano, o sempre con --shots.
  * Uso: npm run assets   ·   npm run assets -- --shots
  */
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { config } from '../src/data/presentationConfig.ts';
 
 const root = new URL('../', import.meta.url);
 const repo = new URL('../../', import.meta.url);
@@ -35,6 +39,29 @@ for (const [from, to] of COPIE) {
   copyFileSync(src, dst);
 }
 out(`Copiate ${COPIE.length} risorse in public/assets/`);
+
+// ffmpeg incluso in Remotion: funziona anche senza ffmpeg installato.
+const ffmpeg = (args) => execFileSync('npx', ['remotion', 'ffmpeg', '-v', 'error', '-y', ...args], { stdio: 'inherit' });
+const piuVecchio = (a, b) => !existsSync(a) || statSync(a).mtimeMs < statSync(b).mtimeMs;
+mkdirSync(new URL('public/assets/storie/', root), { recursive: true });
+let storie = 0;
+for (const s of config.media.storie) {
+  const src = new URL(`media/storie/${s.id}.mp4`, root).pathname;
+  if (!existsSync(src)) {
+    out(`  ! manca media/storie/${s.id}.mp4: il telefono mostrerà uno schermo pieno`);
+    continue;
+  }
+  const video = new URL(`public/${s.file}`, root).pathname;
+  const poster = new URL(`public/${s.poster}`, root).pathname;
+  if (piuVecchio(video, src)) {
+    ffmpeg(['-i', src, '-vf', 'scale=720:1280',
+      '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', video]);
+  }
+  if (piuVecchio(poster, src)) ffmpeg(['-ss', String(s.da), '-i', video, '-frames:v', '1', '-q:v', '3', poster]);
+  storie += 1;
+}
+out(`Storie pronte: ${storie} di ${config.media.storie.length} in public/assets/storie/`);
 
 const SITO = 'https://backroomsstudio.it';
 const SHOTS = [
