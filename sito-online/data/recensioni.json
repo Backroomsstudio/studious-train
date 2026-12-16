@@ -3,7 +3,7 @@
   "placeId": "ChIJAUVFRv4xf0cRz0a2QhYqzgU",
   "urlGoogle": "https://maps.google.com/?cid=418318090488923855",
   "urlScrivi": "https://search.google.com/local/writereview?placeid=ChIJAUVFRv4xf0cRz0a2QhYqzgU",
-  "aggiornato": "2026-12-13",
+  "aggiornato": "2026-12-16",
   "recensioni": [
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2tGb01VbzBOMGxFVlhWME5GcG5hazh0VjJWTWRuYxAB",
@@ -39,6 +39,13 @@
       "stelle": 5,
       "testo": "I goat for real",
       "data": "2026-12-12"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25adlYwVnJaRWRTTTBaVVVIQktNbUkzUldzdFNrRRAB",
+      "nome": "Riccardo Spada",
+      "stelle": 5,
+      "testo": "Servizio ottimo, lo staff disponibile e caloroso. Lo studio nuovo e professionale.",
+      "data": "2026-12-09"
     },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2psbVEzWlJhVVJSTURKYVdHdGxWMkZNZDBOMmQzYxAB",
