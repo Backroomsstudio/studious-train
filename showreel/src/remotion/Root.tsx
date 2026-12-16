@@ -1,14 +1,17 @@
 import { Composition } from 'remotion';
+import { buildTimeline } from '../core/timeline';
+import { storyboard16x9 } from '../data/storyboard';
 import { Showreel } from './Showreel';
 
 export const FPS = 30;
-export const DURATA_16X9 = 90;
+/** La durata viene dallo storyboard (somma delle battute): si ritara lì. */
+export const DURATA_16X9 = buildTimeline(storyboard16x9).durata;
 
 export const RemotionRoot = () => (
   <Composition
     id="Showreel16x9"
     component={Showreel}
-    durationInFrames={DURATA_16X9 * FPS}
+    durationInFrames={Math.round(DURATA_16X9 * FPS)}
     fps={FPS}
     width={1920}
     height={1080}

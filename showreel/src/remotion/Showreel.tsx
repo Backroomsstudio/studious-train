@@ -38,6 +38,8 @@ export const Showreel = ({ settore, bozza = false, sottotitoli = true }: Showree
   const daCompletare = useMemo(() => readiness(config, storyboard16x9).bloccanti.length > 0, []);
   const stage = { t, tl, settore: scelta, config, aspect: width / height, useClip: useRemotionClip };
   const fine = durationInFrames / fps;
+  const { voce } = config.media;
+  const musica = voce.file ? voce.musicaSotto : config.media.musica.volume;
   return (
     <AbsoluteFill style={{ background: COLORI.fondo }}>
       {pronto && (
@@ -52,12 +54,13 @@ export const Showreel = ({ settore, bozza = false, sottotitoli = true }: Showree
       <Html5Audio
         src={staticFile(config.media.musica.file)}
         volume={(f) =>
-          interpolate(f / fps, [0, DISSOLVENZA_ENTRATA, fine - DISSOLVENZA_USCITA, fine], [0, config.media.musica.volume, config.media.musica.volume, 0], {
+          interpolate(f / fps, [0, DISSOLVENZA_ENTRATA, fine - DISSOLVENZA_USCITA, fine], [0, musica, musica, 0], {
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           })
         }
       />
+      {voce.file && <Html5Audio src={staticFile(voce.file)} volume={voce.volume} />}
     </AbsoluteFill>
   );
 };

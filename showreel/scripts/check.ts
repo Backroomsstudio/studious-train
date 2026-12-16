@@ -34,6 +34,19 @@ if (existsSync(fileRecensioni)) {
   }
 }
 
+// Risorse che non stanno in git: senza, il video funziona lo stesso ma manca qualcosa.
+const pubblico = (f: string) => existsSync(new URL(`../public/${f}`, import.meta.url));
+const storieMancanti = config.media.storie.filter((st) => !pubblico(st.file)).map((st) => st.id);
+const avvisi = [
+  ...(config.media.voce.file === null ? ['Voce non ancora inserita (media.voce.file): il video ha solo musica e sottotitoli.'] : []),
+  ...(config.media.voce.file !== null && !pubblico(config.media.voce.file) ? [`Voce indicata ma assente: ${config.media.voce.file} (npm run assets).`] : []),
+  ...(storieMancanti.length ? [`Storie non convertite: ${storieMancanti.join(', ')} (metti i video in media/storie e lancia npm run assets).`] : []),
+];
+if (avvisi.length) {
+  out('');
+  for (const a of avvisi) out(`  · ${a}`);
+}
+
 if (strict && bloccanti.length) {
   out('');
   out('Render finale bloccato: completa i campi sopra. Per una bozza usa `npm run render:draft`.');

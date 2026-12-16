@@ -4,3 +4,4 @@ out/
 public/assets/
 *.log
 media/
+coverage/

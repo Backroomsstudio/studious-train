@@ -27,19 +27,23 @@ const COPIE = [
     `public/assets/dirette/${n}.jpg`,
   ]),
   ['sito-online/public/audio/blackhole.mp3', 'public/assets/audio/musica.mp3'],
+  // La voce registrata, se c'è (fuori da git come le storie).
+  ['showreel/media/voce.mp3', 'public/assets/audio/voce.mp3', { facoltativo: true }],
 ];
 
-for (const [from, to] of COPIE) {
+let copiate = 0;
+for (const [from, to, { facoltativo = false } = {}] of COPIE) {
   const src = new URL(from, repo);
   const dst = new URL(to, root);
   if (!existsSync(src)) {
-    out(`  ! manca ${from}`);
+    if (!facoltativo) out(`  ! manca ${from}`);
     continue;
   }
   mkdirSync(new URL('.', dst), { recursive: true });
   copyFileSync(src, dst);
+  copiate += 1;
 }
-out(`Copiate ${COPIE.length} risorse in public/assets/`);
+out(`Copiate ${copiate} risorse in public/assets/`);
 
 // ffmpeg incluso in Remotion: funziona anche senza ffmpeg installato.
 const ffmpeg = (args) => execFileSync('npx', ['remotion', 'ffmpeg', '-v', 'error', '-y', ...args], { stdio: 'inherit' });

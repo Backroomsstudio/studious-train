@@ -168,6 +168,12 @@ export const config = {
   /** Risorse. `assets/` è generata da `npm run assets`; `shots/` sono screenshot reali del sito. */
   media: {
     musica: { file: 'assets/audio/musica.mp3', volume: 0.55 },
+    /**
+     * La voce di Luca, un solo file lungo quanto il video e allineato al suo inizio.
+     * Mettila in media/voce.mp3, lancia `npm run assets`, poi scrivi qui 'assets/audio/voce.mp3'.
+     * Con la voce, la musica scende a `musicaSotto`.
+     */
+    voce: { file: null as string | null, volume: 1, musicaSotto: 0.22 },
     fotoStudio: ['assets/img/studio-room.webp', 'assets/img/studio-desk.webp', 'assets/img/studio-lounge.webp'],
     schermate: {
       home: 'shots/home-desktop.jpg',
