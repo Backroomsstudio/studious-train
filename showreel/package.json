@@ -21,6 +21,7 @@
     "still": "node scripts/stills.mjs",
     "render:draft": "remotion render src/remotion/index.ts Showreel16x9 out/showreel-16x9-bozza.mp4 --scale=0.5 --props='{\"bozza\":true}'",
     "render": "tsx scripts/check.ts --strict && remotion render src/remotion/index.ts Showreel16x9 out/showreel-16x9.mp4 && tsx scripts/srt.ts",
+    "render:reel": "remotion render src/remotion/index.ts Verticale out/reel-9x16.mp4",
     "pack": "tsx scripts/pack.mjs",
     "shots": "node scripts/shots.mjs",
     "sfx": "tsx scripts/sfx.ts",
