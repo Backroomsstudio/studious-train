@@ -1,0 +1,55 @@
+{
+  "name": "showreel-luca-cappellari",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Showreel 3D e presentazione interattiva di Luca Cappellari",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "check": "tsx scripts/check.ts",
+    "srt": "tsx scripts/srt.ts",
+    "assets": "node scripts/assets.mjs",
+    "studio": "remotion studio src/remotion/index.ts",
+    "still": "node scripts/stills.mjs",
+    "render:draft": "remotion render src/remotion/index.ts Showreel16x9 out/showreel-16x9-bozza.mp4 --scale=0.5 --props='{\"bozza\":true}'",
+    "render": "tsx scripts/check.ts --strict && remotion render src/remotion/index.ts Showreel16x9 out/showreel-16x9.mp4 && tsx scripts/srt.ts",
+    "pack": "node scripts/pack.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/instrument-sans": "5.3.1",
+    "@fontsource/unbounded": "5.3.1",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "gsap": "3.15.1",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
