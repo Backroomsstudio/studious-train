@@ -12,7 +12,7 @@ import type { ClipHook } from '../three/StageContext';
  * In anteprima (Remotion Studio) restituisce null: si vede il poster.
  */
 export const useRemotionClip: ClipHook = (src, time) => {
-  const url = getRemotionEnvironment().isRendering
+  const url = src && getRemotionEnvironment().isRendering
     ? NoReactInternals.getOffthreadVideoSource({ src: staticFile(src), currentTime: time, transparent: false, toneMapped: true })
     : null;
   const [tex, setTex] = useState<THREE.Texture | null>(null);

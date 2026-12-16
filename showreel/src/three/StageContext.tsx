@@ -5,9 +5,9 @@ import type { Beat, Timeline } from '../core/types';
 
 /**
  * Hook dato dall'host (video o presentazione): la texture del video `src` al secondo `time`,
- * oppure null finché non è pronta (allora si vede il poster).
+ * oppure null finché non è pronta (allora si vede il poster). Con `src` null non chiede niente.
  */
-export type ClipHook = (src: string, time: number) => Texture | null;
+export type ClipHook = (src: string | null, time: number) => Texture | null;
 
 /** Per gli host senza video: si vedono sempre i poster. */
 export const soloPoster: ClipHook = () => null;

@@ -58,10 +58,14 @@ export const Siti3D = () => {
   );
 };
 
-/** Schermo di telefono con una storia vera: il fotogramma del momento, o il poster finché non c'è. */
+/**
+ * Schermo di telefono con una storia vera: il fotogramma del momento, o il poster finché non c'è.
+ * Poster e video li crea insieme `npm run assets`: senza poster il video non si chiede (schermo nero).
+ */
 const StoriaScreen = ({ storia, lt }: { storia: Storia; lt: number }) => {
   const { useClip } = useStage();
-  const frame = useClip(storia.file, clipTime(lt, storia.da, storia.durata));
+  const presente = Boolean(getTexture(storia.poster));
+  const frame = useClip(presente ? storia.file : null, clipTime(lt, storia.da, storia.durata));
   const sw = PHONE.w - PHONE.bordo * 2;
   const sh = PHONE.h - PHONE.bordo * 2;
   if (frame) return <Screen texture={frame} w={sw} h={sh} />;
