@@ -67,3 +67,14 @@ Il video stesso deve essere la prova di quello che Luca sa fare: grafica animata
 ## Lasciato a chi costruisce
 
 Movimenti di camera, colori esatti degli effetti, scelta del suono per ogni momento, forma del microfono e delle stelle 3D, purché si rispettino griglia, testi e regole di scrittura.
+
+## Stato (16 dicembre 2026)
+
+Fatto: `out/reel-9x16.mp4`, 1080×1920, 60 s, 1800 fotogrammi, audio AAC con picco a −2,2 dBFS
+(copia leggera per l'invio: `out/reel-9x16-instagram.mp4`). Riprese del sito del 16 dicembre, voto
+e recensioni letti dalla home (5,0 · 70).
+
+Cambiato rispetto al design: il Pass è una scheda 3D con «−10%» e non una schermata (sulla home da
+telefono la scheda non è visibile, e la finestra al pagamento chiederebbe dati inventati).
+
+Da confermare prima di pubblicare: i diritti della musica (ipotesi `diritti-musica`).

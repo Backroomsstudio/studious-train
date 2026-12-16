@@ -64,6 +64,25 @@ punti nei titoli, nessun nome di programmi.
 Variante di settore: `?settore=meccanica`, `?settore=oreficeria` o `?settore=ospitalita` nell'indirizzo
 della presentazione; per il video `npx remotion render src/remotion/index.ts Showreel16x9 out/video.mp4 --props='{"settore":"oreficeria"}'`.
 
+## Reel verticale 9:16
+
+Un minuto per Instagram e TikTok, 1080×1920: 30 momenti da 2 secondi, in ognuno succede qualcosa
+(taglio, mossa di camera, effetto sonoro). Racconta il caso Backrooms Studio con il sito vero ripreso
+dal telefono, il tour 3D, la prenotazione, le storie, i risultati, le offerte, le dirette e il contatto.
+
+| Comando | Cosa fa |
+|---|---|
+| `npm run riprese` | Riprende il sito vero da telefono: `home.mp4`, `tour.mp4` e le foto in `public/assets/reel/` (fuori da git). Fa solo letture: nessuna prenotazione, nessun dato inserito. Aggiorna voto e numero di recensioni in `src/reel/datiSito.json` |
+| `npm run sfx` | Rigenera i 12 effetti sonori in `public/assets/sfx/` (sono calcolati, non scaricati) |
+| `npm run still -- --comp=Verticale` | Un fotogramma per momento e un foglio unico in `out/stills-reel/` |
+| `npm run render:reel` | Video finale `out/reel-9x16.mp4` |
+
+- **Testi e tempi**: le 30 righe dei sottotitoli e gli effetti di ogni momento sono in `src/reel/reel.ts`.
+  Ogni riga deve stare in due righe di sottotitolo; i test bloccano le parole che promettono risultati.
+- **Senza riprese** il reel si fa lo stesso: i telefoni restano scuri. Lancia `npm run riprese` prima del render.
+- **Musica**: parte dal sedicesimo secondo del brano, dove entra piena (`MUSICA_DA` in `src/reel/reel.ts`).
+  Prima di pubblicare va confermato che il brano si può usare (ipotesi `diritti-musica`).
+
 ## Usare la presentazione all'incontro
 
 Apri `index.html` dallo ZIP scompattato, con Chrome, Edge o Safari, e tieni la cartella `storie` accanto.
