@@ -1,6 +1,8 @@
 import { Composition } from 'remotion';
 import { buildTimeline } from '../core/timeline';
 import { storyboard16x9 } from '../data/storyboard';
+import { DURATA_REEL } from '../reel/reel';
+import { Reel } from './Reel';
 import { Showreel } from './Showreel';
 
 export const FPS = 30;
@@ -8,6 +10,7 @@ export const FPS = 30;
 export const DURATA_16X9 = buildTimeline(storyboard16x9).durata;
 
 export const RemotionRoot = () => (
+  <>
   <Composition
     id="Showreel16x9"
     component={Showreel}
@@ -17,4 +20,6 @@ export const RemotionRoot = () => (
     height={1080}
     defaultProps={{ settore: 'misto', bozza: false, sottotitoli: true }}
   />
+  <Composition id="Verticale" component={Reel} durationInFrames={DURATA_REEL * FPS} fps={FPS} width={1080} height={1920} />
+  </>
 );

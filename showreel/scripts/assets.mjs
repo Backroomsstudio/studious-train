@@ -27,6 +27,8 @@ const COPIE = [
     `public/assets/dirette/${n}.jpg`,
   ]),
   ['sito-online/public/audio/blackhole.mp3', 'public/assets/audio/musica.mp3'],
+  // Font in binario per il testo 3D estruso del reel verticale.
+  ['showreel/node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff', 'public/assets/fonts/unbounded-800.woff'],
   // La voce registrata, se c'è (fuori da git come le storie).
   ['showreel/media/voce.mp3', 'public/assets/audio/voce.mp3', { facoltativo: true }],
 ];

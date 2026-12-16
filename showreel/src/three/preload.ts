@@ -13,7 +13,8 @@ export const IMMAGINI: readonly string[] = [
   ...config.media.dirette,
 ];
 
-const loadImage = (path: string, resolve: Resolve): Promise<void> =>
+/** Carica un'immagine nella cache condivisa (la leggono `Screen` e `getTexture`). */
+export const loadImage = (path: string, resolve: Resolve): Promise<void> =>
   new Promise((ok, fail) => {
     new THREE.TextureLoader().load(
       resolve(path),
