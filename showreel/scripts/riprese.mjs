@@ -121,18 +121,24 @@ try {
     { file: 'landing-voce.jpg', url: '/registrazione-voce-vicenza/' },
     { file: 'landing-mix.jpg', url: '/mix-e-master-vicenza/' },
     { file: 'landing-produzione.jpg', url: '/produzione-musicale-vicenza/' },
-    { file: 'pass.jpg', url: '/', scorri: 'text=/Attiva/' },
     { file: 'recensioni.jpg', url: '/', scorri: '#recensioni' },
   ];
+  // Una foto che non riesce non ferma le altre: il reel funziona anche senza.
   for (const f of FOTO.filter((x) => daFare(x.file))) {
     const page = await nuovaPagina({ orologio: false });
-    await page.goto(`${SITO}${f.url}`, { waitUntil: 'networkidle', timeout: 90_000 });
-    if (f.attendi) await page.locator(f.attendi).first().waitFor({ timeout: 30_000 });
-    if (f.scorri) await page.locator(f.scorri).first().scrollIntoViewIfNeeded();
-    await page.waitForTimeout(2500);
-    await page.screenshot({ path: join(cartella, f.file), type: 'jpeg', quality: 88 });
-    await page.context().close();
-    out(`  foto ${f.file} ← ${f.url}`);
+    try {
+      await page.goto(`${SITO}${f.url}`, { waitUntil: 'networkidle', timeout: 90_000 });
+      // Solo elementi visibili: la pagina tiene nascosti avvisi con parole simili.
+      if (f.attendi) await page.locator(`${f.attendi} >> visible=true`).first().waitFor({ timeout: 30_000 });
+      if (f.scorri) await page.locator(`${f.scorri} >> visible=true`).first().scrollIntoViewIfNeeded();
+      await page.waitForTimeout(2500);
+      await page.screenshot({ path: join(cartella, f.file), type: 'jpeg', quality: 88 });
+      out(`  foto ${f.file} ← ${f.url}`);
+    } catch (e) {
+      out(`  foto ${f.file} non riuscita (${e instanceof Error ? e.message.split('\n')[0] : e}): il reel la salta`);
+    } finally {
+      await page.context().close();
+    }
   }
 
   // Voto e recensioni, letti dalla home.

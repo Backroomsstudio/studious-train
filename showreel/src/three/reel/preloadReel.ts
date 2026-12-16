@@ -10,7 +10,6 @@ export const RIPRESE = {
   prenota: 'assets/reel/prenota.jpg',
   calendario: 'assets/reel/calendario.jpg',
   pacchetto: 'assets/reel/pacchetto.jpg',
-  pass: 'assets/reel/pass.jpg',
   recensioni: 'assets/reel/recensioni.jpg',
   landing: ['assets/reel/landing-voce.jpg', 'assets/reel/landing-mix.jpg', 'assets/reel/landing-produzione.jpg'],
 } as const;
@@ -21,7 +20,6 @@ const FOTO_RIPRESE: string[] = [
   RIPRESE.prenota,
   RIPRESE.calendario,
   RIPRESE.pacchetto,
-  RIPRESE.pass,
   RIPRESE.recensioni,
   ...RIPRESE.landing,
 ];
