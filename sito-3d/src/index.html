@@ -1,0 +1,677 @@
+<title>Backrooms Studio 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Backrooms Studio, il primo studio Lounge di Registrazione e Mix/Master a Vicenza: 70 mq ad Arcugnano, aperti 24/7. Fai il giro dello studio in 3D e prenota la prima sessione a €20.">
+<meta name="theme-color" content="#060608">
+<style>
+/*__FONTS__*/
+/* Layout: lo studio in 3D a tutto schermo, poi poche sezioni dense e ariose su fondo nero; le informazioni lunghe stanno in schede, caroselli e pannelli apribili. L'accento segue il colore dei LED del tour. */
+:root{
+  --bg:#060608;--bg2:#0b0b0f;--card:#111116;--card2:#18181e;--line:rgba(242,244,248,.09);--line2:rgba(242,244,248,.17);
+  --fg:#f2f4f8;--muted:#a1a7b3;--dim:#6b707c;--led:#ff2a3c;--ledrgb:255,42,60;--ok:#46e08a;--star:#ffcd4a;
+  --chrome:linear-gradient(180deg,#ffffff 0%,#e3e8f0 30%,#aab3c0 58%,#6f7783 78%,#eef2f7 100%);
+  --display:'Cinzel',Georgia,'Times New Roman',serif;--text:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));
+  --r:20px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15.5px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--bg)}
+a{color:inherit}
+img{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:8px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:1160px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.lab{font:600 11.5px/1.3 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lab i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led);margin-right:9px;vertical-align:2px;font-style:normal}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font-variant-numeric:tabular-nums}
+s{color:var(--dim);text-decoration-thickness:1.5px}
+
+/* pulsanti */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:13px 21px;font-weight:700;font-size:14.5px;line-height:1.1;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--chrome);color:#0b0c10;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 10px 30px -12px rgba(var(--ledrgb),.8)}
+.btn.main:hover{box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 12px 36px -10px rgba(var(--ledrgb),1)}
+.btn.glow{color:var(--fg);background:rgba(var(--ledrgb),.12);box-shadow:0 0 0 1.5px rgba(var(--ledrgb),.75) inset}
+.btn.glow:hover{background:rgba(var(--ledrgb),.22)}
+.btn.line{color:var(--fg);box-shadow:0 0 0 1.5px var(--line2) inset}
+.btn.line:hover{box-shadow:0 0 0 1.5px var(--fg) inset}
+.btn.sm{padding:9px 15px;font-size:13.5px}
+.btn s{color:inherit;opacity:.55}
+.btn:disabled{opacity:.4;pointer-events:none}
+.link{font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
+.link:hover{text-decoration-color:var(--fg)}
+@media(max-width:480px){.btn{white-space:normal;text-align:center}}
+
+/* barra demo e intestazione */
+.demo{background:#000;color:var(--muted);text-align:center;padding:6px var(--gutr) 6px var(--gut);font:600 10.5px/1.3 var(--text);letter-spacing:.12em;text-transform:uppercase}
+.demo b{color:var(--fg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(6,6,8,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px/1 var(--display);letter-spacing:.08em}
+.brand img{width:36px;height:auto;display:block}
+nav{display:flex;gap:24px;margin-left:auto}
+nav a{text-decoration:none;font-weight:500;font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--fg)}
+@media(max-width:860px){nav{display:none}header .btn{margin-left:auto}}
+@media(max-width:420px){.brand span{display:none}}
+
+/* tour */
+#tour{position:relative;height:calc(100svh - 88px);min-height:560px;max-height:980px;background:#050507;overflow:hidden;touch-action:pan-y}
+body.touring #tour{touch-action:none;height:calc(100svh - 62px - env(safe-area-inset-top,0px));min-height:0}
+#c3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tour::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(5,5,7,.55) 85%,rgba(5,5,7,.85) 100%)}
+body.touring #c3d{cursor:grab}
+body.touring #c3d:active{cursor:grabbing}
+.loader{position:absolute;inset:0;display:grid;place-items:center;background:#050507;z-index:8;transition:opacity .7s}
+.loader.off{opacity:0;pointer-events:none}
+.loader div{display:grid;justify-items:center;gap:16px}
+.loader img{width:92px;filter:drop-shadow(0 0 18px rgba(var(--ledrgb),.7));animation:pulse 1.4s ease-in-out infinite}
+.bar{width:160px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:30%;background:var(--led);animation:load 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:scale(.96)}}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+.nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--muted);z-index:7}
+.hero{position:absolute;left:0;right:0;bottom:0;z-index:3;padding-bottom:34px;pointer-events:none;background:linear-gradient(to top,rgba(5,5,7,.92),rgba(5,5,7,.5) 55%,rgba(5,5,7,0));transition:opacity .5s,transform .5s}
+.hero .wrap{pointer-events:auto;display:grid;gap:14px}
+.hero h1{font:700 clamp(40px,6.2vw,84px)/.98 var(--display);max-width:13ch;letter-spacing:.01em}
+.hero h1 small{display:block;font-size:.34em;line-height:1.25;margin-top:12px;max-width:none}
+.hero p{color:#d6dae2;max-width:48ch;font-size:16px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stars{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;color:#e6e9ef;text-decoration:none;margin-left:4px}
+.stars i{color:var(--star);font-style:normal;letter-spacing:1px}
+body.touring .hero{opacity:0;transform:translateY(24px);pointer-events:none}
+body.touring .hero .wrap{pointer-events:none}
+.tourui{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .5s}
+body.touring .tourui{opacity:1}
+body.touring .tourui>*{pointer-events:auto}
+.glass{background:rgba(8,8,11,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line) inset}
+.stopcard{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:20px;width:min(380px,calc(100% - 40px));border-radius:20px;padding:16px 18px 18px;display:grid;gap:8px;transition:opacity .3s}
+.stopcard h3{font:700 24px/1.08 var(--display)}
+.stopcard p{font-size:14px;color:#d3d7df}
+.stopcard .btn{justify-self:start;margin-top:4px}
+.topright{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:20px;display:flex;gap:8px;align-items:center}
+.pill{border-radius:999px;padding:10px 14px;font:600 12px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.leds{display:flex;gap:6px;align-items:center;border-radius:999px;padding:6px 8px 6px 12px}
+.leds span{font:600 11px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.leds button{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(0,0,0,.6) inset,0 0 10px var(--c)}
+.leds button[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:2px}
+.dock{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px)}
+.arrow{flex:none;width:48px;height:48px;border-radius:50%;background:var(--chrome);color:#0b0c10;font-size:20px;font-weight:700;display:grid;place-items:center}
+.arrow:disabled{opacity:.3}
+.stoplist{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-radius:999px;padding:5px}
+.stoplist::-webkit-scrollbar{display:none}
+.stoplist button{flex:none;border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.stoplist button.on{background:var(--fg);color:#0b0c10}
+.hint{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap;font:600 11px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:8px 12px;pointer-events:none!important;transition:opacity .6s;color:var(--fg)}
+#hot{position:absolute;inset:0;pointer-events:none!important;overflow:hidden}
+.hot{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;margin:-15px 0 0 -15px;transition:opacity .25s}
+.hot i{width:30px;height:30px;flex:none;border-radius:50%;background:rgba(var(--ledrgb),.25);box-shadow:0 0 0 2px var(--fg) inset;position:relative;animation:ring 2s infinite}
+.hot i::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--fg)}
+.hot span{border-radius:999px;padding:7px 12px;font-weight:600;font-size:13.5px;white-space:nowrap;background:rgba(8,8,11,.8);box-shadow:0 0 0 1px var(--line2) inset}
+.hot:hover span,.hot:focus-visible span{background:var(--fg);color:#0b0c10}
+.hot.flip{flex-direction:row-reverse;transform:translateX(calc(-100% + 30px))}
+@keyframes ring{0%{box-shadow:0 0 0 2px var(--fg) inset,0 0 0 0 rgba(var(--ledrgb),.7)}70%{box-shadow:0 0 0 2px var(--fg) inset,0 0 0 14px rgba(var(--ledrgb),0)}100%{box-shadow:0 0 0 2px var(--fg) inset,0 0 0 0 rgba(var(--ledrgb),0)}}
+.detail{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 40px));border-radius:20px;padding:16px 18px 18px;display:grid;gap:8px}
+.detail h3{font:700 22px/1.1 var(--display)}
+.detail p{font-size:14px;color:#d3d7df}
+.detail .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+body.zoomed .stopcard{opacity:0;pointer-events:none}
+@media(max-width:700px){
+  #tour{height:calc(100svh - 92px);min-height:540px}
+  .stopcard{left:12px;top:12px;width:calc(100% - 24px);padding:12px 14px 14px;gap:6px}
+  .stopcard h3{font-size:20px}
+  .stopcard p{font-size:13.5px}
+  .topright{top:auto;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .leds span{display:none}
+  .hint{bottom:calc(128px + env(safe-area-inset-bottom,0px));white-space:normal;width:calc(100% - 48px);text-align:center;line-height:1.45}
+  .dock{bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px)}
+  .stoplist{flex:1}
+  .arrow{width:44px;height:44px}
+  .detail{left:12px;width:calc(100% - 24px);bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+  .hero{padding-bottom:20px}
+  .hero p{font-size:14.5px}
+}
+
+/* numeri */
+.facts{border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:1.7fr repeat(5,minmax(0,1fr));align-items:stretch}
+.facts .f{display:grid;gap:2px;align-content:center;padding:20px 18px;border-left:1px solid var(--line)}
+.facts .f:first-child{border-left:0;padding-left:0}
+.facts b{font:700 clamp(20px,2.2vw,26px)/1.1 var(--text);font-variant-numeric:tabular-nums}
+.facts span{font:600 10.5px/1.3 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts .first{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-right:22px}.facts .first div{display:grid;gap:2px}
+.facts .first b{font:700 34px/1 var(--display)}
+.facts .first b s{font-size:.5em;margin-left:4px;vertical-align:.5em}
+@media(max-width:900px){.facts .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.facts .f{border-left:0;padding:14px 0;border-top:1px solid var(--line)}.facts .f.first{grid-column:1/-1;border-top:0;padding-top:20px}}
+
+/* sezioni */
+section{padding-block:clamp(56px,7vw,96px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:18px 40px;flex-wrap:wrap;margin-bottom:30px}
+.sh h2{font:700 clamp(28px,4vw,46px)/1.05 var(--display);margin-top:12px;letter-spacing:.01em}
+.sh p{color:var(--muted);max-width:44ch;font-size:15px}
+.rule{border-top:1px solid var(--line)}
+
+/* studio */
+.cmp{display:grid;gap:10px;min-width:min(340px,100%)}
+.sh>div:first-child{max-width:620px}.cmp div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:center;font-size:13px;color:var(--muted)}
+.cmp b{font:700 16px/1 var(--text);color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp i{display:block;height:6px;border-radius:6px;background:var(--card2)}
+.cmp i::after{content:"";display:block;height:100%;border-radius:6px;background:var(--dim);width:var(--w)}
+.cmp .us i::after{background:var(--led);box-shadow:0 0 12px var(--led)}
+.cmp p{font-size:13px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:28px}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;scroll-snap-align:start;background:var(--card)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.strip figure:hover img{transform:scale(1.04)}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;font-size:13px;font-weight:600;background:linear-gradient(to top,rgba(5,5,7,.85),transparent)}
+@media(max-width:820px){.strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%}}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.perks b{display:block;font-weight:600;font-size:15px}
+.perks span{color:var(--muted);font-size:13.5px}
+@media(max-width:820px){.perks{grid-template-columns:1fr 1fr;gap:16px 18px}}
+.kit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.kit>span{font:600 11.5px/1.3 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);min-width:150px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;box-shadow:0 0 0 1px var(--line2) inset}
+.chips li b{font-weight:700}
+@media(max-width:620px){.kit{grid-template-columns:1fr}}
+.cta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px}
+.cta-row p{color:var(--muted);font-size:14.5px;max-width:56ch}
+.cta-row p b{color:var(--fg)}
+.cta-row div{display:flex;gap:10px;flex-wrap:wrap}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mate{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);aspect-ratio:4/5}
+.slides{display:flex;overflow:hidden;height:100%;scroll-behavior:smooth;cursor:pointer}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block}
+.mate .ar{position:absolute;top:14px;width:36px;height:36px;border-radius:50%;background:rgba(8,8,11,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:20px;line-height:1;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line2) inset;z-index:2}
+.mate .ar.l{right:56px}
+.mate .ar.r{right:14px}
+.dots{position:absolute;left:16px;top:28px;display:flex;gap:5px;pointer-events:none;z-index:2}
+.dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.45);transition:width .2s}
+.dots i.on{background:var(--fg);width:18px}
+.mate .body{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(to top,rgba(5,5,7,.95),rgba(5,5,7,.6) 55%,transparent);display:grid;gap:4px;pointer-events:none}
+.mate h3{font:700 30px/1 var(--display)}
+.mate .role{font:600 10.5px/1.3 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.mate p{color:#d3d7df;font-size:13.5px}
+@media(max-width:820px){.team{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1 * var(--gutr))}.team::-webkit-scrollbar{display:none}.mate{flex:0 0 78%;scroll-snap-align:start}}
+.group{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:14px}
+.group b{color:var(--fg);font-weight:600}
+.who{display:flex}
+.who span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--display);background:var(--card2);box-shadow:0 0 0 2px var(--bg);margin-left:-7px}
+.who span:first-child{margin-left:0;background:rgba(var(--ledrgb),.35)}
+
+/* prezzi */
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;box-shadow:0 0 0 1px var(--line2) inset;overflow-x:auto;scrollbar-width:none;max-width:100%;margin-bottom:26px;width:max-content}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--fg);color:#0b0c10}
+.ladder{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-bottom:16px;font-size:13.5px;color:var(--muted)}
+.ladder em{font-style:normal;font-weight:700;color:var(--ok)}
+.svc .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 140px auto;gap:10px 28px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.svc .r:last-child{border-bottom:1px solid var(--line)}
+.svc h3{font:600 17px/1.25 var(--text)}
+.svc h3 small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.svc p{color:var(--muted);font-size:13.5px}
+.svc .pr{text-align:right}
+.svc .pr b{font:700 24px/1 var(--text);font-variant-numeric:tabular-nums;display:block}
+.svc .pr span{font-size:12.5px;color:var(--muted)}
+@media(max-width:820px){.svc .r{grid-template-columns:minmax(0,1fr) auto}.svc p{grid-column:1/-1;grid-row:2}.svc .pr{grid-row:1;grid-column:2}.svc .btn{grid-column:1/-1;justify-self:start}}
+.note{color:var(--dim);font-size:13px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cardp{position:relative;border-radius:var(--r);padding:22px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;display:flex;flex-direction:column;gap:10px}
+.cardp.top{background:linear-gradient(180deg,rgba(var(--ledrgb),.15),rgba(var(--ledrgb),.02) 60%),var(--card);box-shadow:0 0 0 1.5px rgba(var(--ledrgb),.75) inset,0 20px 60px -34px rgba(var(--ledrgb),.9)}
+.cardp .tag{position:absolute;top:-10px;left:20px;background:var(--fg);color:#0b0c10;border-radius:999px;padding:4px 10px;font:700 10.5px/1 var(--text);letter-spacing:.1em;text-transform:uppercase}
+.cardp .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cardp h4{margin:0;font:700 21px/1.1 var(--display)}
+.cardp .t span{color:var(--muted);font-size:13px}
+.price{font:700 38px/1 var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.price small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.save{font-size:13px;color:var(--muted)}
+.save b{color:var(--ok);font-weight:600}
+.cardp ul{display:grid;gap:5px;font-size:13.5px;color:#d3d7df}
+.cardp li{padding-left:18px;position:relative}
+.cardp li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:2px;background:var(--led)}
+.cardp .btn{margin-top:auto}
+@media(max-width:900px){.cards,.cards.two{grid-template-columns:1fr}}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.tick{border-radius:14px;padding:12px 14px;background:var(--card2);box-shadow:0 0 0 1px var(--line) inset;display:grid;gap:2px;text-align:left}
+.tick b{font:700 22px/1 var(--text);font-variant-numeric:tabular-nums}
+.tick span{font-size:12.5px;color:var(--muted)}
+.tick em{font-style:normal;font-size:12px;color:var(--ok)}
+button.tick:hover{box-shadow:0 0 0 1.5px var(--fg) inset}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:12px}
+.calc .box{border-radius:var(--r);padding:20px 22px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q b{font-weight:600;font-size:14.5px}
+.q small{display:block;color:var(--muted);font-size:12.5px}
+.step{display:flex;align-items:center;gap:4px;border-radius:999px;box-shadow:0 0 0 1px var(--line2) inset;padding:3px}
+.step button{width:34px;height:34px;border-radius:50%;font-size:18px;font-weight:600}
+.step button:hover{background:var(--card2)}
+.step output{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.tiers span{border-radius:999px;padding:5px 9px;font-size:12px;font-weight:600;color:var(--muted);box-shadow:0 0 0 1px var(--line) inset}
+.tiers span.on{background:var(--fg);color:#0b0c10}
+.tot{font:700 46px/1 var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.res{display:grid;gap:10px;align-content:start}
+.res .msg{color:var(--muted);font-size:13.5px}
+.res .row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.howto li{padding:20px 22px 0 0;position:relative}
+.howto li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led)}
+.howto .n{font:700 11px/1 var(--text);color:var(--muted);letter-spacing:.16em}
+.howto b{display:block;font:700 18px/1.2 var(--display);margin:8px 0 4px}
+.howto span{color:var(--muted);font-size:13.5px}
+.howto em{display:inline-block;font-style:normal;font-size:12px;font-weight:600;margin-top:8px;color:var(--fg)}
+@media(max-width:820px){.howto{grid-template-columns:1fr 1fr;gap:4px 18px}}
+
+/* live e ascolta */
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px}
+.onair{border-radius:var(--r);min-height:400px;position:relative;overflow:hidden;background:#0a0a0d;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.onair>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.onair::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,7,.97) 0%,rgba(5,5,7,.8) 42%,rgba(5,5,7,.2) 78%,rgba(5,5,7,.5))}
+.onair>*:not(img){position:relative;z-index:1}
+.onair .top{position:absolute;left:18px;right:18px;top:18px;display:flex;justify-content:space-between;font:700 11.5px/1 var(--text);letter-spacing:.1em}
+.onair .top span{display:flex;gap:7px;align-items:center;border-radius:6px;padding:6px 8px;background:rgba(8,8,11,.6);font-variant-numeric:tabular-nums}
+.onair .top i{width:9px;height:9px;border-radius:50%;background:#ff2a3c;animation:blink 1.2s steps(2) infinite}
+.onair h3,.spot h3{font:700 clamp(22px,2.6vw,30px)/1.1 var(--display);margin:8px 0}
+.onair p{color:#d3d7df;font-size:14px;max-width:52ch;margin-bottom:14px}
+.onair .chips li{background:rgba(255,255,255,.07)}
+@keyframes blink{50%{opacity:.2}}
+.spot{border-radius:var(--r);padding:22px;background:radial-gradient(90% 70% at 100% 0,rgba(30,215,96,.14),transparent 60%),var(--card);box-shadow:0 0 0 1px var(--line) inset;display:flex;flex-direction:column;gap:6px;justify-content:space-between}
+.spot p{color:var(--muted);font-size:14px}
+.spot .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.spot iframe,.map iframe{width:100%;border:0;display:block}
+.spot iframe{height:352px;border-radius:14px;margin-top:10px}
+@media(max-width:820px){.duo{grid-template-columns:1fr}.onair{padding-top:190px}}
+
+/* recensioni */
+.score{display:flex;align-items:center;gap:14px}
+.score b{font:700 52px/1 var(--display)}
+.score i{color:var(--star);font-style:normal;font-size:16px;letter-spacing:2px;display:block}
+.score span{color:var(--muted);font-size:13px}
+.revnav{display:flex;gap:8px}
+.revnav button{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line2) inset;font-size:17px}
+.revnav button:hover{background:var(--card2)}
+.revs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding:2px}
+.revs::-webkit-scrollbar{display:none}
+.rev{flex:0 0 calc((100% - 36px)/4);scroll-snap-align:start;border-radius:var(--r);padding:18px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;display:flex;flex-direction:column;gap:10px;margin:0;min-height:210px}
+.rev .st{color:var(--star);letter-spacing:1px;font-size:13px}
+.rev blockquote{margin:0;font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rev.open blockquote{display:block}
+.more-t{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.rev figcaption{margin-top:auto;display:flex;align-items:center;gap:9px;font-size:13px}
+.rev figcaption i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;background:var(--card2);box-shadow:0 0 0 1px rgba(var(--ledrgb),.6) inset}
+.rev figcaption b{font-weight:600}
+.rev figcaption span{margin-left:auto;color:var(--muted);font-size:12px}
+@media(max-width:1000px){.rev{flex-basis:calc((100% - 24px)/3)}}
+@media(max-width:760px){.rev{flex-basis:calc((100% - 12px)/2)}}
+@media(max-width:520px){.rev{flex-basis:84%}}
+.revfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.revfoot>div{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+details.wallbox{margin-top:18px;border-top:1px solid var(--line)}
+details.wallbox summary{padding:16px 0}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 12px;padding-bottom:6px}
+.wall li{font-size:13.5px;display:flex;gap:10px;align-items:center;color:#d3d7df}
+.wall li span{color:var(--star);font-size:10px;letter-spacing:1px}
+
+/* faq */
+summary{cursor:pointer;list-style:none;padding:15px 34px 15px 0;font-weight:600;font-size:15px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:11px;font-size:22px;font-weight:400;color:var(--muted);transition:transform .2s}
+details[open]>summary::after{transform:rotate(45deg)}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq p{color:var(--muted);padding:0 0 16px;font-size:14px}
+@media(max-width:820px){.faq{grid-template-columns:1fr}}
+
+/* contatti */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.addr{font:700 clamp(20px,2.2vw,26px)/1.25 var(--display);margin:14px 0 14px}
+.open24{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;color:var(--muted)}
+.open24 b{border-radius:999px;padding:6px 12px;font-weight:700;color:var(--fg);background:rgba(var(--ledrgb),.14);box-shadow:0 0 0 1px rgba(var(--ledrgb),.6) inset}
+.lines{display:grid;border-top:1px solid var(--line);margin-bottom:20px}
+.lines div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lines span{color:var(--muted);font-size:13.5px}
+.lines a,.lines b{font-weight:600;text-decoration:none;font-size:14.5px}
+.lines b{user-select:all}
+.lines button{font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;padding:4px 10px;box-shadow:0 0 0 1px var(--line2) inset;margin-left:8px}
+.map{border-radius:var(--r);overflow:hidden;position:relative;background:#0c0c10;box-shadow:0 0 0 1px var(--line) inset;min-height:340px}
+.map svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+.map iframe{position:absolute;inset:0;height:100%}
+.map .row{position:absolute;left:14px;bottom:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+
+footer{background:#000;color:var(--muted);padding-block:34px 36px;font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+footer .brand{color:var(--fg);margin-bottom:8px}
+footer p{margin:3px 0}
+.flinks{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:flex-end}
+.flinks a{font-size:13px;text-decoration:none}.flinks a:hover{color:var(--fg)}
+.fr{display:grid;gap:10px;justify-items:end;text-align:right}
+@media(max-width:700px){.fr{justify-items:start;text-align:left}.flinks{justify-content:flex-start}}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;padding:10px var(--gutr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gut);background:linear-gradient(to top,rgba(6,6,8,.95),rgba(6,6,8,0))}
+.sticky .btn{width:100%}
+@media(max-width:700px){.sticky{display:block}body.touring .sticky,body.modal-on .sticky{display:none}footer{padding-bottom:100px}}
+
+/* prenotazione (demo) */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:max(12px,env(safe-area-inset-top,0px)) var(--gutr) max(12px,env(safe-area-inset-bottom,0px)) var(--gut)}
+.modal.on{display:flex}
+.sheet{background:var(--bg2);box-shadow:0 0 0 1px var(--line2) inset,0 30px 80px -20px rgba(var(--ledrgb),.45);border-radius:26px;width:min(580px,100%);max-height:100%;overflow:auto;padding:24px;position:relative}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--card2);font-size:18px;display:grid;place-items:center}
+.steps{display:flex;gap:6px;margin:6px 54px 16px 0}
+.steps i{height:3px;flex:1;border-radius:3px;background:var(--line2)}
+.steps i.on{background:var(--led)}
+.sheet h3{font:700 24px/1.15 var(--display);margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;background:var(--card);border-radius:16px;padding:13px 15px;box-shadow:0 0 0 1px var(--line) inset}
+.opt b{font-weight:600}
+.opt small{grid-column:1;color:var(--muted);font-size:13px}
+.opt .p{grid-row:1/3;grid-column:2;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.opt .p s{display:block;font-size:12px;font-weight:500}
+.opt[aria-pressed=true]{box-shadow:0 0 0 2px var(--fg) inset;background:var(--card2)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.day{flex:none;width:62px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;padding:9px 0;text-align:center}
+.day small{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.day b{font:700 21px/1.2 var(--text)}
+.day[aria-pressed=true]{background:var(--fg);color:#0b0c10}
+.day[aria-pressed=true] small{color:#3b3f48}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;padding:10px 0;font-weight:600;font-variant-numeric:tabular-nums;display:grid;gap:1px}
+.slot small{font-size:10.5px;color:var(--muted);font-weight:500}
+.slot[aria-pressed=true]{background:var(--fg);color:#0b0c10}
+.slot[aria-pressed=true] small{color:#3b3f48}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.f{display:grid;gap:6px;margin-bottom:12px}
+.f span{font-size:13.5px;color:var(--muted)}
+.f input,.f textarea{width:100%;border-radius:14px;border:0;box-shadow:0 0 0 1px var(--line2) inset;background:var(--card);color:var(--fg);padding:13px 14px;font:inherit}
+.f input:focus,.f textarea:focus{outline:none;box-shadow:0 0 0 2px var(--fg) inset}
+.f .err{color:#ff8b8b;font-size:13px;min-height:1em;font-style:normal}
+.ppl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;border-radius:14px;padding:10px 12px 10px 14px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav2 .btn:disabled{opacity:.35;pointer-events:none}
+.sum{border-radius:16px;padding:14px 16px;background:var(--card);display:grid;gap:7px;font-size:14.5px;margin-bottom:10px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum span{color:var(--muted)}
+.ticket{border-radius:20px;padding:22px;background:radial-gradient(120% 120% at 0 0,rgba(var(--ledrgb),.28),transparent 60%),var(--card);box-shadow:0 0 0 1px var(--line2) inset;display:grid;gap:6px}
+.ticket .code{font:700 30px/1 var(--display);letter-spacing:.06em}
+.ticket p{color:#d3d7df;font-size:14.5px}
+.demo-note{color:var(--dim);font-size:12.5px;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.hot i,.loader img,.bar i,.onair .top i{animation:none!important}}
+</style>
+<!--BODY-->
+<div class="demo"><b>Versione di prova</b> del nuovo sito · le prenotazioni non vengono inviate</div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#tour"><img src="__LOGO_SM__" alt="" width="36" height="28"><span>BACKROOMS</span></a>
+    <nav aria-label="Sezioni"><a href="#tour" data-tour>Tour 3D</a><a href="#studio">Studio</a><a href="#team">Team</a><a href="#prezzi">Prezzi</a><a href="#recensioni">Recensioni</a><a href="#contatti">Contatti</a></nav>
+    <button class="btn main sm" data-book="prima">Prenota a €20</button>
+  </div>
+</header>
+
+<section id="tour" style="padding:0" aria-label="Tour 3D dello studio">
+  <canvas id="c3d" aria-label="Backrooms Studio ricostruito in 3D"></canvas>
+  <div class="loader" id="loader"><div><img src="__LOGO_SM__" alt=""><div class="bar"><i></i></div><p class="lab">Accendo i LED…</p></div></div>
+  <div class="nogl" id="nogl"><p>Il tuo browser non riesce a mostrare lo studio in 3D. Sotto trovi studio, team, prezzi e contatti.</p></div>
+  <div class="hero">
+    <div class="wrap">
+      <span class="lab"><i></i>Aperto 24/7 · Arcugnano, Vicenza</span>
+      <h1 class="chrome">Il primo studio Lounge<small>di Registrazione e Mix/Master a Vicenza.</small></h1>
+      <p>3 produttori e sound/mix engineer, 70 mq in stile americano, la tua crew in sala con te. Entra e fai il giro in 3D.</p>
+      <div class="row">
+        <button class="btn main" id="enter">Entra nello studio →</button>
+        <button class="btn glow" data-book="prima">Prima sessione €20 <s>€50</s></button>
+        <a class="stars" href="#recensioni"><i aria-hidden="true">★★★★★</i>5,0 · 53 recensioni Google</a>
+      </div>
+    </div>
+  </div>
+  <div class="tourui" id="tourui" aria-hidden="true">
+    <div id="hot"></div>
+    <div class="stopcard glass" aria-live="polite"><span class="lab" id="stopn">01 / 09</span><h3 id="stopt">Ingresso</h3><p id="stopp"></p><button class="btn glow sm" id="stopcta">Prenota</button></div>
+    <div class="topright">
+      <div class="leds glass" role="group" aria-label="Colore dei LED"><span>LED</span>
+        <button style="--c:#ff2a3c" data-led="0" aria-label="LED rossi" aria-pressed="true"></button><button style="--c:#8c4bff" data-led="1" aria-label="LED viola" aria-pressed="false"></button><button style="--c:#3a62ff" data-led="2" aria-label="LED blu" aria-pressed="false"></button><button style="--c:#ffe2c4" data-led="3" aria-label="LED bianco caldo" aria-pressed="false"></button>
+      </div>
+      <button class="pill glass" id="exit">Esci ✕</button>
+    </div>
+    <div class="hint glass" id="hint">Trascina per guardarti intorno · tocca i punti per lo zoom</div>
+    <div class="detail glass" id="detail" hidden><span class="lab" id="dk"></span><h3 id="dt"></h3><p id="dp"></p><div class="row"><button class="btn line sm" id="dback">← Torna alla tappa</button><button class="btn glow sm" id="dcta" hidden></button></div></div>
+    <div class="dock"><button class="arrow" id="prev" aria-label="Tappa precedente">←</button><div class="stoplist glass" id="stoplist"></div><button class="arrow" id="next" aria-label="Tappa successiva">→</button></div>
+  </div>
+</section>
+
+<div class="facts" aria-label="Lo studio in numeri"><div class="wrap">
+  <div class="f first"><div><b class="chrome">€20<s>€50</s></b><span>Prima sessione</span></div><button class="btn main sm" data-book="prima">Prenota</button></div>
+  <div class="f"><b class="num">da €35</b><span>Sessioni</span></div>
+  <div class="f"><b class="num">70 mq</b><span>Studio Lounge</span></div>
+  <div class="f"><b class="num">6</b><span>Ospiti in sala</span></div>
+  <div class="f"><b class="num">24/7</b><span>Sempre aperto</span></div>
+  <div class="f"><b class="num">5+ anni</b><span>Di esperienza</span></div>
+</div></div>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="sh"><div><span class="lab"><i></i>Studio Lounge Experience</span><h2 class="chrome">Non uno studio. Una Lounge.</h2><p style="margin-top:12px">Un unico ambiente da 70 mq come negli studi americani: registri, ascolti e ti rilassi con la tua crew, senza porte né corridoi a dividervi.</p></div>
+      <div class="cmp" aria-label="Lo spazio a confronto"><div><b class="num">~30 mq</b><i style="--w:43%"></i></div><div class="us"><b class="num">70 mq</b><i style="--w:100%"></i></div><p>Uno studio tradizionale contro Backrooms: qui fino a 6 persone stanno con te, dentro la sessione.</p></div></div>
+    <div class="strip" tabindex="0" aria-label="Foto dello studio">
+      <figure><img src="img/studio-room.webp" loading="lazy" width="1040" height="1300" alt="Sala di registrazione panoramica di Backrooms Studio"><figcaption>La sala</figcaption></figure>
+      <figure><img src="img/studio-lounge.webp" loading="lazy" width="1040" height="1300" alt="Zona lounge con divani e regia"><figcaption>Zona lounge</figcaption></figure>
+      <figure><img src="img/studio-desk.webp" loading="lazy" width="1040" height="1300" alt="Regia con monitor Focal e cuffie"><figcaption>La regia</figcaption></figure>
+      <figure><img src="img/studio-mic1.webp" loading="lazy" width="1040" height="1300" alt="Postazione di registrazione voce"><figcaption>Postazione voce</figcaption></figure>
+      <figure><img src="img/studio-playstation.webp" loading="lazy" width="1040" height="1300" alt="Joystick PlayStation nell'area relax"><figcaption>Relax tra un take e l'altro</figcaption></figure>
+    </div>
+    <ul class="perks">
+      <li><b>70 mq, un solo ambiente</b><span>Registrazione, ascolto e relax nella stessa sala</span></li>
+      <li><b>Porta la tua crew</b><span>Fino a 6 persone comode con te</span></li>
+      <li><b>TV 75" e LED</b><span>Scegli tu il colore della serata</span></li>
+      <li><b>PlayStation</b><span>Doppio joystick per le pause</span></li>
+      <li><b>Tutto lo streaming</b><span>Netflix, Prime Video e le altre</span></li>
+      <li><b>Area relax</b><span>Doppio divano, tappeto e tavolino</span></li>
+      <li><b>Zona bar &amp; snack</b><span>Drink e snack a disposizione</span></li>
+      <li><b>Insonorizzato</b><span>Trattato acusticamente, giorno e notte</span></li>
+    </ul>
+    <div class="kit"><span>Strumentazione</span><ul class="chips"><li><b>Monitor Focal</b> Twin Evo</li><li><b>Batteria elettronica</b> Roland</li><li><b>Master keyboard</b></li><li><b>Microfoni</b> a condensatore e pop filter</li><li><b>Chitarre</b> elettrica e acustica</li><li><b>Cuffie da studio</b> per tutto il team</li></ul></div>
+    <div class="kit"><span>100% in-the-box</span><ul class="chips"><li>SSL</li><li>Universal Audio</li><li>FabFilter</li><li>Waves</li><li>iZotope</li></ul></div>
+    <div class="cta-row"><p><b>Vieni a sentire come suona.</b> Passa in studio prima di registrare: vedi la Lounge dal vivo, conosci il collettivo e parliamo del tuo progetto.</p><div><button class="btn line" data-tour>Guardalo in 3D</button><button class="btn main" data-book="visita">Prenota una visita →</button></div></div>
+  </div>
+</section>
+
+<section id="team" class="rule">
+  <div class="wrap">
+    <div class="sh"><div><span class="lab"><i></i>Chi lavora sul tuo brano</span><h2 class="chrome">Tre professionisti. Un solo gruppo.</h2></div><p>Producer, fonici e mixing engineer: dal primo beat al master finale, sempre con te.</p></div>
+    <div class="team">
+      <article class="mate"><div class="slides" aria-label="Foto di Plugghe, tocca per la prossima">
+          <img src="img/ceo-plugghe-3.webp" loading="lazy" alt="Plugghe, producer e mixing engineer di Backrooms Studio" style="object-position:50% 55%">
+          <img src="img/ceo-plugghe-1.webp" loading="lazy" alt="Plugghe in studio" style="object-position:50% 40%">
+          <img src="img/ceo-plugghe-2.webp" loading="lazy" alt="Plugghe in regia" style="object-position:50% 45%">
+          <img src="img/ceo-plugghe-4.webp" loading="lazy" alt="Plugghe con un artista" style="object-position:50% 62%">
+        </div><div class="dots"></div><button class="ar l" type="button" aria-label="Foto precedente di Plugghe">‹</button><button class="ar r" type="button" aria-label="Foto successiva di Plugghe">›</button>
+        <div class="body"><span class="role">Producer · Fonico · Mix</span><h3 class="chrome">Plugghe</h3><p>Dalla prima sessione al master finale, con la chat sempre aperta.</p></div></article>
+      <article class="mate"><div class="slides" aria-label="Foto di Freya, tocca per la prossima">
+          <img src="img/ceo-freya-1.webp" loading="lazy" alt="Freya, producer e mixing engineer di Backrooms Studio" style="object-position:50% 30%">
+          <img src="img/ceo-freya-3.webp" loading="lazy" alt="Freya con la chitarra acustica" style="object-position:50% 55%">
+          <img src="img/ceo-freya-4.webp" loading="lazy" alt="Freya in regia con un artista" style="object-position:50% 60%">
+        </div><div class="dots"></div><button class="ar l" type="button" aria-label="Foto precedente di Freya">‹</button><button class="ar r" type="button" aria-label="Foto successiva di Freya">›</button>
+        <div class="body"><span class="role">Producer · Fonico · Mix</span><h3 class="chrome">Freya</h3><p>Idee, suoni e dettagli curati: il brano deve suonare come lo immagini.</p></div></article>
+      <article class="mate"><div class="slides" aria-label="Foto di Astral, tocca per la prossima">
+          <img src="img/ceo-astral-2.webp" loading="lazy" alt="Astral, producer e mixing engineer di Backrooms Studio" style="object-position:50% 42%">
+          <img src="img/ceo-astral-3.webp" loading="lazy" alt="Astral al lavoro sul computer" style="object-position:50% 40%">
+          <img src="img/ceo-astral-1.webp" loading="lazy" alt="Il team di Backrooms Studio nella Lounge" style="object-position:50% 38%">
+        </div><div class="dots"></div><button class="ar l" type="button" aria-label="Foto precedente di Astral">‹</button><button class="ar r" type="button" aria-label="Foto successiva di Astral">›</button>
+        <div class="body"><span class="role">Producer · Fonico · Mix</span><h3 class="chrome">Astral</h3><p>Dal beat al mix finale: un orecchio in più su ogni brano.</p></div></article>
+    </div>
+    <div class="group"><div class="who" aria-hidden="true"><span>TU</span><span>P</span><span>F</span><span>A</span></div><p><b>Gruppo privato, chat 24/7.</b> Tu + Plugghe, Freya e Astral, 7 giorni su 7: «Mandalo qui, lo ascoltiamo subito.»</p></div>
+  </div>
+</section>
+
+<section id="prezzi" class="rule">
+  <div class="wrap">
+    <div class="sh"><div><span class="lab"><i></i>Servizi e prezzi</span><h2 class="chrome">Scegli cosa ti serve.</h2></div><p>Prezzi finali senza IVA aggiunta, in studio o a distanza, fino a 2 revisioni su produzioni e mix.</p></div>
+    <div class="tabs" role="tablist" aria-label="Listino">
+      <button role="tab" aria-selected="true" aria-controls="t-svc" id="tb-svc">Servizi</button><button role="tab" aria-selected="false" aria-controls="t-brano" id="tb-brano">Brano completo</button><button role="tab" aria-selected="false" aria-controls="t-pass" id="tb-pass">Pass mensile</button><button role="tab" aria-selected="false" aria-controls="t-corsi" id="tb-corsi">Corsi e carnet</button><button role="tab" aria-selected="false" aria-controls="t-calc" id="tb-calc">Calcola</button>
+    </div>
+
+    <div role="tabpanel" id="t-svc" aria-labelledby="tb-svc">
+      <p class="ladder">Più prendi, meno paghi: <em>−10%</em> da 3 servizi · <em>−20%</em> da 5 · <em>−30%</em> da 10, in qualsiasi combinazione.</p>
+      <div class="svc">
+        <div class="r"><h3>Registrazione<small>In studio</small></h3><p>Engineer al tuo fianco, editing e comping delle take, WAV + MP3 a fine sessione</p><p class="pr"><b class="num">€50</b><span>a traccia · da €35</span></p><button class="btn glow sm" data-book="sess">Prenota</button></div>
+        <div class="r"><h3>Beat e produzione<small>In studio o a distanza</small></h3><p>Beat su misura in esclusiva, arrangiamento e direzione artistica, 2 revisioni</p><p class="pr"><b class="num">€60</b><span>a beat · da €42</span></p><button class="btn glow sm" data-book="beat">Prenota</button></div>
+        <div class="r"><h3>Mix &amp; Master<small>In studio o a distanza</small></h3><p>Mix di tutte le tracce, master pronto per Spotify &amp; co., 2 revisioni, WAV + MP3</p><p class="pr"><b class="num">€70</b><span>a brano · da €49</span></p><button class="btn glow sm" data-book="mm">Prenota</button></div>
+        <div class="r"><h3>Sala senza fonico<small>Lo studio tutto per te</small></h3><p>La Lounge da 70 mq per chi registra o produce in autonomia, fino a 6 persone</p><p class="pr"><b class="num">€35</b><span>all'ora · fuori sconto</span></p><button class="btn glow sm" data-book="sala">Prenota</button></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="t-brano" aria-labelledby="tb-brano" hidden>
+      <p class="ladder">Ogni brano comprende beat su misura, registrazione e mix &amp; master. Un prezzo unico, nessuna sorpresa.</p>
+      <div class="cards">
+        <div class="cardp"><div class="t"><h4>Singolo</h4><span>1 brano</span></div><p class="price num">€159</p><p class="save"><s>€180</s> · <b>tutto incluso</b></p><ul><li>Il modo più veloce per uscire</li><li>Fino a 2 revisioni</li></ul><button class="btn line" data-book="singolo">Prenota il singolo</button></div>
+        <div class="cardp top"><span class="tag">Il più scelto</span><div class="t"><h4>EP</h4><span>5 brani</span></div><p class="price num">€690</p><p class="save"><s>€900</s> · <b>€138 a brano</b></p><ul><li>Sound coerente su tutto il disco</li><li>Calendario sessioni dedicato</li></ul><button class="btn main" data-book="ep">Prenota l'EP</button></div>
+        <div class="cardp"><div class="t"><h4>Album</h4><span>10 brani</span></div><p class="price num"><small>da </small>€1.099</p><p class="save"><s>€1.800</s> · <b>€110 a brano</b></p><ul><li>Direzione artistica del progetto</li><li>Il miglior prezzo a brano</li></ul><button class="btn line" data-book="album">Prenota l'album</button></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="t-pass" aria-labelledby="tb-pass" hidden>
+      <p class="ladder">Lo studio ogni mese, gruppo privato con i tre producer, priorità sulle date e <em>−20%</em> su ogni altro servizio. Rinnovo mensile, disdici quando vuoi.</p>
+      <div class="cards">
+        <div class="cardp"><div class="t"><h4>Start</h4><span>Pubblichi con costanza</span></div><p class="price num"><small>da </small>€250<small> /mese</small></p><p class="save">Valore €400 · <b>risparmi €150</b></p><ul><li>4 sessioni di registrazione</li><li>1 beat su misura</li><li>2 mix &amp; master</li></ul><button class="btn line" data-book="start">Attiva Start</button></div>
+        <div class="cardp top"><span class="tag">Consigliato</span><div class="t"><h4>Pro</h4><span>Il pieno, ogni mese</span></div><p class="price num"><small>da </small>€300<small> /mese</small></p><p class="save">Valore €580 · <b>risparmi €280</b></p><ul><li>5 sessioni di registrazione</li><li>2 beat su misura</li><li>3 mix &amp; master</li></ul><button class="btn main" data-book="pro">Attiva Pro</button></div>
+        <div class="cardp"><div class="t"><h4>Label</h4><span>Artisti e team</span></div><p class="price num"><small>da </small>€450<small> /mese</small></p><p class="save">Valore €990 · <b>risparmi €540</b></p><ul><li>8 sessioni di registrazione</li><li>4 beat su misura</li><li>5 mix &amp; master</li></ul><button class="btn line" data-book="label">Attiva Label</button></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="t-corsi" aria-labelledby="tb-corsi" hidden>
+      <div class="cards two">
+        <div class="cardp"><div class="t"><h4>Corsi in studio</h4><span>Con un gruppo WhatsApp tra le lezioni</span></div><p class="price num">€25<small> la lezione singola</small></p><ul><li><b>Produzione musicale</b>: dal primo loop al beat finito, sound design, arrangiamento, workflow in DAW</li><li><b>Mix &amp; Master</b>: EQ, compressione, catena vocale, spazio, master per le piattaforme</li></ul>
+          <div class="tickets"><button class="tick" data-book="o5"><b class="num">€110</b><span>5 ore</span><em>€22 l'ora</em></button><button class="tick" data-book="o10"><b class="num">€180</b><span>10 ore</span><em>€18 l'ora</em></button><button class="tick" data-book="o20"><b class="num">€320</b><span>20 ore</span><em>€16 l'ora</em></button><button class="tick" data-book="om"><b class="num">€79</b><span>4 ore al mese</span><em>percorso mensile</em></button></div></div>
+        <div class="cardp"><div class="t"><h4>Carnet registrazione</h4><span>Sessioni con l'engineer</span></div><p class="price num">€35<small> a sessione con 10</small></p><ul><li>Lo sconto quantità del listino già applicato</li><li>Ogni sessione con engineer, editing e file WAV + MP3</li></ul>
+          <div class="tickets"><button class="tick" data-book="c5"><b class="num">€200</b><span>5 sessioni</span><em>€40 l'una · −20%</em></button><button class="tick" data-book="c10"><b class="num">€350</b><span>10 sessioni</span><em>€35 l'una · −30%</em></button></div></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="t-calc" aria-labelledby="tb-calc" hidden>
+      <div class="calc">
+        <div class="box" id="qbox"></div>
+        <div class="box res" aria-live="polite">
+          <span class="lab">Il tuo preventivo</span>
+          <div class="tiers" id="tiers"><span data-t="0">1–2 · listino</span><span data-t="1">3+ · −10%</span><span data-t="2">5+ · −20%</span><span data-t="3">10+ · −30%</span></div>
+          <p class="tot" id="ctot">€0</p>
+          <p class="save" id="csave"></p>
+          <p class="msg" id="cmsg"></p>
+          <div class="row"><button class="btn main" id="cbook" disabled>Prenota questo pacchetto</button><a class="btn line" id="calc_wa" href="https://wa.me/393248911607" target="_blank" rel="noopener">Invia su WhatsApp ↗</a></div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="howto" aria-label="Come funziona">
+      <li><span class="n">01</span><b>Ci scrivi</b><span>Su WhatsApp o da Prenota: fissiamo data e orario, anche di notte.</span><br><em>Prima sessione €20</em></li>
+      <li><span class="n">02</span><b>Beat e voce</b><span>Beat su misura e registrazione con l'engineer, con la crew in sala.</span><br><em>Fino a 6 ospiti</em></li>
+      <li><span class="n">03</span><b>Mix &amp; master</b><span>Lo senti crescere dal divano o lo ricevi online.</span><br><em>2 revisioni incluse</em></li>
+      <li><span class="n">04</span><b>Drop e release</b><span>Master pronto per Spotify &amp; co. e la sessione in diretta 4K.</span><br><em>Live in simulcast</em></li>
+    </ol>
+  </div>
+</section>
+
+<section id="live" class="rule">
+  <div class="wrap duo">
+    <div class="onair"><img src="img/studio-room.webp" loading="lazy" alt="Inquadratura della telecamera 4K nella sala di registrazione">
+      <div class="top"><span><i></i>LIVE</span><span><b id="livetime">00:11:42</b>4K</span></div>
+      <span class="lab"><i></i>Live streaming 24/7</span><h3 class="chrome">La tua sessione va in onda.</h3>
+      <p>Una telecamera 4K riprende il dietro le quinte: la community ti ascolta crescere, in diretta ricevi sponsorship dallo studio e il brano viene promosso in tempo reale.</p>
+      <ul class="chips"><li>Twitch</li><li>TikTok</li><li>Kick</li><li>YouTube</li><li>Instagram</li></ul></div>
+    <div class="spot" id="spot"><div><span class="lab"><i></i>Ascolta le nostre produzioni</span><h3 class="chrome">Il suono parla da solo.</h3><p>Le tracce reali prodotte, registrate e mixate dal collettivo, nella playlist ufficiale su Spotify. Il lettore si carica solo quando lo richiedi.</p></div>
+      <div class="row"><button class="btn main" id="spotload">Carica il lettore</button><a class="btn line" href="https://open.spotify.com/playlist/4Hc9yJ8rSnKS8J9gKa57nw" target="_blank" rel="noopener">Apri su Spotify ↗</a><button class="btn glow" data-book="live">Registra in diretta</button></div></div>
+  </div>
+</section>
+
+<section id="recensioni" class="rule">
+  <div class="wrap">
+    <div class="sh"><div><span class="lab"><i></i>Recensioni Google</span><h2 class="chrome">Parlano gli artisti.</h2></div><div class="score"><b>5,0</b><div><i aria-hidden="true">★★★★★</i><span>53 recensioni</span></div></div></div>
+    <div class="revs" id="revs" tabindex="0" aria-label="Recensioni dei clienti">
+<!--REVIEWS-->
+    </div>
+    <div class="revfoot"><div><a class="link" href="https://maps.google.com/?cid=418318090488923855" target="_blank" rel="noopener">Leggile su Google ↗</a><a class="link" href="https://search.google.com/local/writereview?placeid=ChIJAUVFRv4xf0cRz0a2QhYqzgU" target="_blank" rel="noopener">Lascia una recensione ↗</a></div><div class="revnav"><button type="button" id="rprev" aria-label="Recensioni precedenti">←</button><button type="button" id="rnext" aria-label="Recensioni successive">→</button></div></div>
+    <details class="wallbox"><summary>Altre 21 valutazioni a 5 stelle, senza commento</summary><ul class="wall" aria-label="Valutazioni senza commento">
+<!--WALL-->
+    </ul></details>
+  </div>
+</section>
+
+<section id="faq" class="rule">
+  <div class="wrap">
+    <div class="sh"><div><span class="lab"><i></i>Domande frequenti</span><h2 class="chrome">Tutto quello che ti chiedi.</h2></div><p>Prima volta in uno studio? Ecco le risposte alle domande che ci fanno più spesso.</p></div>
+    <div class="faq">
+      <div>
+        <details><summary>Dove si trova lo studio?</summary><p>In Via Galileo Galilei 3 ad Arcugnano, in provincia di Vicenza. Trovi le indicazioni stradali qui sotto.</p></details>
+        <details><summary>Quanto costa registrare in studio?</summary><p>Registrare una traccia costa €50, un beat su misura €60, mix &amp; master €70 a brano. Più servizi prendi, meno paghi: −10% da 3, −20% da 5, −30% da 10, così la traccia scende fino a €35. Un singolo completo costa €159 e il Backrooms Pass parte da €250 al mese.</p></details>
+        <details><summary>Quanto costa la prima sessione?</summary><p>Solo €20 invece di €50: è il prezzo di benvenuto della tua prima sessione in studio. Prenota su WhatsApp o dal pulsante «Prenota» e ti confermiamo data e orario.</p></details>
+        <details><summary>Come funziona il Backrooms Pass?</summary><p>È un abbonamento mensile da €250 con sessioni, beat e mix &amp; master inclusi, gruppo privato con tutti e tre i producer, priorità sulle date e −20% su ogni altro servizio. Si rinnova ogni mese e puoi disdirlo quando vuoi.</p></details>
+        <details><summary>Quante persone posso portare?</summary><p>Fino a 6 persone del tuo team o entourage. La Lounge è un unico ambiente da 70 mq con area relax, TV da 75 pollici, PlayStation e zona bar.</p></details>
+        <details><summary>Quali sono gli orari?</summary><p>Lo studio è aperto 24 ore su 24, 7 giorni su 7: scegli tu la fascia oraria della sessione al momento della prenotazione.</p></details>
+      </div>
+      <div>
+        <details><summary>Come si prenota e come si paga?</summary><p>Ci scrivi su WhatsApp, Instagram o dal modulo del sito. Produzioni e mix includono fino a 2 revisioni. I prezzi sono finali, senza IVA aggiunta.</p></details>
+        <details><summary>Fate mix e master a distanza?</summary><p>Sì. Mix &amp; Master e produzione musicale sono disponibili anche a distanza, con consegna online: non serve essere di Vicenza.</p></details>
+        <details><summary>Con che tecnologia lavorate?</summary><p>Workflow 100% in-the-box: plugin, DSP e software di SSL, Universal Audio, FabFilter, Waves e iZotope, per recall istantaneo, flessibilità e velocità. In regia ci sono monitor Focal Twin Evo.</p></details>
+        <details><summary>Cos'è il live streaming delle sessioni?</summary><p>Durante le sessioni una telecamera 4K trasmette il dietro le quinte in simulcast su Twitch, TikTok, Kick, YouTube e Instagram: in diretta gli artisti ricevono sponsorship e il brano viene ascoltato insieme alla community.</p></details>
+        <details><summary>Posso combinare più servizi?</summary><p>Sì: sessioni, beat e mix &amp; master si combinano come vuoi e lo sconto si calcola sul totale. Nella scheda «Calcola» dei prezzi vedi subito quanto risparmi, oppure scegli singolo, EP o album chiavi in mano.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contatti" class="rule">
+  <div class="wrap contact">
+    <div>
+      <span class="lab"><i></i>Orari e contatti</span>
+      <h2 class="chrome" style="font:700 clamp(28px,4vw,46px)/1.05 var(--display);margin-top:12px">La Lounge ti aspetta. Porta la crew.</h2>
+      <p class="addr">Via Galileo Galilei, 3<br>36057 Arcugnano (VI)</p>
+      <p class="open24"><b>Aperto 24/7</b>tutti i giorni, prenota la fascia che preferisci, anche di notte</p>
+      <div class="lines">
+        <div><span>Telefono e WhatsApp</span><p><b class="num">+39 324 891 1607</b><button data-copy="+393248911607">Copia</button></p></div>
+        <div><span>Email</span><p><b>backrooms.studios.vi@gmail.com</b><button data-copy="backrooms.studios.vi@gmail.com">Copia</button></p></div>
+        <div><span>Social</span><p><a href="https://www.instagram.com/backrooms.studios/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@backrooms.studios" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.twitch.tv/backrooms_studio" target="_blank" rel="noopener">Twitch</a> · <a href="https://kick.com/backrooms-studio" target="_blank" rel="noopener">Kick</a></p></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn main" data-book="prima">Prenota la prima sessione a €20 →</button><a class="btn line" href="https://wa.me/393248911607" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+    </div>
+    <div class="map" id="mapbox">
+      <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schema della posizione dello studio, non in scala">
+        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1a1a20" stroke-width="1"/></pattern><radialGradient id="h"><stop offset="0" style="stop-color:var(--led);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--led);stop-opacity:0"/></radialGradient></defs>
+        <rect width="400" height="340" fill="#0c0c10"/><rect width="400" height="340" fill="url(#g)"/>
+        <g fill="#15151b" stroke="#1f1f27"><rect x="26" y="34" width="120" height="70" rx="6"/><rect x="248" y="40" width="128" height="58" rx="6"/><rect x="40" y="214" width="96" height="84" rx="6"/><rect x="258" y="204" width="116" height="94" rx="6"/></g>
+        <path d="M-10 168 C 90 150, 170 172, 410 140" stroke="#2a2a33" stroke-width="22" fill="none"/>
+        <path d="M-10 168 C 90 150, 170 172, 410 140" stroke="#3a3a46" stroke-width="2" stroke-dasharray="10 9" fill="none"/>
+        <path d="M200 -10 L214 350" stroke="#22222a" stroke-width="12"/>
+        <text x="236" y="128" fill="#8d93a0" font-family="Montserrat,system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">VIA GALILEO GALILEI</text>
+        <circle cx="206" cy="160" r="54" fill="url(#h)"/>
+        <g transform="translate(206 160)"><path d="M0 0 C-15 -17 -15 -36 0 -40 C15 -36 15 -17 0 0Z" fill="#f2f4f8"/><circle cy="-27" r="6" style="fill:var(--led)"/></g>
+        <text x="226" y="186" fill="#f2f4f8" font-family="Cinzel,Georgia,serif" font-size="17" font-weight="700">Backrooms Studio</text>
+        <text x="226" y="204" fill="#8d93a0" font-family="Montserrat,system-ui,sans-serif" font-size="11">civico 3 · Arcugnano</text>
+        <text x="14" y="22" fill="#5d626d" font-family="Montserrat,system-ui,sans-serif" font-size="10" letter-spacing="1">SCHEMA, NON IN SCALA</text>
+      </svg>
+      <div class="row"><button class="btn main sm" id="mapload">Carica mappa interattiva</button><a class="btn line sm" style="background:rgba(6,6,8,.7)" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via%20Galileo%20Galilei%2C%203%2C%2036057%20Arcugnano%20VI" target="_blank" rel="noopener">Indicazioni ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><p class="brand">BACKROOMS STUDIO</p><p>Il primo Studio Lounge di Vicenza · Registrazione, produzione, mix e master ad Arcugnano e a distanza.</p><p>© 2026 · Luca Cappellari P.IVA 04596940249 · Freya Michelazzo P.IVA 04627790241</p></div>
+    <div class="fr"><div class="flinks"><a href="https://backroomsstudio.it/mix-e-master-vicenza/" target="_blank" rel="noopener">Mix e Master a Vicenza</a><a href="https://backroomsstudio.it/produzione-musicale-vicenza/" target="_blank" rel="noopener">Produzione musicale</a><a href="https://backroomsstudio.it/registrazione-voce-vicenza/" target="_blank" rel="noopener">Registrare una canzone</a><a href="https://backroomsstudio.it/privacy/" target="_blank" rel="noopener">Privacy e cookie</a><a href="https://backroomsstudio.it/termini/" target="_blank" rel="noopener">Termini</a></div><p>Versione di prova del nuovo sito: le prenotazioni non vengono inviate.</p></div>
+  </div>
+</footer>
+<div class="sticky"><button class="btn main" data-book="prima">Prenota la prima sessione · €20</button></div>
+
+<div class="modal" id="book" role="dialog" aria-modal="true" aria-labelledby="bk-t"><div class="sheet"><button class="x" data-close aria-label="Chiudi">✕</button><div class="steps" id="bk-steps"><i></i><i></i><i></i><i></i></div><div id="bk-body"></div></div></div>
+<script src="app.js"></script>
