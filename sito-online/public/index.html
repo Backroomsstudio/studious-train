@@ -58,7 +58,7 @@
 /* Layout: lo studio in 3D a tutto schermo, poi poche sezioni dense e ariose su fondo nero; le informazioni lunghe stanno in schede, caroselli e pannelli apribili. L'accento segue il colore dei LED del tour. */
 :root{
   --bg:#060608;--bg2:#0b0b0f;--card:#111116;--card2:#18181e;--line:rgba(242,244,248,.09);--line2:rgba(242,244,248,.17);
-  --fg:#f2f4f8;--muted:#a1a7b3;--dim:#6b707c;--led:#ff2a3c;--ledrgb:255,42,60;--ok:#46e08a;--star:#ffcd4a;
+  --fg:#f2f4f8;--muted:#a1a7b3;--dim:#6b707c;--led:#8c4bff;--ledrgb:140,75,255;--ok:#46e08a;--star:#ffcd4a;
   --chrome:linear-gradient(180deg,#ffffff 0%,#e3e8f0 30%,#aab3c0 58%,#6f7783 78%,#eef2f7 100%);
   --display:'Cinzel',Georgia,'Times New Roman',serif;--text:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
   --gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));
@@ -361,7 +361,7 @@ button.tick:hover{box-shadow:0 0 0 1.5px var(--fg) inset}
 .tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tile i{font-style:normal;font-weight:700;font-size:12px;color:var(--ok)}
 .price{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:46px}
-.off{display:inline-block;margin-left:6px;border-radius:999px;padding:6px 10px;background:rgba(var(--ledrgb),.16);color:#ff6e7b;box-shadow:0 0 0 1px rgba(var(--ledrgb),.55) inset;font:800 14px/1 var(--text);letter-spacing:-.01em}
+.off{display:inline-block;margin-left:6px;border-radius:999px;padding:6px 10px;background:rgba(var(--ledrgb),.16);color:#c3a5ff;box-shadow:0 0 0 1px rgba(var(--ledrgb),.55) inset;font:800 14px/1 var(--text);letter-spacing:-.01em}
 .cardp.top .off{background:var(--led);color:#fff;box-shadow:0 0 22px rgba(var(--ledrgb),.75)}
 .save{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
 .save b{border-radius:999px;padding:4px 10px;background:rgba(70,224,138,.14);box-shadow:0 0 0 1px rgba(70,224,138,.35) inset;font-weight:700}
@@ -532,6 +532,7 @@ body.touring .fab,body.modal-on .fab{display:none}
 .ticket p{color:#d3d7df;font-size:14.5px}
 .demo-note{color:var(--dim);font-size:12.5px;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.hot i,.loader img,.bar i,.onair .top i,.btn.enter3d{animation:none!important}}
+.nogl{background:linear-gradient(rgba(5,5,7,.55),rgba(5,5,7,.75)),url(img/studio-lounge.webp) center/cover}.nogl p{color:var(--fg);max-width:34ch}
 </style>
 </head>
 <body>
@@ -565,7 +566,7 @@ body.touring .fab,body.modal-on .fab{display:none}
     <div class="topright">
       <button class="pill glass music" id="music" aria-pressed="true" aria-label="Musica del tour: Blackhole, prod. Astral" title="Musica on/off"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span>Blackhole · prod. Astral</span></button>
       <div class="leds glass" role="group" aria-label="Colore dei LED"><span>LED</span>
-        <button style="--c:#ff2a3c" data-led="0" aria-label="LED rossi" aria-pressed="true"></button><button style="--c:#8c4bff" data-led="1" aria-label="LED viola" aria-pressed="false"></button><button style="--c:#3a62ff" data-led="2" aria-label="LED blu" aria-pressed="false"></button><button style="--c:#ffe2c4" data-led="3" aria-label="LED bianco caldo" aria-pressed="false"></button>
+        <button style="--c:#ff2a3c" data-led="0" aria-label="LED rossi" aria-pressed="false"></button><button style="--c:#8c4bff" data-led="1" aria-label="LED viola" aria-pressed="true"></button><button style="--c:#3a62ff" data-led="2" aria-label="LED blu" aria-pressed="false"></button><button style="--c:#ffe2c4" data-led="3" aria-label="LED bianco caldo" aria-pressed="false"></button>
       </div>
       <button class="pill glass" id="exit">Esci ✕</button>
     </div>
