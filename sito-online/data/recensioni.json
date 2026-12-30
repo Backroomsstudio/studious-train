@@ -3,8 +3,15 @@
   "placeId": "ChIJAUVFRv4xf0cRz0a2QhYqzgU",
   "urlGoogle": "https://maps.google.com/?cid=418318090488923855",
   "urlScrivi": "https://search.google.com/local/writereview?placeid=ChIJAUVFRv4xf0cRz0a2QhYqzgU",
-  "aggiornato": "2026-12-17",
+  "aggiornato": "2026-12-30",
   "recensioni": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21aWU9HcDROalo1UzBwUVdraHVPREpoWWsxWmRFRRAB",
+      "nome": "Mauro Doncato",
+      "stelle": 5,
+      "testo": "",
+      "data": "2026-12-30"
+    },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2s1Zk5GZzRTMEZwUkhwb2EzSm9aRzFtWWtGTExVRRAB",
       "nome": "Huseyin Ayaz",
@@ -429,7 +436,7 @@
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2xWaU5XWnNRakJGU210NU1sOWphWFZGV1hjNVkyYxAB",
       "nome": "Iago",
       "stelle": 5,
-      "testo": "Ragazzi in gamba e capaci di fare il proprio lavoro ti fanno stare come a casa parlando dello studio spaziale",
+      "testo": "Ragazzi in gamba e capaci di fare il proprio lavoro ti  fanno stare come a casa  parlando dello studio spaziale",
       "data": "2026-10-24"
     },
     {
@@ -499,7 +506,7 @@
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2pSVFVuRTFjRWR6YlhJMWNVVlJkbDl0WTJsS05GRRAB",
       "nome": "Francesco Sartori",
       "stelle": 5,
-      "testo": "Ragazzi veramente forti e preparati nel loro lavoro, abbiamo lavorato ad un paio di produzioni e sono venute come me le immaginavo, studio consigliatissimo",
+      "testo": "Ragazzi veramente forti e preparati  nel loro lavoro, abbiamo lavorato ad un paio di produzioni e sono venute come me le immaginavo, studio consigliatissimo",
       "data": "2026-10-24"
     },
     {
